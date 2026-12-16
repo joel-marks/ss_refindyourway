@@ -73,6 +73,72 @@ changes visible text or a URL slug." None of the four below changes visible text
   dependency (against the locked stack's "no runtime calls out"), and it is not content. Revisit
   when the OpenSendForm endpoint arrives.
 
+### Joel's design feedback, 2026-12-16
+
+Recorded after the first build review. Every item below is a deliberate departure from the live
+site, approved by Joel, and later visual verification should treat it as intentional rather than a
+regression. None of them changes visible text except D21 and D23, which say so.
+
+- **D12 — Sticky nav, revealing contact bar.** The primary nav is sticky at the top of the
+  viewport. The top contact bar (email, phone, location) sits above it inside the same sticky
+  shell and is hidden by translating that shell up by the bar's own height on scroll down; it
+  returns on any scroll up and whenever the page is within the bar's height of the top. Transform
+  only, so there is no layout shift and no reflow. One passive scroll listener, coalesced into a
+  `requestAnimationFrame`, with a 4px dead-band so a jittery trackpad cannot flap it. The bar is
+  never `display:none`d or `visibility:hidden`den while it is "away", so it stays in the tab order
+  and the accessibility tree; a `focusin` inside it reveals it, so a keyboard user can never focus
+  something off-screen. Under `prefers-reduced-motion: reduce` the reveal is instant.
+- **D13 — Nav shadow.** `--shadow-nav` on the nav at rest and `--shadow-nav-scrolled` once the page
+  has scrolled at all, so the nav separates from content passing beneath it. Both are new tokens.
+- **D14 — Active nav item.** The current page's nav item is underlined from tokens
+  (`--size-nav-underline`, `--space-nav-underline-offset`, accent colour) and carries
+  `aria-current="page"`. This narrows the live behaviour: the live site also highlights About and
+  Testimonials on `/`, because both are `/#anchor` links whose path matches. Section anchors no
+  longer get the active state, so `/` highlights Home alone. Blog posts and the category archive
+  are not nav destinations and highlight nothing.
+- **D15 — Anchor offsets.** Every in-page anchor target (`#WhatIs`, `#About`, `#Testimonials`,
+  `#Contact`, `#main`) gets `scroll-margin-top: var(--anchor-offset)`, which is
+  `calc(var(--nav-h) + 10vh)` — the sticky nav's height plus a tenth of the viewport, so the
+  section lands clear of the nav with breathing room above it. `--nav-h` has a CSS fallback per
+  breakpoint and is measured for real at runtime by `<rfyw-header>` (ResizeObserver), so the offset
+  is right at every width without hardcoding a header height. Two existing anchors were wrong and
+  are fixed: `#Testimonials` was on the section that *starts* with the Blog heading, reproducing
+  the live site's own mistake, and now sits on the Testimonials heading; `#About` landed under the
+  header, and now does not.
+- **D16 — Homepage leaf row.** "Solution focused conversations can help" moves from below the
+  Divorce / Relationship Breakdown / Bereavement row to above it, so it introduces the three
+  columns instead of trailing them. The text is unchanged.
+- **D17 — Hero bottom padding.** One value, `--space-hero-bottom`, at every width and on every
+  page, replacing the responsive ramp the heroes shared with ordinary tight sections.
+- **D18 — Training course titles.** A short decorative rule under each course title, drawn with
+  Tailwind's `after:` utilities from `--color-accent` and `--size-rule`. Decorative only, so it is
+  a pseudo-element and contributes nothing to the accessibility tree.
+- **D19 — Training "What Healthcare Professionals Say".** The three-across grid plus the
+  hand-balanced second row become one CSS multi-column masonry — `break-inside: avoid`, 1 / 2 / 3
+  columns at the site's own breakpoints — so each card is exactly as tall as its text. DOM order is
+  unchanged (Maeve, Diane, Seán, Cath, Katy, Lynette, Eithne) and CSS columns fill top-to-bottom
+  then left-to-right, so visual order still follows reading order.
+- **D20 — Book cover shadow.** `--shadow-book`, a new two-layer soft shadow, lifts the book cover
+  off the gradient panel behind it. `box-shadow`, not `filter: drop-shadow`: the source file is a
+  JPEG with no alpha channel, so there is no silhouette to trace.
+- **D21 — Footer copyright** *(visible text change, approved)*. The trailing
+  "| carbon neutral hosting" segment and its separator are removed. The rest of the line is
+  verbatim, with the year still derived at build time under rule 1.
+- **D22 — Back to top.** A pill button, fixed bottom-right, that appears after roughly one
+  viewport of scroll. Vanilla custom element, passive scroll listener coalesced into a
+  `requestAnimationFrame`. The arrow is the text glyph `↑` inside an `aria-hidden` span with the
+  name carried by `aria-label`, so no icon library and no hand-drawn SVG. Smooth scroll normally,
+  instant under `prefers-reduced-motion: reduce`; focus moves to the logo link so a keyboard user
+  lands at the top of the page rather than on a button that has just vanished. While away it is
+  `visibility: hidden`, so it leaves the tab order. The only content it can reach is the footer's
+  centred copyright line, so below 981px the bottom footer band reserves the button's height
+  (`--size-float`) as padding and the line clears it.
+- **D23 — Training terms and conditions** *(new visible text, approved)*. The PDF Joel added at the
+  project root is served from `public/docs/terms-and-conditions-training.pdf`. Under each course,
+  directly below the prerequisites line, a single-item list reads "Terms and Conditions (PDF)" and
+  links to it. This is the only string on the site that is neither the client's existing copy nor a
+  pure accessibility affordance.
+
 ## Key files
 - docs/inventory.md: every page URL and how it was found
 - docs/media-manifest.md: every image and where it is used
