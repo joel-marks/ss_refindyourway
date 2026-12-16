@@ -1,0 +1,30 @@
+---
+/**
+ * The small rounded labels on the Training page — price, prerequisite, dates.
+ *
+ * `info` keeps the pale-blue treatment from the source: no existing token
+ * matched it, so `--color-pill-bg` / `--color-pill-border` are the one pair
+ * added for that page (CLAUDE.md D5).
+ */
+interface Props {
+  tone?: 'info' | 'muted';
+  class?: string;
+}
+
+const { tone = 'info', class: className } = Astro.props;
+
+const tones = {
+  info: 'bg-pill-bg border-pill-border text-heading-alt',
+  muted: 'bg-surface-subtle border-border text-heading-alt',
+};
+---
+
+<span
+  class:list={[
+    'inline-block rounded-sm border px-3 py-1 text-sm',
+    tones[tone],
+    className,
+  ]}
+>
+  <slot />
+</span>

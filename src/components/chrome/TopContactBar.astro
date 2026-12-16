@@ -1,0 +1,48 @@
+---
+/**
+ * Full-bleed contact strip above the header. Hidden below 981px, as on the
+ * live site.
+ *
+ * An item with no `href` renders as plain text. The live phone item has
+ * `href="#"` (ISSUES.md #1) — it is passed through verbatim rather than fixed
+ * or dropped, per CLAUDE.md rule 2.
+ */
+import Container from '../layout/Container.astro';
+
+interface Item {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  items: Item[];
+  align?: 'start' | 'end';
+}
+
+const { items, align = 'end' } = Astro.props;
+---
+
+<div class="hidden w-full bg-muted py-2 lg:block">
+  <Container width="full">
+    <ul
+      class:list={[
+        'm-0 flex list-none flex-wrap items-center gap-x-[22px] p-0 text-sm text-on-accent',
+        align === 'end' ? 'justify-end' : 'justify-start',
+      ]}
+    >
+      {
+        items.map((item) => (
+          <li>
+            {item.href ? (
+              <a href={item.href} class="text-on-accent no-underline hover:underline">
+                {item.label}
+              </a>
+            ) : (
+              <span>{item.label}</span>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+  </Container>
+</div>

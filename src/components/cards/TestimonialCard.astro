@@ -1,0 +1,46 @@
+---
+/**
+ * Two variants, matching the two designs in the source:
+ *
+ * `plain` — Home: transparent, 13px radius, 20px padding. The quote is bold
+ *           and the attribution is not.
+ * `panel` — Training: white outer card with a soft shadow around a translucent
+ *           inner panel. The quote is regular weight and the name is bold.
+ *
+ * The quote is passed through exactly as the source has it, including the
+ * unbalanced and straight quote marks logged in ISSUES.md #14 and #15.
+ */
+interface Props {
+  quote: string;
+  attribution?: string;
+  role?: string;
+  variant?: 'plain' | 'panel';
+}
+
+const { quote, attribution, role, variant = 'plain' } = Astro.props;
+const isPanel = variant === 'panel';
+---
+
+<figure
+  class:list={[
+    'm-0 h-full',
+    isPanel
+      ? 'rounded-2xl bg-surface p-[var(--space-card-pad-sm)] shadow-soft'
+      : 'rounded-xl p-[var(--space-card-pad-sm)]',
+  ]}
+>
+  <div class:list={[isPanel && 'h-full rounded-xl bg-surface-translucent p-[var(--space-card-pad-sm)]']}>
+    <blockquote class="m-0">
+      <p class:list={['m-0 text-body text-fg', !isPanel && 'font-bold']}>{quote}</p>
+    </blockquote>
+
+    {
+      (attribution || role) && (
+        <figcaption class="mt-4 text-body text-fg">
+          {attribution && <span class:list={['block', isPanel && 'font-bold']}>{attribution}</span>}
+          {role && <span class="block">{role}</span>}
+        </figcaption>
+      )
+    }
+  </div>
+</figure>

@@ -1,0 +1,52 @@
+---
+/**
+ * The site's one button treatment: accent pill, white 14px/700 label.
+ *
+ * The source has two button shapes — 100px pills on Home and Supervision,
+ * 6px rectangles on the Training page, which was authored elsewhere. CLAUDE.md
+ * D5 normalises Training to this one, so the component needs only one shape.
+ *
+ * Renders an <a> when `href` is set, otherwise a <button>. A disabled link is
+ * rendered as a disabled <button> so it is genuinely inert, not just styled.
+ */
+interface Props {
+  href?: string;
+  type?: 'button' | 'submit';
+  disabled?: boolean;
+  align?: 'start' | 'center';
+  class?: string;
+  [key: string]: unknown;
+}
+
+const {
+  href,
+  type = 'button',
+  disabled = false,
+  align = 'center',
+  class: className,
+  ...rest
+} = Astro.props;
+
+const base = [
+  'inline-block cursor-pointer rounded-pill border-0 px-6 py-3',
+  'bg-accent font-body text-button font-bold text-on-accent no-underline',
+  'transition-opacity hover:opacity-85',
+  'disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:opacity-60',
+];
+
+const wrapper = align === 'center' ? 'text-center' : 'text-start';
+---
+
+<div class:list={[wrapper, className]}>
+  {
+    href && !disabled ? (
+      <a href={href} class:list={base} {...rest}>
+        <slot />
+      </a>
+    ) : (
+      <button type={type} disabled={disabled} class:list={base} {...rest}>
+        <slot />
+      </button>
+    )
+  }
+</div>

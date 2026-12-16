@@ -1,0 +1,57 @@
+---
+/**
+ * One blog card. Three flavours, all present in the source:
+ *
+ * `outline-soft`  — homepage teasers: 2px `--color-border`, 6px radius.
+ * `outline-muted` — blog index and category archive: 1px `--color-border-muted`,
+ *                   19px radius.
+ * `card`          — related posts: white, `--shadow-card`, and a meta line the
+ *                   other two omit.
+ *
+ * Titles use weight 700: the source asks for 600, which Alegreya Sans SC does
+ * not have, so the live site shows browser-synthesised bold (CLAUDE.md D8).
+ */
+interface Props {
+  title: string;
+  href: string;
+  excerpt: string;
+  meta?: string;
+  moreLabel: string;
+  variant?: 'outline-soft' | 'outline-muted' | 'card';
+  headingLevel?: 2 | 3;
+}
+
+const {
+  title,
+  href,
+  excerpt,
+  meta,
+  moreLabel,
+  variant = 'outline-muted',
+  headingLevel = 2,
+} = Astro.props;
+
+const Heading = `h${headingLevel}` as 'h2';
+
+const shells = {
+  'outline-soft': 'rounded border-2 border-border p-[var(--space-card-pad-sm)]',
+  'outline-muted': 'rounded-3xl border border-border-muted p-[var(--space-card-pad-sm)]',
+  card: 'rounded bg-surface p-[19px_19px_25px] shadow-card',
+};
+---
+
+<article class:list={['h-full', shells[variant]]}>
+  <Heading class="m-0 font-heading text-xl font-bold">
+    <a href={href} class="text-heading no-underline hover:underline">{title}</a>
+  </Heading>
+
+  {meta && <p class="mt-1 mb-0 text-sm text-muted-text">{meta}</p>}
+
+  <p class="mt-3 mb-0 text-sm text-fg">{excerpt}</p>
+
+  <p class="mt-3 mb-0">
+    <a href={href} class="text-sm font-bold text-muted-text no-underline hover:underline">
+      {moreLabel}
+    </a>
+  </p>
+</article>

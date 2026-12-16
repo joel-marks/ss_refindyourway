@@ -1,0 +1,55 @@
+a         	hello@refindyourway.co.uk
+a         	07897 246800
+a         	South Oxfordshire, OX11 9AX, UK
+a         	hello@refindyourway.co.uk
+a         	07897 246800
+a         	South Oxfordshire, OX11 9AX, UK
+a         	Home
+a         	About
+a         	Testimonials
+a         	Training
+a         	Supervision
+a         	Blog
+a         	Home
+a         	About
+a         	Testimonials
+a         	Training
+a         	Supervision
+a         	Blog
+h1        	Solution Focused
+a         	B is for Beginning and H is for Hope
+span      	Jun 25, 2025
+p         	|
+a         	Solution Focused
+p         	I have been thinking about where to begin this first mini blog for Re-find Your Way. I hope that by providing information on how Solution Focused sessions begin, this will help to increase your understanding of the approach.   For me, inspiration can come from many...
+a         	read more
+a         	I is for Instead
+span      	Jun 25, 2025
+p         	|
+a         	Solution Focused
+p         	I was gifted a very beautiful book by a good friend for Christmas. Roots of Happiness, 100 words for joy and hope written by Susie Dent. The introduction to the book resonated with the me. It reflects what I witness in the conversations I have, with people who are...
+a         	read more
+a         	N is for Noticing
+span      	Jun 25, 2025
+p         	|
+a         	Solution Focused
+p         	I was talking recently with a client, Gemma (not her real name), who described herself as ‘numb’. In my work as a Solution Focused Practitioner, I often notice that clients struggle to notice the moments or the smallest glimmers where things are a little better for...
+a         	read more
+h2        	Join Our Community
+p         	Stay updated with the latest insights and tips on therapeutic and coaching practices. Sign up for our newsletter and never miss a post from Refind Your Way.
+h2        	Success!
+label     	Email
+span      	Subscribe
+h5        	ReFind Your Way
+p         	Solution Focused Therapeutic and Coaching Conversations helping you discover your path forward.
+h5        	How to reach us
+p         	hello@refindyourway.co.uk
+span      	07897 246800
+span      	South Oxfordshire, OX11 9AX
+h5        	Quick Links
+p         	Home
+p         	Training
+p         	Supervision
+p         	Blog
+p         	Contact
+span      	© 2025 S. Stobart | web services Joel Marks | carbon neutral hosting

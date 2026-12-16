@@ -1,0 +1,115 @@
+---
+/**
+ * Document shell: head, fonts, chrome, page slot.
+ *
+ * `<title>` strings are the live site's own, and metadata uses the one
+ * canonical spelling of the site name (CLAUDE.md D10) even though visible copy
+ * keeps the five spellings the source has.
+ */
+import { Font } from 'astro:assets';
+import '../styles/global.css';
+
+import logo from '../assets/images/logo.png';
+import logosGroup from '../assets/images/logos-group.png';
+
+import TopContactBar from '../components/chrome/TopContactBar.astro';
+import SiteHeader from '../components/chrome/SiteHeader.astro';
+import SiteFooter from '../components/chrome/SiteFooter.astro';
+
+import {
+  SITE_NAME,
+  SITE_LOCALE,
+  topBarItems,
+  navItems,
+  footerColumns,
+  copyright,
+  MENU_LABEL,
+} from '../data/site';
+
+interface Props {
+  /** Full <title>, exactly as the live page has it. */
+  title: string;
+  description?: string;
+  /** Canonical path, with leading and trailing slashes. */
+  path: string;
+  bodyClass?: string;
+}
+
+const { title, description, path, bodyClass } = Astro.props;
+
+const canonical = new URL(path, Astro.site).href;
+---
+
+<html lang={SITE_LOCALE}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    <link rel="canonical" href={canonical} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:title" content={title} />
+    {description && <meta property="og:description" content={description} />}
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="en_GB" />
+
+    {/* Derived from the logo's leaf mark; the live site has none (D11). */}
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#546767" />
+
+    <Font cssVariable="--font-heading-face" preload />
+    <Font cssVariable="--font-body-face" preload />
+  </head>
+
+  <body class={bodyClass}>
+    <a href="#main" class="skip-link">Skip to content</a>
+
+    <TopContactBar items={topBarItems} align="end" />
+
+    <SiteHeader
+      logo={logo}
+      logoAlt={SITE_NAME}
+      logoHref="/"
+      logoWidth={204}
+      logoHeight={94}
+      nav={navItems}
+      currentPath={path}
+      menuLabel={MENU_LABEL}
+    />
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <SiteFooter
+      columns={footerColumns}
+      badges={{
+        src: logosGroup,
+        alt: 'UKASFP Practice Accredited Member and International Alliance of Solution-Focused Teaching Institutes logos',
+        width: 295,
+      }}
+      copyright={copyright}
+    />
+  </body>
+</html>
+
+<style>
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 100;
+    padding: 12px 24px;
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+
+  .skip-link:focus {
+    left: 0;
+  }
+</style>

@@ -1,0 +1,87 @@
+a         	hello@refindyourway.co.uk
+a         	07897 246800
+a         	South Oxfordshire, OX11 9AX, UK
+a         	hello@refindyourway.co.uk
+a         	07897 246800
+a         	South Oxfordshire, OX11 9AX, UK
+a         	Home
+a         	About
+a         	Testimonials
+a         	Training
+a         	Supervision
+a         	Blog
+a         	Home
+a         	About
+a         	Testimonials
+a         	Training
+a         	Supervision
+a         	Blog
+p         	Re-Find Your Way
+h1        	Solution Focused Therapeutic and Coaching Conversations
+p         	Helping people experiencing a divorce or relationship breakdown to shape a positive future
+p         	Helping bereaved individuals rebuild their lives after loss
+p         	Helping family solicitors provide their expertise to more clients
+span      	Find out more
+p         	Have you found yourself at an unexpected and unwelcome point in your life?
+p         	Has the life you had imagined and were living become unravelled?
+p         	Do you feel you need support to navigate your way through a difficult time?
+p         	Would you like to re-find yourself and re-find a way forward?
+strong    	Divorce
+strong    	Relationship Breakdown
+strong    	Bereavement
+strong    	Solution focused conversations can help
+h2        	What is Solution Focused Practice
+p         	Solution Focused Practice (SFP) or Solution Focused Brief Therapy (SFBT) is an evidence based, hopeful and forward looking therapeutic and coaching approach. It is now adopted widely within counselling, health, social work, education, sport, team development and organisational change. Solution focused conversations help and support people to find ways to cope, manage or overcome the challenges that they are facing, in ways that are right for them. Research has shown the approach to be highly effective, with people on average requiring four or five sessions, although some may need more.
+p         	“Brief” describes the brevity of the approach: it is as short-term as is required by the client. It is non-prescriptive in that SF practitioners believe clients should decide for themselves how many sessions they need, and how often they need them.
+h2        	What can you expect from a Solution Focused conversation?
+p         	Within the first session, you will be supported to explore and identify your hopes. The approach is collaborative and will enable you to create a clear vision of how you want your life to be, and how you would like things to be different. The conversations help you to move forwards, rather than revisiting and spending time analysing the challenges of your past. Each session will help you to remember, or to recognise, your skills and personal qualities.
+p         	The Solution Focused approach respects and treats you as the expert in your own life and does not attempt to label or diagnose. It is empowering and can generate positive feelings of hope, self-worth and increased confidence. Many people notice and report significant changes within their lives within short periods of time.
+h2        	Benefits of Solution Focused Practice?
+p         	Solution focused conversations are refreshing, effective and affordable. They are future focused and bring hope in any situation. Many therapeutic interventions are known for being long-term commitments, placing demands on people’s time and financial resources. Solution Focused Practice is meant to be short-term (brief) which means that the cost is lower and is therefore more accessible and affordable.
+p         	For people experiencing separation and divorce, the space provided by Solution Focused conversations can give you the support you need, while leaving mediators and solicitors to progress the legal work.
+h2        	Re-find your Way – Practicalities and Details
+p         	Solution Focused coaching and therapy conversations can be held via video call or phone. You choose the modality that you would prefer.
+p         	Sessions are typically 45 minutes to an hour, confidential and cost £70.
+p         	If you feel that you would benefit from a Solution Focused conversation, please feel free to contact me, Susannah Stobart, for an initial 20 minute consultation, free of charge.
+p         	To arrange an appointment email via hello@refindyourway.co.uk or message on 07897 246800.
+h2        	About Susannah Stobart – Solution Focused Practitioner
+p         	I was introduced to Solution Focused Practice (SFP) in 2013. Since that time, it has changed the course of my work and personal life. Through the many conversations I have had, I believe passionately that SFP is an effective approach no matter how challenging a person’s situation.
+p         	I am accredited by both the UK Association of Solution Focused Practitioners (UKASFP) and the International Alliance of Solution Focused Teaching Institutes (IASTI) as a Solution Focused Practitioner, based in Oxfordshire, speaking to clients by phone or video call. Alongside my independent practice I work as an Associate with Green Tree Therapy and am part of the coaching team for Compass Resolution who support separating and divorcing clients go through mediation. As of October 2025 I will be embarking on a year's Diploma in Family Law Supervision.
+p         	I undertake regular training and both 1:1 and group supervision. As an active member within the UKASFP (UK Association of Solution Focused Practitioners) I chaired the committee organising the 2023 Conference in Oxford, ‘From Dreaming Spires to Inspiring Dreams’ and am one of the hosts for the conference in Bradford in 2025.
+p         	On a personal note, I am widowed, divorced and a single parent of two grown-up children. I also work as a registered Speech and Language Therapist with adults who have acquired communication difficulties.
+p         	I am truly passionate about my work and the changes the SF approach can bring for people and their lives. If you would like to find out more, I’d be delighted to chat about SFP and how it can help you.
+h3        	Blog
+a         	B is for Beginning and H is for Hope
+p         	I have been thinking about where to begin this first mini blog for Re-find Your Way. I hope that...
+a         	read more
+a         	I is for Instead
+p         	I was gifted a very beautiful book by a good friend for Christmas. Roots of Happiness, 100 words...
+a         	read more
+a         	N is for Noticing
+p         	I was talking recently with a client, Gemma (not her real name), who described herself as ‘numb’....
+a         	read more
+h3        	Testimonials
+strong    	"Susannah has helped me make drastic changes in my life – from achieving a better work-life balance to restructuring my entire day. I feel I can take better care of myself now."
+p         	Anon.
+strong    	"The extraordinary thing about Susannah’s approach is that it is expansive and deeply creative; you are the one writing the next chapter in your life. She has an ability to harness the power of your own words to help get you where you want to be. After a long time, I finally feel as though my life is my own again."
+p         	Anon.
+strong    	"The conversation was really helpful – it opened my eyes to how I want to be. I spoke a lot more than I thought I would. I surprised myself"
+p         	Mr. D.
+h3        	Get in touch
+label     	Name
+label     	Email Address
+label     	Message
+button    	Submit
+h5        	ReFind Your Way
+p         	Solution Focused Therapeutic and Coaching Conversations helping you discover your path forward.
+h5        	How to reach us
+p         	hello@refindyourway.co.uk
+span      	07897 246800
+span      	South Oxfordshire, OX11 9AX
+h5        	Quick Links
+p         	Home
+p         	Training
+p         	Supervision
+p         	Blog
+p         	Contact
+span      	© 2025 S. Stobart | web services Joel Marks | carbon neutral hosting

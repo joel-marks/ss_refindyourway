@@ -1,0 +1,36 @@
+---
+/**
+ * Previous / next links under a post. The arrow glyphs and their spacing are
+ * reproduced from the source markup ("← " before, " →" after).
+ */
+interface Props {
+  prev?: { title: string; href: string };
+  next?: { title: string; href: string };
+  label: string;
+}
+
+const { prev, next, label } = Astro.props;
+---
+
+{
+  (prev || next) && (
+    <nav aria-label={label} class="mt-[var(--space-row-y)] flex flex-wrap justify-between gap-4">
+      <span>
+        {prev && (
+          <a href={prev.href} rel="prev" class="text-body text-link no-underline hover:underline">
+            <span>← </span>
+            <span>{prev.title}</span>
+          </a>
+        )}
+      </span>
+      <span class="text-end">
+        {next && (
+          <a href={next.href} rel="next" class="text-body text-link no-underline hover:underline">
+            <span>{next.title}</span>
+            <span> →</span>
+          </a>
+        )}
+      </span>
+    </nav>
+  )
+}

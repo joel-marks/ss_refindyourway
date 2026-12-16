@@ -1,0 +1,437 @@
+[
+ {
+  "tag": "a",
+  "path": "div[1]/div[1]/header[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/nav[1]/ul[1]/li[1]/a[1]/#text",
+  "text": "hello@refindyourway.co.uk"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/div[1]/header[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/nav[1]/ul[1]/li[2]/a[1]/#text",
+  "text": "07897 246800"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/div[1]/header[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/nav[1]/ul[1]/li[3]/a[1]/#text",
+  "text": "South Oxfordshire, OX11 9AX, UK"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/div[1]/header[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[1]/a[1]/#text",
+  "text": "hello@refindyourway.co.uk"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/div[1]/header[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[2]/a[1]/#text",
+  "text": "07897 246800"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/div[1]/header[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[3]/a[1]/#text",
+  "text": "South Oxfordshire, OX11 9AX, UK"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/div[1]/header[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[2]/div[1]/nav[1]/ul[1]/li[1]/a[1]/#text",
+  "text": "Home"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/div[1]/header[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[2]/div[1]/nav[1]/ul[1]/li[2]/a[1]/#text",
+  "text": "About"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/div[1]/header[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[2]/div[1]/nav[1]/ul[1]/li[3]/a[1]/#text",
+  "text": "Testimonials"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/div[1]/header[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[2]/div[1]/nav[1]/ul[1]/li[4]/a[1]/#text",
+  "text": "Training"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/div[1]/header[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[2]/div[1]/nav[1]/ul[1]/li[5]/a[1]/#text",
+  "text": "Supervision"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/div[1]/header[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[2]/div[1]/nav[1]/ul[1]/li[6]/a[1]/#text",
+  "text": "Blog"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/div[1]/header[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/ul[1]/li[1]/a[1]/#text",
+  "text": "Home"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/div[1]/header[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/ul[1]/li[2]/a[1]/#text",
+  "text": "About"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/div[1]/header[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/ul[1]/li[3]/a[1]/#text",
+  "text": "Testimonials"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/div[1]/header[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/ul[1]/li[4]/a[1]/#text",
+  "text": "Training"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/div[1]/header[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/ul[1]/li[5]/a[1]/#text",
+  "text": "Supervision"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/div[1]/header[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/ul[1]/li[6]/a[1]/#text",
+  "text": "Blog"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/p[1]/#text",
+  "text": "Re-Find Your Way"
+ },
+ {
+  "tag": "h1",
+  "path": "div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/h1[1]/#text",
+  "text": "Solution Focused Therapeutic and Coaching Conversations"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[3]/div[1]/div[2]/div[1]/p[1]/#text",
+  "text": "Helping people experiencing a divorce or relationship breakdown to shape a positive future"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[4]/div[1]/div[2]/div[1]/p[1]/#text",
+  "text": "Helping bereaved individuals rebuild their lives after loss"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[5]/div[1]/div[2]/div[1]/p[1]/#text",
+  "text": "Helping family solicitors provide their expertise to more clients"
+ },
+ {
+  "tag": "span",
+  "path": "div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[6]/a[1]/span[1]/#text",
+  "text": "Find out more"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/p[1]/#text",
+  "text": "Have you found yourself at an unexpected and unwelcome point in your life?"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/p[1]/#text",
+  "text": "Has the life you had imagined and were living become unravelled?"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/p[1]/#text",
+  "text": "Do you feel you need support to navigate your way through a difficult time?"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/p[1]/#text",
+  "text": "Would you like to re-find yourself and re-find a way forward?"
+ },
+ {
+  "tag": "strong",
+  "path": "div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/div[2]/div[1]/p[1]/strong[1]/#text",
+  "text": "Divorce"
+ },
+ {
+  "tag": "strong",
+  "path": "div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[2]/div[1]/div[1]/div[2]/div[1]/p[1]/strong[1]/#text",
+  "text": "Relationship Breakdown"
+ },
+ {
+  "tag": "strong",
+  "path": "div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[3]/div[1]/div[1]/div[2]/div[1]/p[1]/strong[1]/#text",
+  "text": "Bereavement"
+ },
+ {
+  "tag": "strong",
+  "path": "div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/p[1]/strong[1]/#text",
+  "text": "Solution focused conversations can help"
+ },
+ {
+  "tag": "h2",
+  "path": "div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[3]/div[1]/div[1]/div[1]/div[1]/h2[1]/#text",
+  "text": "What is Solution Focused Practice"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[3]/div[2]/div[2]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/p[1]/#text",
+  "text": "Solution Focused Practice (SFP) or Solution Focused Brief Therapy (SFBT) is an evidence based, hopeful and forward looking therapeutic and coaching approach. It is now adopted widely within counselling, health, social work, education, sport, team development and organisational change. Solution focused conversations help and support people to find ways to cope, manage or overcome the challenges that they are facing, in ways that are right for them. Research has shown the approach to be highly effective, with people on average requiring four or five sessions, although some may need more."
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[3]/div[2]/div[2]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/p[2]/#text",
+  "text": "“Brief” describes the brevity of the approach: it is as short-term as is required by the client. It is non-prescriptive in that SF practitioners believe clients should decide for themselves how many sessions they need, and how often they need them."
+ },
+ {
+  "tag": "h2",
+  "path": "div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[4]/div[1]/div[1]/div[1]/div[1]/h2[1]/#text",
+  "text": "What can you expect from a Solution Focused conversation?"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[4]/div[2]/div[1]/div[1]/div[1]/p[1]/#text",
+  "text": "Within the first session, you will be supported to explore and identify your hopes. The approach is collaborative and will enable you to create a clear vision of how you want your life to be, and how you would like things to be different. The conversations help you to move forwards, rather than revisiting and spending time analysing the challenges of your past. Each session will help you to remember, or to recognise, your skills and personal qualities."
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[4]/div[2]/div[1]/div[1]/div[1]/p[2]/#text",
+  "text": "The Solution Focused approach respects and treats you as the expert in your own life and does not attempt to label or diagnose. It is empowering and can generate positive feelings of hope, self-worth and increased confidence. Many people notice and report significant changes within their lives within short periods of time."
+ },
+ {
+  "tag": "h2",
+  "path": "div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[5]/div[1]/div[1]/div[1]/div[1]/h2[1]/#text",
+  "text": "Benefits of Solution Focused Practice?"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[5]/div[2]/div[2]/div[1]/div[1]/p[1]/#text",
+  "text": "Solution focused conversations are refreshing, effective and affordable. They are future focused and bring hope in any situation. Many therapeutic interventions are known for being long-term commitments, placing demands on people’s time and financial resources. Solution Focused Practice is meant to be short-term (brief) which means that the cost is lower and is therefore more accessible and affordable."
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[5]/div[2]/div[2]/div[1]/div[1]/p[2]/#text",
+  "text": "For people experiencing separation and divorce, the space provided by Solution Focused conversations can give you the support you need, while leaving mediators and solicitors to progress the legal work."
+ },
+ {
+  "tag": "h2",
+  "path": "div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[6]/div[1]/div[1]/div[1]/div[1]/h2[1]/#text",
+  "text": "Re-find your Way – Practicalities and Details"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[6]/div[2]/div[1]/div[1]/div[1]/p[2]/#text",
+  "text": "Solution Focused coaching and therapy conversations can be held via video call or phone. You choose the modality that you would prefer."
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[6]/div[2]/div[1]/div[1]/div[1]/p[3]/#text",
+  "text": "Sessions are typically 45 minutes to an hour, confidential and cost £70."
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[6]/div[2]/div[1]/div[1]/div[1]/p[4]/#text",
+  "text": "If you feel that you would benefit from a Solution Focused conversation, please feel free to contact me, Susannah Stobart, for an initial 20 minute consultation, free of charge."
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[6]/div[2]/div[1]/div[1]/div[1]/p[5]/#text",
+  "text": "To arrange an appointment email via hello@refindyourway.co.uk or message on 07897 246800."
+ },
+ {
+  "tag": "h2",
+  "path": "div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[7]/div[1]/div[1]/div[1]/div[1]/h2[1]/#text",
+  "text": "About Susannah Stobart – Solution Focused Practitioner"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[7]/div[2]/div[2]/div[1]/div[1]/p[1]/#text",
+  "text": "I was introduced to Solution Focused Practice (SFP) in 2013. Since that time, it has changed the course of my work and personal life. Through the many conversations I have had, I believe passionately that SFP is an effective approach no matter how challenging a person’s situation."
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[7]/div[2]/div[2]/div[1]/div[1]/p[2]/#text",
+  "text": "I am accredited by both the UK Association of Solution Focused Practitioners (UKASFP) and the International Alliance of Solution Focused Teaching Institutes (IASTI) as a Solution Focused Practitioner, based in Oxfordshire, speaking to clients by phone or video call. Alongside my independent practice I work as an Associate with Green Tree Therapy and am part of the coaching team for Compass Resolution who support separating and divorcing clients go through mediation. As of October 2025 I will be embarking on a year's Diploma in Family Law Supervision."
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[7]/div[2]/div[2]/div[1]/div[1]/p[3]/#text",
+  "text": "I undertake regular training and both 1:1 and group supervision. As an active member within the UKASFP (UK Association of Solution Focused Practitioners) I chaired the committee organising the 2023 Conference in Oxford, ‘From Dreaming Spires to Inspiring Dreams’ and am one of the hosts for the conference in Bradford in 2025."
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[7]/div[2]/div[2]/div[1]/div[1]/p[4]/#text",
+  "text": "On a personal note, I am widowed, divorced and a single parent of two grown-up children. I also work as a registered Speech and Language Therapist with adults who have acquired communication difficulties."
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[7]/div[2]/div[2]/div[1]/div[1]/p[5]/#text",
+  "text": "I am truly passionate about my work and the changes the SF approach can bring for people and their lives. If you would like to find out more, I’d be delighted to chat about SFP and how it can help you."
+ },
+ {
+  "tag": "h3",
+  "path": "div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[8]/div[1]/div[1]/div[1]/div[1]/h3[1]/#text",
+  "text": "Blog"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[8]/div[1]/div[1]/div[2]/div[1]/div[1]/article[1]/h2[1]/a[1]/#text",
+  "text": "B is for Beginning and H is for Hope"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[8]/div[1]/div[1]/div[2]/div[1]/div[1]/article[1]/div[1]/div[1]/p[1]/#text",
+  "text": "I have been thinking about where to begin this first mini blog for Re-find Your Way. I hope that..."
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[8]/div[1]/div[1]/div[2]/div[1]/div[1]/article[1]/div[1]/a[1]/#text",
+  "text": "read more"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[8]/div[1]/div[1]/div[2]/div[1]/div[1]/article[2]/h2[1]/a[1]/#text",
+  "text": "I is for Instead"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[8]/div[1]/div[1]/div[2]/div[1]/div[1]/article[2]/div[1]/div[1]/p[1]/#text",
+  "text": "I was gifted a very beautiful book by a good friend for Christmas. Roots of Happiness, 100 words..."
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[8]/div[1]/div[1]/div[2]/div[1]/div[1]/article[2]/div[1]/a[1]/#text",
+  "text": "read more"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[8]/div[1]/div[1]/div[2]/div[1]/div[1]/article[3]/h2[1]/a[1]/#text",
+  "text": "N is for Noticing"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[8]/div[1]/div[1]/div[2]/div[1]/div[1]/article[3]/div[1]/div[1]/p[1]/#text",
+  "text": "I was talking recently with a client, Gemma (not her real name), who described herself as ‘numb’...."
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[8]/div[1]/div[1]/div[2]/div[1]/div[1]/article[3]/div[1]/a[1]/#text",
+  "text": "read more"
+ },
+ {
+  "tag": "h3",
+  "path": "div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[8]/div[2]/div[1]/div[1]/div[1]/h3[1]/#text",
+  "text": "Testimonials"
+ },
+ {
+  "tag": "strong",
+  "path": "div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[8]/div[3]/div[1]/div[1]/div[1]/p[1]/strong[1]/#text",
+  "text": "\"Susannah has helped me make drastic changes in my life – from achieving a better work-life balance to restructuring my entire day. I feel I can take better care of myself now.\""
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[8]/div[3]/div[1]/div[1]/div[1]/p[2]/#text",
+  "text": "Anon."
+ },
+ {
+  "tag": "strong",
+  "path": "div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[8]/div[3]/div[2]/div[1]/div[1]/p[1]/strong[1]/#text",
+  "text": "\"The extraordinary thing about Susannah’s approach is that it is expansive and deeply creative; you are the one writing the next chapter in your life. She has an ability to harness the power of your own words to help get you where you want to be. After a long time, I finally feel as though my life is my own again.\""
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[8]/div[3]/div[2]/div[1]/div[1]/p[2]/#text",
+  "text": "Anon."
+ },
+ {
+  "tag": "strong",
+  "path": "div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[8]/div[3]/div[3]/div[1]/div[1]/p[1]/strong[1]/#text",
+  "text": "\"The conversation was really helpful – it opened my eyes to how I want to be. I spoke a lot more than I thought I would. I surprised myself\""
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[8]/div[3]/div[3]/div[1]/div[1]/p[2]/#text",
+  "text": "Mr. D."
+ },
+ {
+  "tag": "h3",
+  "path": "div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[9]/div[1]/div[1]/div[1]/div[1]/h3[1]/#text",
+  "text": "Get in touch"
+ },
+ {
+  "tag": "label",
+  "path": "div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[9]/div[1]/div[1]/div[2]/div[2]/form[1]/div[1]/label[1]/#text",
+  "text": "Name"
+ },
+ {
+  "tag": "label",
+  "path": "div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[9]/div[1]/div[1]/div[2]/div[2]/form[1]/div[2]/label[1]/#text",
+  "text": "Email Address"
+ },
+ {
+  "tag": "label",
+  "path": "div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[9]/div[1]/div[1]/div[2]/div[2]/form[1]/div[3]/label[1]/#text",
+  "text": "Message"
+ },
+ {
+  "tag": "button",
+  "path": "div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[9]/div[1]/div[1]/div[2]/div[2]/form[1]/div[4]/div[1]/button[1]/#text",
+  "text": "Submit"
+ },
+ {
+  "tag": "h5",
+  "path": "div[1]/div[1]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/h5[1]/#text",
+  "text": "ReFind Your Way"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/p[1]/#text",
+  "text": "Solution Focused Therapeutic and Coaching Conversations helping you discover your path forward."
+ },
+ {
+  "tag": "h5",
+  "path": "div[1]/div[1]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/h5[1]/#text",
+  "text": "How to reach us"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/p[1]/#text",
+  "text": "hello@refindyourway.co.uk"
+ },
+ {
+  "tag": "span",
+  "path": "div[1]/div[1]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[2]/div[3]/div[1]/p[1]/span[1]/#text",
+  "text": "07897 246800"
+ },
+ {
+  "tag": "span",
+  "path": "div[1]/div[1]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[2]/div[4]/div[1]/p[1]/span[1]/#text",
+  "text": "South Oxfordshire, OX11 9AX"
+ },
+ {
+  "tag": "h5",
+  "path": "div[1]/div[1]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[3]/div[1]/div[1]/h5[1]/#text",
+  "text": "Quick Links"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[3]/div[2]/div[1]/p[1]/#text",
+  "text": "Home"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[3]/div[3]/div[1]/p[1]/#text",
+  "text": "Training"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[3]/div[4]/div[1]/p[1]/#text",
+  "text": "Supervision"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[3]/div[5]/div[1]/p[1]/#text",
+  "text": "Blog"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[3]/div[6]/div[1]/p[1]/#text",
+  "text": "Contact"
+ },
+ {
+  "tag": "span",
+  "path": "div[1]/div[1]/div[1]/footer[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/p[1]/span[1]/#text",
+  "text": "© 2025 S. Stobart | web services Joel Marks | carbon neutral hosting"
+ }
+]

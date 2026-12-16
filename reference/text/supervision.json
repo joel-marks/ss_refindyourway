@@ -1,0 +1,232 @@
+[
+ {
+  "tag": "a",
+  "path": "div[1]/div[1]/header[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/nav[1]/ul[1]/li[1]/a[1]/#text",
+  "text": "hello@refindyourway.co.uk"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/div[1]/header[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/nav[1]/ul[1]/li[2]/a[1]/#text",
+  "text": "07897 246800"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/div[1]/header[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/nav[1]/ul[1]/li[3]/a[1]/#text",
+  "text": "South Oxfordshire, OX11 9AX, UK"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/div[1]/header[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[1]/a[1]/#text",
+  "text": "hello@refindyourway.co.uk"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/div[1]/header[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[2]/a[1]/#text",
+  "text": "07897 246800"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/div[1]/header[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/ul[1]/li[3]/a[1]/#text",
+  "text": "South Oxfordshire, OX11 9AX, UK"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/div[1]/header[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[2]/div[1]/nav[1]/ul[1]/li[1]/a[1]/#text",
+  "text": "Home"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/div[1]/header[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[2]/div[1]/nav[1]/ul[1]/li[2]/a[1]/#text",
+  "text": "About"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/div[1]/header[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[2]/div[1]/nav[1]/ul[1]/li[3]/a[1]/#text",
+  "text": "Testimonials"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/div[1]/header[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[2]/div[1]/nav[1]/ul[1]/li[4]/a[1]/#text",
+  "text": "Training"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/div[1]/header[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[2]/div[1]/nav[1]/ul[1]/li[5]/a[1]/#text",
+  "text": "Supervision"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/div[1]/header[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[2]/div[1]/nav[1]/ul[1]/li[6]/a[1]/#text",
+  "text": "Blog"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/div[1]/header[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/ul[1]/li[1]/a[1]/#text",
+  "text": "Home"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/div[1]/header[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/ul[1]/li[2]/a[1]/#text",
+  "text": "About"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/div[1]/header[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/ul[1]/li[3]/a[1]/#text",
+  "text": "Testimonials"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/div[1]/header[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/ul[1]/li[4]/a[1]/#text",
+  "text": "Training"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/div[1]/header[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/ul[1]/li[5]/a[1]/#text",
+  "text": "Supervision"
+ },
+ {
+  "tag": "a",
+  "path": "div[1]/div[1]/header[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/ul[1]/li[6]/a[1]/#text",
+  "text": "Blog"
+ },
+ {
+  "tag": "h2",
+  "path": "div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/h2[1]/#text",
+  "text": "Solution Focused Supervision"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/div[1]/p[1]/#text",
+  "text": "Are you looking to develop your SF skills further?"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[3]/div[1]/div[2]/div[1]/p[1]/#text",
+  "text": "Would you like help with clients that you might be finding difficult?"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[4]/div[1]/div[2]/div[1]/p[1]/#text",
+  "text": "Do you need a session to help reconnect with SF?"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[5]/div[1]/p[1]/#text",
+  "text": "Supervision can be a valuable next step."
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[5]/div[1]/p[2]/#text",
+  "text": "Kidge Burns and Susannah Stobart are experienced trainers and practitioners of Solution Focused Practice. We offer online supervision sessions for individuals or small groups who are using the approach in a range of settings—including healthcare, social prescribing, pastoral care, and counselling."
+ },
+ {
+  "tag": "strong",
+  "path": "div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[5]/div[1]/p[3]/strong[1]/#text",
+  "text": "Cost: £60"
+ },
+ {
+  "tag": "h3",
+  "path": "div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/h3[1]/#text",
+  "text": "Professional development opportunities in Solution Focused Brief Therapy"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/p[1]/#text",
+  "text": "Our Sessions Provide a Supportive Space To"
+ },
+ {
+  "tag": "h4",
+  "path": "div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/div[1]/div[2]/h4[1]/#text",
+  "text": "Reflect on your developing Solution Focused practice"
+ },
+ {
+  "tag": "h4",
+  "path": "div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[2]/div[1]/div[1]/div[2]/h4[1]/#text",
+  "text": "Build greater confidence in using the approach in your own context"
+ },
+ {
+  "tag": "h4",
+  "path": "div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[3]/div[1]/div[1]/div[2]/h4[1]/#text",
+  "text": "Refine your use of Solution Focused language"
+ },
+ {
+  "tag": "h4",
+  "path": "div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[4]/div[1]/div[1]/div[2]/h4[1]/#text",
+  "text": "Explore challenges and notice what’s already working"
+ },
+ {
+  "tag": "h4",
+  "path": "div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[5]/div[1]/div[1]/div[2]/h4[1]/#text",
+  "text": "Stay connected to the Solution Focused assumptions and mindset"
+ },
+ {
+  "tag": "span",
+  "path": "div[1]/div[1]/div[1]/div[1]/article[1]/div[1]/div[1]/div[1]/div[2]/div[3]/div[1]/div[1]/a[1]/span[1]/#text",
+  "text": "Reserve your place"
+ },
+ {
+  "tag": "h5",
+  "path": "div[1]/div[1]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/h5[1]/#text",
+  "text": "ReFind Your Way"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[1]/div[2]/div[1]/p[1]/#text",
+  "text": "Solution Focused Therapeutic and Coaching Conversations helping you discover your path forward."
+ },
+ {
+  "tag": "h5",
+  "path": "div[1]/div[1]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[2]/div[1]/div[1]/h5[1]/#text",
+  "text": "How to reach us"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[2]/div[2]/div[1]/p[1]/#text",
+  "text": "hello@refindyourway.co.uk"
+ },
+ {
+  "tag": "span",
+  "path": "div[1]/div[1]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[2]/div[3]/div[1]/p[1]/span[1]/#text",
+  "text": "07897 246800"
+ },
+ {
+  "tag": "span",
+  "path": "div[1]/div[1]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[2]/div[4]/div[1]/p[1]/span[1]/#text",
+  "text": "South Oxfordshire, OX11 9AX"
+ },
+ {
+  "tag": "h5",
+  "path": "div[1]/div[1]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[3]/div[1]/div[1]/h5[1]/#text",
+  "text": "Quick Links"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[3]/div[2]/div[1]/p[1]/#text",
+  "text": "Home"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[3]/div[3]/div[1]/p[1]/#text",
+  "text": "Training"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[3]/div[4]/div[1]/p[1]/#text",
+  "text": "Supervision"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[3]/div[5]/div[1]/p[1]/#text",
+  "text": "Blog"
+ },
+ {
+  "tag": "p",
+  "path": "div[1]/div[1]/div[1]/footer[1]/div[1]/div[1]/div[1]/div[3]/div[6]/div[1]/p[1]/#text",
+  "text": "Contact"
+ },
+ {
+  "tag": "span",
+  "path": "div[1]/div[1]/div[1]/footer[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/p[1]/span[1]/#text",
+  "text": "© 2025 S. Stobart | web services Joel Marks | carbon neutral hosting"
+ }
+]

@@ -1,0 +1,66 @@
+---
+/**
+ * The contact form, built in full but not yet wired up.
+ *
+ * Per CLAUDE.md: the OpenSendForm endpoint is not available yet, so `action`
+ * points at a clearly marked placeholder, the submit button is disabled, and
+ * a visible notice sits beside it. The live site's reCAPTCHA widget is not
+ * ported (CLAUDE.md D9).
+ */
+import FormField from './FormField.astro';
+import Button from '../content/Button.astro';
+
+export interface Field {
+  type: 'text' | 'email' | 'textarea';
+  name: string;
+  id: string;
+  label: string;
+  placeholder: string;
+  required?: boolean;
+  /** Full-width rather than sharing a row. */
+  wide?: boolean;
+  autocomplete?: string;
+}
+
+interface Props {
+  action: string;
+  method?: string;
+  fields: Field[];
+  submitLabel: string;
+  disabled?: boolean;
+  notice?: string;
+}
+
+const {
+  action,
+  method = 'post',
+  fields,
+  submitLabel,
+  disabled = false,
+  notice,
+} = Astro.props;
+
+const inline = fields.filter((f) => !f.wide);
+const wide = fields.filter((f) => f.wide);
+---
+
+<form action={action} method={method} class="flex flex-col gap-[var(--space-module)]">
+  <div class="grid grid-cols-1 gap-[var(--space-module)] lg:grid-cols-2">
+    {inline.map((field) => <FormField {...field} />)}
+  </div>
+
+  {wide.map((field) => <FormField {...field} />)}
+
+  <div class="flex flex-wrap items-center justify-end gap-4">
+    {
+      notice && (
+        <p class="m-0 text-body font-bold text-fg" role="status">
+          {notice}
+        </p>
+      )
+    }
+    <Button type="submit" disabled={disabled} align="end">
+      {submitLabel}
+    </Button>
+  </div>
+</form>

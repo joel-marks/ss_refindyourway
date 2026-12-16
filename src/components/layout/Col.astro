@@ -1,0 +1,21 @@
+---
+/**
+ * One cell of a `Row`. `order` lets a page put the image first in the DOM on
+ * desktop while keeping text-then-image on mobile, which is how the live site
+ * stacks regardless of which side the image is on.
+ */
+interface Props {
+  /** Stacking order below 981px. Lower comes first. */
+  mobileOrder?: number;
+  class?: string;
+}
+
+const { mobileOrder, class: className } = Astro.props;
+---
+
+<div
+  class:list={['min-w-0 lg:order-none', className]}
+  style={mobileOrder !== undefined ? `order: ${mobileOrder}` : undefined}
+>
+  <slot />
+</div>

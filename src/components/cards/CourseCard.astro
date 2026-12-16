@@ -1,0 +1,35 @@
+---
+/**
+ * The outer shell of a Training course block: a bordered card holding three
+ * columns — details and actions, what is covered, what is included.
+ *
+ * Content comes in through slots so no course copy lives in the component.
+ */
+import Row from '../layout/Row.astro';
+import Col from '../layout/Col.astro';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<article
+  class:list={[
+    'rounded-lg border border-border-card bg-surface px-6 py-[14px] shadow-sm',
+    className,
+  ]}
+>
+  <Row cols={[1, 1, 1]} gap="col">
+    <Col class="flex flex-col gap-4">
+      <slot name="details" />
+    </Col>
+    <Col>
+      <slot name="covered" />
+    </Col>
+    <Col>
+      <slot name="included" />
+    </Col>
+  </Row>
+</article>

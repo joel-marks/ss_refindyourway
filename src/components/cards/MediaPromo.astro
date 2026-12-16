@@ -1,0 +1,55 @@
+---
+/**
+ * Image beside a title, body and actions — the book promo on Training.
+ * `imageBackground` paints the column behind the image, which is how the
+ * source frames the cover.
+ */
+import { Image } from 'astro:assets';
+import Row from '../layout/Row.astro';
+import Col from '../layout/Col.astro';
+
+interface Props {
+  image: ImageMetadata;
+  imageAlt: string;
+  imageSide?: 'left' | 'right';
+  imageBackground?: boolean;
+  cols?: [number, number];
+  imageWidth?: number;
+}
+
+const {
+  image,
+  imageAlt,
+  imageSide = 'left',
+  imageBackground = false,
+  cols = [3, 2],
+  imageWidth = 480,
+} = Astro.props;
+
+const media = (
+  <Col mobileOrder={2}>
+    <div
+      class:list={[
+        'flex justify-center rounded p-6',
+        imageBackground && 'bg-[image:var(--gradient-book)]',
+      ]}
+    >
+      <Image
+        src={image}
+        alt={imageAlt}
+        widths={[320, imageWidth]}
+        sizes={`(min-width: 981px) ${imageWidth}px, 80vw`}
+        class="h-auto w-full max-w-[360px] rounded"
+      />
+    </div>
+  </Col>
+);
+---
+
+<Row cols={imageSide === 'left' ? [cols[1], cols[0]] : cols} align="center">
+  {imageSide === 'left' && media}
+  <Col mobileOrder={1} class="flex flex-col gap-4">
+    <slot />
+  </Col>
+  {imageSide === 'right' && media}
+</Row>

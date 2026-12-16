@@ -1,0 +1,96 @@
+---
+/**
+ * Heading over a two-column text/image row — the most-used section on the
+ * site (6× on Home, 2× on Training).
+ *
+ * Below 981px the image always comes after the text whatever `imageSide` says,
+ * which is how the live site stacks.
+ */
+import { Image } from 'astro:assets';
+import Section from '../layout/Section.astro';
+import Row from '../layout/Row.astro';
+import Col from '../layout/Col.astro';
+import SectionHeading from './SectionHeading.astro';
+
+interface Props {
+  id?: string;
+  heading?: string;
+  headingLevel?: 1 | 2 | 3 | 4;
+  headingSize?: 'display' | '4xl' | '3xl' | '2xl' | 'xl';
+  image: ImageMetadata;
+  imageAlt: string;
+  imageSide: 'left' | 'right';
+  background?:
+    | 'warm'
+    | 'cool'
+    | 'sand'
+    | 'grey'
+    | 'white'
+    | 'subtle'
+    | 'sage'
+    | 'sunken'
+    | 'contact';
+  cols?: [number, number];
+  paddingTop?: 'section' | 'tight' | 'none';
+  paddingBottom?: 'section' | 'tight' | 'none' | 'loose';
+  /** Rendered width of the image column in CSS pixels, for srcset sizing. */
+  imageWidth?: number;
+}
+
+const {
+  id,
+  heading,
+  headingLevel = 2,
+  headingSize = '4xl',
+  image,
+  imageAlt,
+  imageSide,
+  background = 'white',
+  cols = [1, 1],
+  paddingTop = 'section',
+  paddingBottom = 'section',
+  imageWidth = 612,
+} = Astro.props;
+---
+
+<Section
+  id={id}
+  background={background}
+  paddingTop={paddingTop}
+  paddingBottom={paddingBottom}
+>
+  {
+    heading && (
+      <SectionHeading
+        level={headingLevel}
+        size={headingSize}
+        align="center"
+        class="mb-[var(--space-row-y)]"
+      >
+        {heading}
+      </SectionHeading>
+    )
+  }
+
+  <Row cols={imageSide === 'left' ? [cols[1], cols[0]] : cols} align="center">
+    {
+      imageSide === 'left' && (
+        <Col mobileOrder={2}>
+          <Image src={image} alt={imageAlt} widths={[480, 768, imageWidth]} sizes={`(min-width: 981px) ${imageWidth}px, 100vw`} />
+        </Col>
+      )
+    }
+
+    <Col mobileOrder={1}>
+      <slot />
+    </Col>
+
+    {
+      imageSide === 'right' && (
+        <Col mobileOrder={2}>
+          <Image src={image} alt={imageAlt} widths={[480, 768, imageWidth]} sizes={`(min-width: 981px) ${imageWidth}px, 100vw`} />
+        </Col>
+      )
+    }
+  </Row>
+</Section>

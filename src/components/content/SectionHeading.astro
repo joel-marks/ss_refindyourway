@@ -1,0 +1,58 @@
+---
+/**
+ * Decouples heading level from visual size, which this site needs: the 32px
+ * treatment is an h3 on Home and on Training, and the 50px treatment is an h1
+ * on a post but an h2 on "Related Posts".
+ */
+type Size = 'display' | '4xl' | '3xl' | '2xl' | 'xl' | 'lg' | 'base-lg' | 'base';
+
+interface Props {
+  level?: 1 | 2 | 3 | 4 | 5 | 6;
+  size?: Size;
+  align?: 'start' | 'center';
+  color?: 'heading' | 'alt' | 'on-accent';
+  weight?: 'normal' | 'bold';
+  class?: string;
+}
+
+const {
+  level = 2,
+  size = '4xl',
+  align = 'center',
+  color = 'heading',
+  weight = 'normal',
+  class: className,
+} = Astro.props;
+
+const Tag = `h${level}` as 'h1';
+
+const sizes: Record<Size, string> = {
+  display: 'text-display',
+  '4xl': 'text-4xl',
+  '3xl': 'text-3xl',
+  '2xl': 'text-2xl',
+  xl: 'text-xl',
+  lg: 'text-lg',
+  'base-lg': 'text-base-lg',
+  base: 'text-base',
+};
+
+const colors = {
+  heading: 'text-heading',
+  alt: 'text-heading-alt',
+  'on-accent': 'text-on-accent',
+};
+---
+
+<Tag
+  class:list={[
+    'font-heading',
+    sizes[size],
+    colors[color],
+    align === 'center' ? 'text-center' : 'text-start',
+    weight === 'bold' ? 'font-bold' : 'font-normal',
+    className,
+  ]}
+>
+  <slot />
+</Tag>

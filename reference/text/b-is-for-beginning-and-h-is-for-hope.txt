@@ -1,0 +1,66 @@
+a         	hello@refindyourway.co.uk
+a         	07897 246800
+a         	South Oxfordshire, OX11 9AX, UK
+a         	hello@refindyourway.co.uk
+a         	07897 246800
+a         	South Oxfordshire, OX11 9AX, UK
+a         	Home
+a         	About
+a         	Testimonials
+a         	Training
+a         	Supervision
+a         	Blog
+a         	Home
+a         	About
+a         	Testimonials
+a         	Training
+a         	Supervision
+a         	Blog
+h1        	B is for Beginning and H is for Hope
+p         	I have been thinking about where to begin this first mini blog for Re-find Your Way. I hope that by providing information on how Solution Focused sessions begin, this will help to increase your understanding of the approach.
+p         	For me, inspiration can come from many things: books, nature, music, art, people and places. A recent inspiring read was the book, Coaching A-Z, The Extraordinary Use of Ordinary Words by Haesun Moon. It’s a slim, quick and highly recommended read for anyone who engages in conversations. I also wrote a review on this book which is published on the UK Association of Solution Focused Practice website. (https://ukasfp.site-ym.com/page/reviewhmoon).The book is comprised of 26 chapters, each starting with a word beginning with a letter of the alphabet. Following in that style I have chosen B for beginning and H for hope.
+p         	Sessions
+span      	do not
+p         	begin with questions such as:
+p         	“How can I help you?”
+p         	“I want to know how to deal with a narcissist”
+p         	or
+p         	“What brings you here today?”
+p         	“My wife tells me I drink too much and am a workaholic”
+p         	The first of these questions infers that I am the expert and can fix you. The second question is most likely to elicit a description of the problem that you are facing, rather than what you would like to change or where you would like your life to be. Whilst some people wish to talk about their personal situation during sessions, others do not.
+p         	Although this might sound incredible, a Solution Focused practitioner does not need to know anything about a client’s problem, to have a conversation that is helpful for that person. This can be very reassuring to people who do not wish to disclose information that is deeply personal, traumatic or confidential.
+strong    	So, how do SF sessions Begin?
+p         	Solution Focused sessions begin in a different way. Whether by phone, video, text or face to face the beginning questions seek to establish how a client would know that the sessions will have been useful to them. Solution Focused conversations start by working out where someone would like to get to – their ‘endpoint’. Solution Focused practitioners begin by asking a person what they are hoping to be different, seeking to change or wishing to improve in their life. This sets the direction of the work between practitioner and client.
+p         	“What are your hopes from our talking?”
+p         	“To feel more confident when I’m talking with my ex’”
+p         	“How would you know our conversation was helpful?”
+p         	“I’d be doing more than working and have some of my life back”
+p         	With your hoped for endpoint identified the conversation can begin.
+span      	←
+span      	I is for Instead
+h2        	Related Posts
+a         	I is for Instead
+span      	Jun 25, 2025
+p         	|
+a         	Solution Focused
+p         	I was gifted a very beautiful book by a good friend for Christmas. Roots of Happiness, 100 words for joy and hope written by Susie Dent. The introduction to the book resonated with the me. It reflects what I witness in the conversations I have, with people who are...
+a         	read more
+a         	N is for Noticing
+span      	Jun 25, 2025
+p         	|
+a         	Solution Focused
+p         	I was talking recently with a client, Gemma (not her real name), who described herself as ‘numb’. In my work as a Solution Focused Practitioner, I often notice that clients struggle to notice the moments or the smallest glimmers where things are a little better for...
+a         	read more
+h5        	ReFind Your Way
+p         	Solution Focused Therapeutic and Coaching Conversations helping you discover your path forward.
+h5        	How to reach us
+p         	hello@refindyourway.co.uk
+span      	07897 246800
+span      	South Oxfordshire, OX11 9AX
+h5        	Quick Links
+p         	Home
+p         	Training
+p         	Supervision
+p         	Blog
+p         	Contact
+span      	© 2025 S. Stobart | web services Joel Marks | carbon neutral hosting

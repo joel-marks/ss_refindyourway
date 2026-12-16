@@ -1,0 +1,55 @@
+---
+/**
+ * Logo left, nav right. 94px tall and white at ≥981px; below that the ground
+ * becomes `--color-header-mobile` and the nav collapses to the hamburger.
+ */
+import { Image } from 'astro:assets';
+import Container from '../layout/Container.astro';
+import PrimaryNav, { type NavItem } from './PrimaryNav.astro';
+import MobileNav from './MobileNav.astro';
+
+interface Props {
+  logo: ImageMetadata;
+  logoAlt: string;
+  logoHref: string;
+  logoWidth: number;
+  logoHeight: number;
+  nav: NavItem[];
+  currentPath: string;
+  menuLabel: string;
+}
+
+const {
+  logo,
+  logoAlt,
+  logoHref,
+  logoWidth,
+  logoHeight,
+  nav,
+  currentPath,
+  menuLabel,
+} = Astro.props;
+---
+
+<header class="relative w-full bg-header-mobile lg:bg-bg">
+  <Container width="wide">
+    <div class="flex items-center justify-between lg:h-[var(--size-logo-h)]">
+      <a href={logoHref} class="block shrink-0 py-2 lg:py-0">
+        <Image
+          src={logo}
+          alt={logoAlt}
+          width={logoWidth}
+          height={logoHeight}
+          loading="eager"
+          class="h-auto w-[var(--size-logo-w)] max-w-[60vw]"
+        />
+      </a>
+
+      <nav aria-label="Primary" class="hidden lg:block">
+        <PrimaryNav items={nav} currentPath={currentPath} layout="bar" />
+      </nav>
+
+      <MobileNav items={nav} currentPath={currentPath} label={menuLabel} />
+    </div>
+  </Container>
+</header>

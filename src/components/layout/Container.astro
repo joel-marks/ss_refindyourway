@@ -1,0 +1,29 @@
+---
+/**
+ * Max-width wrapper with the page gutter. Used inside `Section`, and directly
+ * by the header and top bar which sit outside the section rhythm.
+ */
+interface Props {
+  width?: 'wide' | 'default' | 'prose' | 'full';
+  class?: string;
+}
+
+const { width = 'wide', class: className } = Astro.props;
+
+const widths = {
+  wide: 'max-w-[var(--width-wide)]',
+  default: 'max-w-[var(--width-default)]',
+  prose: 'max-w-[var(--width-prose)]',
+  full: 'max-w-none',
+} as const;
+---
+
+<div
+  class:list={[
+    'mx-auto w-full px-[var(--space-page-x)]',
+    widths[width],
+    className,
+  ]}
+>
+  <slot />
+</div>

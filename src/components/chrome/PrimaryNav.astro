@@ -1,0 +1,61 @@
+---
+/**
+ * The nav list, shared by the desktop bar and the mobile panel.
+ *
+ * Active state matches the live site: an exact path match, and also any
+ * `#anchor` link that points at the current page — which is why Home, About
+ * and Testimonials are all highlighted on `/`.
+ */
+export interface NavItem {
+  label: string;
+  href: string;
+}
+
+interface Props {
+  items: NavItem[];
+  currentPath: string;
+  layout: 'bar' | 'panel';
+}
+
+const { items, currentPath, layout } = Astro.props;
+
+/** Path part of an href, normalised to a trailing slash. */
+function pathOf(href: string): string {
+  const [path] = href.split('#');
+  if (!path) return currentPath;
+  return path.endsWith('/') ? path : `${path}/`;
+}
+
+const isActive = (href: string) => pathOf(href) === currentPath;
+---
+
+<ul
+  class:list={[
+    'm-0 list-none p-0',
+    layout === 'bar'
+      ? 'flex items-center gap-x-[22px]'
+      : 'flex flex-col gap-y-1',
+  ]}
+>
+  {
+    items.map((item) => (
+      <li>
+        <a
+          href={item.href}
+          aria-current={isActive(item.href) ? 'page' : undefined}
+          class:list={[
+            'block font-body text-nav font-medium uppercase no-underline',
+            layout === 'bar' ? 'py-[31px]' : 'py-2',
+            isActive(item.href)
+              ? 'text-accent'
+              : layout === 'bar'
+                ? 'text-muted-text hover:text-accent'
+                : 'text-fg-mobile-nav hover:text-accent',
+          ]}
+        >
+          {item.label}
+        </a>
+      </li>
+    ))
+  }
+</ul>

@@ -1,0 +1,29 @@
+---
+/** A facilitator: name, role, portrait, then a bio in the default slot. */
+import { Image } from 'astro:assets';
+
+interface Props {
+  name: string;
+  role?: string;
+  image: ImageMetadata;
+  imageAlt: string;
+  imageWidth?: number;
+}
+
+const { name, role, image, imageAlt, imageWidth = 612 } = Astro.props;
+---
+
+<article class="h-full rounded-lg border border-border-card bg-surface px-6 py-[14px] shadow-sm">
+  <h3 class="m-0 font-heading text-2xl font-normal text-heading">{name}</h3>
+  {role && <p class="mt-1 mb-4 text-body text-fg">{role}</p>}
+
+  <Image
+    src={image}
+    alt={imageAlt}
+    widths={[480, imageWidth]}
+    sizes={`(min-width: 981px) ${imageWidth}px, 100vw`}
+    class="mb-4 w-full rounded"
+  />
+
+  <slot />
+</article>

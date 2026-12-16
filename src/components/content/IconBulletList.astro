@@ -1,0 +1,42 @@
+---
+/**
+ * Icon-beside-text rows (Divi's `blurb_position_left`). Used for the leaf
+ * bullets in the Home and Supervision heroes.
+ *
+ * The icon arrives as an `ImageMetadata` prop, so nothing about a leaf — or
+ * about this client — is baked into the component.
+ */
+import { Image } from 'astro:assets';
+
+interface Item {
+  icon: ImageMetadata;
+  iconAlt: string;
+  text: string;
+}
+
+interface Props {
+  items: Item[];
+  iconSize?: number;
+  class?: string;
+}
+
+const { items, iconSize = 50, class: className } = Astro.props;
+---
+
+<ul class:list={['m-0 flex list-none flex-col gap-[var(--space-module)] p-0', className]}>
+  {
+    items.map((item) => (
+      <li class="flex items-start gap-4">
+        <Image
+          src={item.icon}
+          alt={item.iconAlt}
+          width={iconSize}
+          height={iconSize}
+          class="shrink-0"
+          style={`width:${iconSize}px;height:auto`}
+        />
+        <p class="m-0 text-lead text-fg">{item.text}</p>
+      </li>
+    ))
+  }
+</ul>

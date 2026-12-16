@@ -1,0 +1,26 @@
+---
+/** "Related Posts": the blog module in its card (grid) flavour. */
+import SectionHeading from '../content/SectionHeading.astro';
+import PostTeaserList, { type TeaserPost } from '../cards/PostTeaserList.astro';
+
+interface Props {
+  heading: string;
+  posts: TeaserPost[];
+  moreLabel: string;
+}
+
+const { heading, posts, moreLabel } = Astro.props;
+---
+
+<SectionHeading level={2} size="display" align="center" class="mb-[var(--space-row-y)]">
+  {heading}
+</SectionHeading>
+
+<PostTeaserList
+  posts={posts}
+  moreLabel={moreLabel}
+  variant="card"
+  columns={posts.length}
+  gap="module"
+  headingLevel={3}
+/>

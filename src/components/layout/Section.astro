@@ -1,0 +1,82 @@
+---
+/**
+ * The workhorse: every page section is one of these. Full-bleed background,
+ * capped inner container, section rhythm that tightens below 768px.
+ *
+ * `paddingTop` / `paddingBottom` exist because several sections in the source
+ * use asymmetric padding on purpose (docs/design-tokens.md §3).
+ */
+import Container from './Container.astro';
+
+type Background =
+  | 'warm'
+  | 'cool'
+  | 'sand'
+  | 'grey'
+  | 'white'
+  | 'subtle'
+  | 'sage'
+  | 'sunken'
+  | 'contact';
+
+interface Props {
+  id?: string;
+  background?: Background;
+  width?: 'wide' | 'default' | 'prose' | 'full';
+  /** Token-free escape hatch for the source's asymmetric sections. */
+  paddingTop?: 'section' | 'tight' | 'none';
+  paddingBottom?: 'section' | 'tight' | 'none' | 'loose';
+  as?: 'section' | 'div';
+  class?: string;
+}
+
+const {
+  id,
+  background = 'white',
+  width = 'wide',
+  paddingTop = 'section',
+  paddingBottom = 'section',
+  as: Tag = 'section',
+  class: className,
+} = Astro.props;
+
+const backgrounds: Record<Background, string> = {
+  warm: 'bg-[image:var(--gradient-warm)]',
+  cool: 'bg-[image:var(--gradient-cool)]',
+  sand: 'bg-[image:var(--gradient-sand)]',
+  grey: 'bg-[image:var(--gradient-grey)]',
+  white: 'bg-bg',
+  subtle: 'bg-surface-subtle',
+  sage: 'bg-surface-sage',
+  sunken: 'bg-surface-sunken',
+  contact: 'bg-surface-contact',
+};
+
+const padY = {
+  section: 'pt-[var(--space-section-sm)] md:pt-[var(--space-section)]',
+  tight: 'pt-[calc(var(--space-section-sm)/2)] md:pt-[calc(var(--space-section)/3)]',
+  none: 'pt-0',
+};
+
+const padB = {
+  section: 'pb-[var(--space-section-sm)] md:pb-[var(--space-section)]',
+  tight: 'pb-[calc(var(--space-section-sm)/2)] md:pb-[calc(var(--space-section)/3)]',
+  none: 'pb-0',
+  loose: 'pb-[var(--space-gutter)] md:pb-[calc(var(--space-gutter)*1.6)]',
+};
+---
+
+<Tag
+  id={id}
+  class:list={[
+    'w-full bg-no-repeat',
+    backgrounds[background],
+    padY[paddingTop],
+    padB[paddingBottom],
+    className,
+  ]}
+>
+  <Container width={width}>
+    <slot />
+  </Container>
+</Tag>

@@ -1,0 +1,76 @@
+---
+/**
+ * Two bands: four columns on `--color-accent`, then a centred copyright line
+ * on `--color-accent-strong`.
+ *
+ * A footer item is `{ text }` or `{ text, href }`. The union matters: the live
+ * "Quick Links" column is five plain paragraphs with no links (ISSUES.md #3)
+ * and the footer phone number is plain text (#2), so the data says so rather
+ * than the component inventing links that never existed.
+ */
+import { Image } from 'astro:assets';
+import Container from '../layout/Container.astro';
+
+export type FooterItem = { text: string; href?: string };
+export type FooterColumn = { heading?: string; items: FooterItem[] };
+
+interface Props {
+  columns: FooterColumn[];
+  badges?: { src: ImageMetadata; alt: string; width: number };
+  copyright: string;
+}
+
+const { columns, badges, copyright } = Astro.props;
+---
+
+<footer class="w-full">
+  <div class="bg-accent pt-[var(--space-section-sm)] pb-[7px] md:pt-[var(--space-section)]">
+    <Container width="wide">
+      <div class="grid grid-cols-1 gap-[var(--space-module)] lg:grid-cols-4 lg:gap-[var(--space-col-x)]">
+        {
+          columns.map((column) => (
+            <div>
+              {column.heading && (
+                <h2 class="mb-4 font-heading text-base-lg font-normal text-on-accent">
+                  {column.heading}
+                </h2>
+              )}
+              {column.items.map((item) => (
+                <p class="mb-2 text-body text-on-accent">
+                  {item.href ? (
+                    <a href={item.href} class="text-on-accent underline underline-offset-2">
+                      {item.text}
+                    </a>
+                  ) : (
+                    item.text
+                  )}
+                </p>
+              ))}
+            </div>
+          ))
+        }
+
+        {
+          badges && (
+            <div>
+              <Image
+                src={badges.src}
+                alt={badges.alt}
+                width={badges.width}
+                densities={[1, 2]}
+                class="h-auto"
+                style={`width:${badges.width}px;max-width:100%`}
+              />
+            </div>
+          )
+        }
+      </div>
+    </Container>
+  </div>
+
+  <div class="bg-accent-strong py-4">
+    <Container width="default">
+      <p class="m-0 text-center text-sm text-muted">{copyright}</p>
+    </Container>
+  </div>
+</footer>

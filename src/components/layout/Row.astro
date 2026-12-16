@@ -1,0 +1,48 @@
+---
+/**
+ * A thin grid. `cols` are fractional weights, so [3, 2] reproduces the
+ * source's 3/5 + 2/5 split and [1, 1] the 1/2 + 1/2 one.
+ *
+ * Every multi-column row on the live site collapses to one column at ≤980px.
+ * That one rule covers all of them, including the five-column Supervision row,
+ * so no page needs bespoke grid classes.
+ */
+interface Props {
+  cols: number[];
+  gap?: 'col' | 'module' | 'none' | 'card';
+  align?: 'start' | 'center' | 'stretch';
+  class?: string;
+}
+
+const { cols, gap = 'col', align = 'start', class: className } = Astro.props;
+
+const gaps = {
+  col: 'gap-[var(--space-module)] lg:gap-[var(--space-col-x)]',
+  module: 'gap-[var(--space-module)]',
+  card: 'gap-[var(--space-card-y-sm)] lg:gap-[var(--space-card-y)]',
+  none: 'gap-0',
+};
+
+const aligns = {
+  start: 'items-start',
+  center: 'items-center',
+  stretch: 'items-stretch',
+};
+
+const template = cols.map((c) => `${c}fr`).join(' ');
+---
+
+<div
+  class:list={['grid grid-cols-1', gaps[gap], aligns[align], className]}
+  style={`--row-template: ${template}`}
+>
+  <slot />
+</div>
+
+<style>
+  @media (min-width: 981px) {
+    div {
+      grid-template-columns: var(--row-template);
+    }
+  }
+</style>

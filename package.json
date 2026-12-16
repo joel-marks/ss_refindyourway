@@ -1,27 +1,38 @@
 {
   "name": "susannah-stobart-refindyourway",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Astro rebuild of refindyourway.co.uk",
   "directories": {
     "doc": "docs"
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "extract-text": "node scripts/extract-text.mjs",
+    "verify-text": "node scripts/verify-text.mjs"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/joel-marks/ss_refindyourway.git"
   },
-  "keywords": [],
   "author": "",
-  "license": "ISC",
-  "type": "commonjs",
+  "license": "UNLICENSED",
+  "type": "module",
   "bugs": {
     "url": "https://github.com/joel-marks/ss_refindyourway/issues"
   },
   "homepage": "https://github.com/joel-marks/ss_refindyourway#readme",
   "devDependencies": {
-    "playwright": "^1.66.0"
-  }
+    "@tailwindcss/vite": "^4.3.5",
+    "node-html-parser": "^9.0.22",
+    "playwright": "^1.66.0",
+    "tailwindcss": "^4.3.5"
+  },
+  "dependencies": {
+    "astro": "^7.5.2"
+  },
+  "private": true
 }

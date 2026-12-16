@@ -1,0 +1,82 @@
+---
+/**
+ * Page-opening two-column block: copy on the left, illustration on the right.
+ *
+ * `titleLevel` exists because Home leads with an h1 while Training and
+ * Supervision lead with an h2 and put the h1 (Training) or nothing
+ * (Supervision) after it.
+ */
+import { Image } from 'astro:assets';
+import Section from '../layout/Section.astro';
+import Row from '../layout/Row.astro';
+import Col from '../layout/Col.astro';
+import SectionHeading from './SectionHeading.astro';
+
+interface Props {
+  eyebrow?: string;
+  title: string;
+  titleLevel?: 1 | 2;
+  titleSize?: 'display' | '4xl' | '3xl' | '2xl';
+  subtitle?: string;
+  subtitleLevel?: 1 | 2;
+  subtitleSize?: 'display' | '4xl' | '3xl' | '2xl';
+  image: ImageMetadata;
+  imageAlt: string;
+  cols?: [number, number];
+  background?: 'warm' | 'cool' | 'sand' | 'grey' | 'white' | 'subtle' | 'sage';
+  imageWidth?: number;
+}
+
+const {
+  eyebrow,
+  title,
+  titleLevel = 1,
+  titleSize = '3xl',
+  subtitle,
+  subtitleLevel = 1,
+  subtitleSize = '3xl',
+  image,
+  imageAlt,
+  cols = [1, 1],
+  background = 'warm',
+  imageWidth = 612,
+} = Astro.props;
+---
+
+<Section background={background} paddingBottom="tight">
+  <Row cols={cols} align="center">
+    <Col mobileOrder={1} class="flex flex-col gap-[var(--space-module)]">
+      {
+        eyebrow && (
+          <p class="m-0 font-heading text-4xl leading-[1.2] text-heading">{eyebrow}</p>
+        )
+      }
+
+      <SectionHeading level={titleLevel} size={titleSize} align="start">
+        {title}
+      </SectionHeading>
+
+      {
+        subtitle && (
+          <SectionHeading level={subtitleLevel} size={subtitleSize} align="start">
+            {subtitle}
+          </SectionHeading>
+        )
+      }
+
+      <slot />
+      <slot name="bullets" />
+      <slot name="cta" />
+    </Col>
+
+    <Col mobileOrder={2}>
+      <Image
+        src={image}
+        alt={imageAlt}
+        widths={[480, 768, imageWidth]}
+        sizes={`(min-width: 981px) ${imageWidth}px, 100vw`}
+        loading="eager"
+      />
+    </Col>
+  </Row>
+</Section>

@@ -1,0 +1,58 @@
+---
+/**
+ * A list or grid of `PostTeaser`s. One column on the index and homepage,
+ * a grid for related posts.
+ */
+import PostTeaser from './PostTeaser.astro';
+
+export interface TeaserPost {
+  title: string;
+  href: string;
+  excerpt: string;
+  meta?: string;
+}
+
+interface Props {
+  posts: TeaserPost[];
+  moreLabel: string;
+  variant?: 'outline-soft' | 'outline-muted' | 'card';
+  columns?: number;
+  gap?: 'card' | 'module';
+  headingLevel?: 2 | 3;
+  class?: string;
+}
+
+const {
+  posts,
+  moreLabel,
+  variant = 'outline-muted',
+  columns = 1,
+  gap = 'card',
+  headingLevel = 2,
+  class: className,
+} = Astro.props;
+
+const gaps = {
+  card: 'gap-[var(--space-card-y-sm)] lg:gap-[var(--space-card-y)]',
+  module: 'gap-[var(--space-module)]',
+};
+---
+
+<div
+  class:list={['grid grid-cols-1', gaps[gap], className]}
+  style={`--grid-cols: repeat(${columns}, minmax(0, 1fr))`}
+>
+  {
+    posts.map((post) => (
+      <PostTeaser {...post} moreLabel={moreLabel} variant={variant} headingLevel={headingLevel} />
+    ))
+  }
+</div>
+
+<style>
+  @media (min-width: 981px) {
+    div {
+      grid-template-columns: var(--grid-cols);
+    }
+  }
+</style>

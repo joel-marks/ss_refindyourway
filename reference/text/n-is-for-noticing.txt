@@ -1,0 +1,55 @@
+a         	hello@refindyourway.co.uk
+a         	07897 246800
+a         	South Oxfordshire, OX11 9AX, UK
+a         	hello@refindyourway.co.uk
+a         	07897 246800
+a         	South Oxfordshire, OX11 9AX, UK
+a         	Home
+a         	About
+a         	Testimonials
+a         	Training
+a         	Supervision
+a         	Blog
+a         	Home
+a         	About
+a         	Testimonials
+a         	Training
+a         	Supervision
+a         	Blog
+h1        	N is for Noticing
+p         	I was talking recently with a client, Gemma (not her real name), who described herself as ‘numb’.
+p         	In my work as a Solution Focused Practitioner, I often notice that clients struggle to notice the moments or the smallest glimmers where things are a little better for them. It is so easy to focus on the negatives, on all that is not right and overlook the moments, however small, that are brighter or better.
+p         	In the Solution Focused session that I had with Gemma, I asked her what she might notice she would be feeling or experiencing if she were not feeling numb. She used words such as better, happy and more confident. Talking further, Gemma described that she might be able to focus and people might notice she would be smiling more.
+p         	We talked about how she was coping. She spoke about going for short walks and reading. I noticed that she became quite animated, recalling her love of reading that she had found again. Our conversation progressed and this led to her noticing that she was onto her third book. We explored what she noticed about herself when she was reading. She described being in a bubble where she could relax, no longer overthink as she was focused on the story, being in her happy space and even laughing or crying whist she was immersed in the stories. When I asked her to reflect on the differences that relaxing and focusing on the story had brought, she noticed that since starting to read at night, she was now sleeping deeply and waking feeling more refreshed.
+p         	At the end of the conversation, Gemma was feeling more hopeful and able to notice that there were moments in her life when the numbness was replaced by the feelings she longed to reappear.
+p         	I could relate to Gemma’s feelings of ‘numb’. I remember, that hollowed out sensation, just observing the world going on around me. I could witness others whilst I went through the motions with a nothingness that I carried. It felt as if I was always holding my breath. Her four-letter word carried me back to the vivid memory of the Lady Gaga concert I had attended with my nephew, in 2014. I was the lucky aunt and chaperone. I had that ‘out of body experience’ of being there but not being there. I witnessed not only the spectacle of the concert but also the joy, exuberance and delight of my nephew. I felt nothing.
+p         	Fortunately, I have ‘re-found my way’ and life and times have moved on. The space I inhabit is now full of emotion and energy.
+p         	Whilst I will not have been through the challenges that my client’s have faced or are currently living through, my work using Solution Focused conversations helps people feel heard, respected and empowered to move towards their desired outcomes.
+span      	I is for Instead
+span      	→
+h2        	Related Posts
+a         	B is for Beginning and H is for Hope
+span      	Jun 25, 2025
+p         	|
+a         	Solution Focused
+p         	I have been thinking about where to begin this first mini blog for Re-find Your Way. I hope that by providing information on how Solution Focused sessions begin, this will help to increase your understanding of the approach.   For me, inspiration can come from many...
+a         	read more
+a         	I is for Instead
+span      	Jun 25, 2025
+p         	|
+a         	Solution Focused
+p         	I was gifted a very beautiful book by a good friend for Christmas. Roots of Happiness, 100 words for joy and hope written by Susie Dent. The introduction to the book resonated with the me. It reflects what I witness in the conversations I have, with people who are...
+a         	read more
+h5        	ReFind Your Way
+p         	Solution Focused Therapeutic and Coaching Conversations helping you discover your path forward.
+h5        	How to reach us
+p         	hello@refindyourway.co.uk
+span      	07897 246800
+span      	South Oxfordshire, OX11 9AX
+h5        	Quick Links
+p         	Home
+p         	Training
+p         	Supervision
+p         	Blog
+p         	Contact
+span      	© 2025 S. Stobart | web services Joel Marks | carbon neutral hosting

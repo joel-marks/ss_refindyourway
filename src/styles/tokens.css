@@ -1,0 +1,167 @@
+/*
+ * Design tokens — the only file in the project that contains literal colour
+ * values, font stacks, sizes or gradients (CLAUDE.md, locked stack).
+ *
+ * Values come from docs/design-tokens.md, which records the source value and
+ * the evidence for every one of them. Components reference tokens only.
+ *
+ * Portability (docs/plan.md §2.8): to re-skin for the second site, change the
+ * values here and nothing else.
+ */
+
+@import 'tailwindcss';
+
+@theme {
+  /* ------------------------------------------------------------------ *
+   * Reset: drop Tailwind's default palette, type scale and breakpoints  *
+   * so only the semantic tokens below exist (CLAUDE.md, locked stack).  *
+   * ------------------------------------------------------------------ */
+  --color-*: initial;
+  --font-*: initial;
+  --text-*: initial;
+  --breakpoint-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+
+  /* ------------------------------------------------------------------ *
+   * Breakpoints — Divi's, not Tailwind's. `lg` (981px) is the one that  *
+   * matters: it drives the nav swap and all column stacking.            *
+   * ------------------------------------------------------------------ */
+  --breakpoint-sm: 480px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 981px;
+  --breakpoint-xl: 1350px;
+
+  /* ------------------------------------------------------------------ *
+   * Typography                                                          *
+   * ------------------------------------------------------------------ */
+  --font-heading: var(--font-heading-face), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-body-face), ui-sans-serif, system-ui, sans-serif;
+  /* Tailwind's preflight reads this for the document default. */
+  --default-font-family: var(--font-body);
+
+  /* Fluid scale (CLAUDE.md D1). One consistent clamp() ramp from the
+   * desktop sizes, interpolating 390px → 1350px. Replaces Divi's
+   * inconsistent mobile overrides: nothing overflows at 390px and no
+   * heading lands below body size. */
+  --text-display: clamp(32px, 1.543rem + 1.875vw, 50px);
+  --text-display--line-height: 1.2;
+  --text-4xl: clamp(28px, 1.3691rem + 1.5625vw, 43px);
+  --text-4xl--line-height: 1.2;
+  --text-3xl: clamp(26px, 1.3711rem + 1.0417vw, 36px);
+  --text-3xl--line-height: 1.15;
+  --text-2xl: clamp(24px, 1.2969rem + 0.8333vw, 32px);
+  --text-2xl--line-height: 1.3;
+  --text-xl: clamp(21px, 1.1855rem + 0.5208vw, 26px);
+  --text-xl--line-height: 1.4;
+  --text-lg: clamp(20px, 1.1484rem + 0.4167vw, 24px);
+  --text-lg--line-height: 1.4;
+
+  /* Body sizes do not need a ramp — they fit at 390px as they are. */
+  --text-base-lg: 19px;
+  --text-base-lg--line-height: 1.4;
+  --text-base: 18px;
+  --text-base--line-height: 1.4;
+  --text-lead: 18px;
+  --text-lead--line-height: 1.75;
+  --text-body: 16px;
+  --text-body--line-height: 1.75;
+  --text-sm: 14px;
+  --text-sm--line-height: 1.7;
+  --text-nav: 15px;
+  --text-nav--line-height: 1;
+  --text-button: 14px;
+  --text-button--line-height: 1.7;
+
+  /* ------------------------------------------------------------------ *
+   * Colour — core                                                       *
+   * ------------------------------------------------------------------ */
+  --color-bg: #ffffff;
+  --color-fg: #546072;
+  --color-heading: #546767;
+  --color-heading-alt: #3f4444;
+  --color-accent: #546767;
+  --color-accent-strong: #3b4949;
+  --color-on-accent: #ffffff;
+  --color-link: #1e6666;
+
+  /* `--color-muted` is the brand sage. It stays as the source has it for
+   * surfaces and rules. `--color-muted-text` is the same hue darkened to
+   * 4.57:1 for the 14–15px text that sits on white (CLAUDE.md D6). */
+  --color-muted: #98aba3;
+  --color-muted-text: #677a70;
+
+  --color-border: rgb(0 0 0 / 0.08);
+  --color-border-muted: #98aba3;
+  --color-border-card: #bcbcb8;
+
+  /* ------------------------------------------------------------------ *
+   * Colour — surfaces                                                   *
+   * ------------------------------------------------------------------ */
+  --color-surface: #ffffff;
+  --color-surface-subtle: #f9f9f9;
+  --color-surface-sage: #e4e6e1;
+  --color-surface-sunken: rgb(0 0 0 / 0.05);
+  --color-surface-contact: rgb(152 171 163 / 0.59);
+  --color-surface-translucent: rgb(255 255 255 / 0.76);
+  --color-field: rgb(255 255 255 / 0.5);
+  --color-header-mobile: #efefef;
+  --color-fg-mobile-nav: rgb(76 102 91 / 0.77);
+
+  /* Training price/date pills. No existing token matches the pale blue, so
+   * this is the one pair added for that page (CLAUDE.md D5). */
+  --color-pill-bg: #d6f0ff;
+  --color-pill-border: #6fb9f2;
+
+  /* ------------------------------------------------------------------ *
+   * Gradients. `cool` runs at 170deg in the source; the rest at 90deg.   *
+   * ------------------------------------------------------------------ */
+  --gradient-warm: linear-gradient(90deg, #ffecd2 0%, #fcb7a0 100%);
+  --gradient-cool: linear-gradient(170deg, #fcfcfb 0%, #d3dadc 100%);
+  --gradient-sand: linear-gradient(90deg, #fcfcfb 0%, #dcd2ca 100%);
+  --gradient-grey: linear-gradient(90deg, #cad3d5 0%, #ecefef 100%);
+  --gradient-book: linear-gradient(149deg, rgb(43 135 218 / 0.46) 0%, rgb(41 196 169 / 0.61) 100%);
+
+  /* ------------------------------------------------------------------ *
+   * Spacing                                                             *
+   * ------------------------------------------------------------------ */
+  --spacing: 4px;
+  --space-section: 54px;
+  --space-section-sm: 30px;
+  --space-gutter: 60px;
+  --space-row-y: 40px;
+  --space-module: 30px;
+  --space-col-x: 5.5%;
+  --space-card-y: 60px;
+  --space-card-y-sm: 42px;
+  --space-card-pad: 60px;
+  --space-card-pad-sm: 20px;
+  --space-page-x: 22px;
+
+  /* ------------------------------------------------------------------ *
+   * Widths                                                              *
+   * ------------------------------------------------------------------ */
+  --width-wide: 1296px;
+  --width-default: 1080px;
+  --width-prose: 960px;
+  --size-logo-w: 204px;
+  --size-logo-h: 94px;
+
+  /* ------------------------------------------------------------------ *
+   * Radii                                                               *
+   * ------------------------------------------------------------------ */
+  --radius-sm: 4px;
+  --radius: 6px;
+  --radius-lg: 10px;
+  --radius-xl: 13px;
+  --radius-2xl: 14px;
+  --radius-3xl: 19px;
+  --radius-pill: 100px;
+
+  /* ------------------------------------------------------------------ *
+   * Shadows                                                             *
+   * ------------------------------------------------------------------ */
+  --shadow-card: 0 24px 72px -12px rgb(0 0 0 / 0.12);
+  --shadow-soft: 0 12px 18px -6px rgb(0 0 0 / 0.09);
+  --shadow-sm: 0 6px 18px -6px rgb(0 0 0 / 0.11);
+}

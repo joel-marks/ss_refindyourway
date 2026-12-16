@@ -1,0 +1,130 @@
+---
+/**
+ * The site's only interactive element: a vanilla custom element wrapping a
+ * toggle button and the nav panel. No framework, per CLAUDE.md.
+ *
+ * The hamburger is three CSS bars, not a drawn SVG and not an icon library.
+ *
+ * Escape-to-close and focus return are added here; the live site has neither,
+ * but that is behaviour, not content.
+ */
+import PrimaryNav, { type NavItem } from './PrimaryNav.astro';
+
+interface Props {
+  items: NavItem[];
+  currentPath: string;
+  label: string;
+}
+
+const { items, currentPath, label } = Astro.props;
+---
+
+<rfyw-nav class="lg:hidden">
+  <button
+    type="button"
+    class="nav-toggle"
+    aria-expanded="false"
+    aria-controls="mobile-nav-panel"
+    aria-label={label}
+  >
+    <span class="bars" aria-hidden="true"></span>
+  </button>
+
+  <div id="mobile-nav-panel" class="nav-panel" hidden>
+    <PrimaryNav items={items} currentPath={currentPath} layout="panel" />
+  </div>
+</rfyw-nav>
+
+<style>
+  rfyw-nav {
+    display: block;
+  }
+
+  .nav-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    color: var(--color-fg-mobile-nav);
+  }
+
+  .bars,
+  .bars::before,
+  .bars::after {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background-color: currentColor;
+    transition: transform 150ms ease;
+  }
+
+  .bars::before,
+  .bars::after {
+    content: '';
+    position: relative;
+  }
+
+  .bars::before {
+    top: -7px;
+  }
+
+  .bars::after {
+    top: 5px;
+  }
+
+  [aria-expanded='true'] .bars {
+    background-color: transparent;
+  }
+
+  [aria-expanded='true'] .bars::before {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  [aria-expanded='true'] .bars::after {
+    transform: translateY(-5px) rotate(-45deg);
+  }
+
+  .nav-panel {
+    position: absolute;
+    inset-inline: 0;
+    top: 100%;
+    z-index: 20;
+    padding: var(--space-card-pad-sm) var(--space-page-x);
+    background-color: var(--color-header-mobile);
+  }
+</style>
+
+<script>
+  class RfywNav extends HTMLElement {
+    connectedCallback() {
+      const button = this.querySelector('button');
+      const panel = this.querySelector<HTMLElement>('.nav-panel');
+      if (!button || !panel) return;
+
+      const setOpen = (open: boolean) => {
+        button.setAttribute('aria-expanded', String(open));
+        panel.hidden = !open;
+      };
+
+      button.addEventListener('click', () => {
+        setOpen(button.getAttribute('aria-expanded') !== 'true');
+      });
+
+      this.addEventListener('keydown', (event) => {
+        if (event.key !== 'Escape') return;
+        if (button.getAttribute('aria-expanded') !== 'true') return;
+        setOpen(false);
+        button.focus();
+      });
+    }
+  }
+
+  if (!customElements.get('rfyw-nav')) {
+    customElements.define('rfyw-nav', RfywNav);
+  }
+</script>

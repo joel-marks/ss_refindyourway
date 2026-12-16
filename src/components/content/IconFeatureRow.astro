@@ -1,0 +1,60 @@
+---
+/**
+ * Icon-above-centred-label items (Divi's `blurb_position_top`), with optional
+ * intro and outro copy either side. Home's Divorce / Relationship Breakdown /
+ * Bereavement row.
+ */
+import { Image } from 'astro:assets';
+
+interface Item {
+  icon: ImageMetadata;
+  iconAlt: string;
+  label: string;
+}
+
+interface Props {
+  items: Item[];
+  iconSize?: number;
+  class?: string;
+}
+
+const { items, iconSize = 50, class: className } = Astro.props;
+---
+
+<div class:list={['flex flex-col gap-[var(--space-row-y)]', className]}>
+  <div class="text-center">
+    <slot name="intro" />
+  </div>
+
+  <ul
+    class="m-0 grid list-none grid-cols-1 gap-[var(--space-module)] p-0 lg:gap-[var(--space-col-x)]"
+    style={`--feature-cols: repeat(${items.length}, minmax(0, 1fr))`}
+  >
+    {
+      items.map((item) => (
+        <li class="flex flex-col items-center gap-3 text-center">
+          <Image
+            src={item.icon}
+            alt={item.iconAlt}
+            width={iconSize}
+            height={iconSize}
+            style={`width:${iconSize}px;height:auto`}
+          />
+          <p class="m-0 text-lead font-bold text-fg">{item.label}</p>
+        </li>
+      ))
+    }
+  </ul>
+
+  <div class="text-center">
+    <slot name="outro" />
+  </div>
+</div>
+
+<style>
+  @media (min-width: 981px) {
+    ul {
+      grid-template-columns: var(--feature-cols);
+    }
+  }
+</style>

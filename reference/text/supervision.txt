@@ -1,0 +1,46 @@
+a         	hello@refindyourway.co.uk
+a         	07897 246800
+a         	South Oxfordshire, OX11 9AX, UK
+a         	hello@refindyourway.co.uk
+a         	07897 246800
+a         	South Oxfordshire, OX11 9AX, UK
+a         	Home
+a         	About
+a         	Testimonials
+a         	Training
+a         	Supervision
+a         	Blog
+a         	Home
+a         	About
+a         	Testimonials
+a         	Training
+a         	Supervision
+a         	Blog
+h2        	Solution Focused Supervision
+p         	Are you looking to develop your SF skills further?
+p         	Would you like help with clients that you might be finding difficult?
+p         	Do you need a session to help reconnect with SF?
+p         	Supervision can be a valuable next step.
+p         	Kidge Burns and Susannah Stobart are experienced trainers and practitioners of Solution Focused Practice. We offer online supervision sessions for individuals or small groups who are using the approach in a range of settings—including healthcare, social prescribing, pastoral care, and counselling.
+strong    	Cost: £60
+h3        	Professional development opportunities in Solution Focused Brief Therapy
+p         	Our Sessions Provide a Supportive Space To
+h4        	Reflect on your developing Solution Focused practice
+h4        	Build greater confidence in using the approach in your own context
+h4        	Refine your use of Solution Focused language
+h4        	Explore challenges and notice what’s already working
+h4        	Stay connected to the Solution Focused assumptions and mindset
+span      	Reserve your place
+h5        	ReFind Your Way
+p         	Solution Focused Therapeutic and Coaching Conversations helping you discover your path forward.
+h5        	How to reach us
+p         	hello@refindyourway.co.uk
+span      	07897 246800
+span      	South Oxfordshire, OX11 9AX
+h5        	Quick Links
+p         	Home
+p         	Training
+p         	Supervision
+p         	Blog
+p         	Contact
+span      	© 2025 S. Stobart | web services Joel Marks | carbon neutral hosting
