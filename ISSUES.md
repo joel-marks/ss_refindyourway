@@ -1,6 +1,11 @@
 # Issues found in the source content
 
-Logged during discovery/capture (2026-12-15). Per CLAUDE.md rule 2, none of these are fixed during the rebuild — they're reproduced faithfully (or, where something simply isn't a link/doesn't render, the Astro version should still contain the same text, just without inventing a working link that never existed).
+Issues #1–#16 were logged during discovery/capture (2026-12-15). Issues #17–#22 were found during
+the build (2026-12-16).
+
+Per CLAUDE.md rule 2, none of these are fixed during the rebuild — they're reproduced faithfully
+(or, where something simply isn't a link/doesn't render, the Astro version still contains the same
+text, without inventing a working link that never existed).
 
 ## Broken links / non-functional elements
 
@@ -44,3 +49,46 @@ Logged during discovery/capture (2026-12-15). Per CLAUDE.md rule 2, none of thes
 ## Not an issue — handled by CLAUDE.md rule 1
 
 - Footer copyright reads "© 2025 S. Stobart | ..." — per rule 1 this is the one permitted edit (update to the current year during the rebuild), not something to log here.
+
+## Found during the build (2026-12-16)
+
+17. **The site icon is new and needs sign-off.** No favicon existed (#7). Under CLAUDE.md D11 one
+    was derived by cropping the sprout from the right-hand end of the client's own `logo.png`, and
+    rendered at 16/32/48/192/512px plus an apple-touch-icon and a web manifest
+    (`scripts/make-favicon.mjs` regenerates it). **Susannah should confirm she is happy with it**,
+    or supply her own.
+
+18. **"Training options" is a line break, not a heading (Training page).** It sits after a `<br>`
+    inside the "Personal and professional growth" paragraph:
+    `…the impact this has on one's life.<br>Training options`. Reading the copy, it was clearly
+    meant to introduce the three paragraphs that follow it, as an `<h4>` like the subheadings
+    around it. Reproduced as the line break the source has.
+
+19. **The blog-index cards overflow their own border.** On `/blog/` the Divi blog module gives its
+    post cards a 1px outline but no padding, so the title, excerpt and "read more" sit on or
+    outside the card edge. The rebuild gives the cards normal padding, which is a small visible
+    difference on that page and the category archive. Reverting is a one-line change if Susannah
+    prefers the original.
+
+20. **The newsletter sign-up on `/category/solution-focused/` does nothing.** No provider is
+    configured (`et_pb_signup_provider` and friends are empty) and "Subscribe" is an
+    `<a href="#">`, not a submit control — so the form cannot submit even in principle.
+    Reproduced as-is. If the newsletter is wanted, it needs a provider connecting.
+
+21. **The category archive's meta description is boilerplate.** `Posts about Solution Focused
+    written by admin` — WordPress's default, including the author name "admin". Reproduced
+    verbatim; worth rewriting when Susannah next reviews her metadata.
+
+22. **`#98aba3` on white fails WCAG AA, and the rebuild deviates.** The brand sage is 2.42:1 on
+    white, and the live site uses it for 14–15px nav links, "read more" links, footer fine print
+    and the 26px blog-index card titles — all well below the 4.5:1 (or 3:1 for large text) floor.
+    Under CLAUDE.md D6 the rebuild keeps `#98aba3` for surfaces and rules but uses `#677a70`
+    (4.57:1, same hue family) for that text. **This is the one place the rebuild deliberately
+    changes a brand colour**; it is a one-line token change in `src/styles/tokens.css` to revert.
+
+## Noted, not a defect
+
+- **The Training page's second design system.** Its pale-blue pills, `#70a2b2` button, `#0089f2`
+  links and 6px/11px-uppercase buttons come from the Replit-built source (#16). Under CLAUDE.md D5
+  the buttons and links are normalised to the site system and the card and pill layouts kept, so
+  Training now reads as part of the same site. This is a visible, deliberate change to that page.
