@@ -12,7 +12,8 @@
     "preview": "astro preview",
     "astro": "astro",
     "extract-text": "node scripts/extract-text.mjs",
-    "verify-text": "node scripts/verify-text.mjs"
+    "verify-text": "node scripts/verify-text.mjs",
+    "check": "astro check"
   },
   "repository": {
     "type": "git",
@@ -26,12 +27,15 @@
   },
   "homepage": "https://github.com/joel-marks/ss_refindyourway#readme",
   "devDependencies": {
+    "@astrojs/check": "^0.9.12",
     "@tailwindcss/vite": "^4.3.5",
     "node-html-parser": "^9.0.22",
     "playwright": "^1.66.0",
-    "tailwindcss": "^4.3.5"
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3"
   },
   "dependencies": {
+    "@astrojs/markdown-satteri": "^0.5.0",
     "astro": "^7.5.2"
   },
   "private": true

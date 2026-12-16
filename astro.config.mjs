@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig, fontProviders } from 'astro/config';
+import { satteri } from '@astrojs/markdown-satteri';
 import tailwindcss from '@tailwindcss/vite';
 
 // Static site on GitHub Pages at the apex domain — no `base`.
@@ -44,7 +45,10 @@ export default defineConfig({
     // source is missing a space after the full stop, a broken one. The live
     // site renders it as plain text; CLAUDE.md rule 2 says reproduce, log,
     // don't fix. Nothing in the posts needs the rest of GFM.
-    gfm: false,
+    //
+    // Smart punctuation stays off (the default): the posts already carry the
+    // source's own curly quotes and dashes, and nothing should rewrite them.
+    processor: satteri({ features: { gfm: false } }),
   },
 
   vite: { plugins: [tailwindcss()] },
