@@ -2,7 +2,10 @@
 /**
  * Image beside a title, body and actions — the book promo on Training.
  * `imageBackground` paints the column behind the image, which is how the
- * source frames the cover.
+ * source frames the cover; `imageShadow` lifts the image off that panel with
+ * `--shadow-book` (CLAUDE.md D20). It is a `box-shadow` rather than a
+ * `filter: drop-shadow` because the cover is an opaque JPEG with no alpha
+ * channel, so there is no silhouette for a drop shadow to trace.
  */
 import { Image } from 'astro:assets';
 import Row from '../layout/Row.astro';
@@ -13,6 +16,7 @@ interface Props {
   imageAlt: string;
   imageSide?: 'left' | 'right';
   imageBackground?: boolean;
+  imageShadow?: boolean;
   cols?: [number, number];
   imageWidth?: number;
 }
@@ -22,6 +26,7 @@ const {
   imageAlt,
   imageSide = 'left',
   imageBackground = false,
+  imageShadow = false,
   cols = [3, 2],
   imageWidth = 480,
 } = Astro.props;
@@ -42,7 +47,7 @@ const {
             alt={imageAlt}
             widths={[320, imageWidth]}
             sizes={`(min-width: 981px) ${imageWidth}px, 80vw`}
-            class="h-auto w-full max-w-[360px] rounded"
+            class:list={['h-auto w-full max-w-[360px] rounded', imageShadow && 'shadow-book']}
           />
         </div>
       </Col>
@@ -67,7 +72,7 @@ const {
             alt={imageAlt}
             widths={[320, imageWidth]}
             sizes={`(min-width: 981px) ${imageWidth}px, 80vw`}
-            class="h-auto w-full max-w-[360px] rounded"
+            class:list={['h-auto w-full max-w-[360px] rounded', imageShadow && 'shadow-book']}
           />
         </div>
       </Col>

@@ -19,7 +19,6 @@ import Hero from '../components/content/Hero.astro';
 import SectionHeading from '../components/content/SectionHeading.astro';
 import Prose from '../components/content/Prose.astro';
 import Button from '../components/content/Button.astro';
-import TestimonialCard from '../components/cards/TestimonialCard.astro';
 import TestimonialGrid from '../components/cards/TestimonialGrid.astro';
 import CourseCard from '../components/cards/CourseCard.astro';
 import FeatureList from '../components/cards/FeatureList.astro';
@@ -31,6 +30,9 @@ import { images } from '../data/images';
 import { EMAIL } from '../data/site';
 
 const BOOK_TICKETS = 'https://buytickets.at/speechtherapysolutions/2440239';
+/** Added by Joel and approved as new copy (CLAUDE.md D23). */
+const TERMS_PDF = '/docs/terms-and-conditions-training.pdf';
+const TERMS_LABEL = 'Terms and Conditions (PDF)';
 const ROUTLEDGE =
   'https://www.routledge.com/Working-with-Solution-Focused-Brief-Therapy-in-Healthcare-Settings-A-Practical-Guide/Burns-Northcott/p/book/9780367435097?srsltid=AfmBOopywVXWx55Y2EFudo24tzWjs78rtOJaeN4rqAl4aDKeulmRyjw3';
 
@@ -70,7 +72,8 @@ const refresherCovered = [
   },
 ];
 
-const testimonialsRow1 = [
+// The three longer professional quotes; the four shorter ones follow.
+const testimonialsOpening = [
   {
     quote:
       '"This refresher one day course in Solution Focused Therapy was an invaluable experience that deepened my understanding and significantly enhanced my practical skills for working with clients. The online format was highly interactive, offering ample opportunities to practice throughout the day, which helped me gain confidence and fluency in applying the Solution Focused approach in real-world settings. Kidge and Susannah were exceptionally knowledgeable and supportive."',
@@ -120,6 +123,24 @@ const eithne = {
   attribution: 'Eithne',
   role: 'Social Prescriber',
 };
+
+/**
+ * One list, in reading order, for the masonry (CLAUDE.md D19). The order is
+ * the one the hand-balanced three-column layout already read in.
+ */
+const testimonials = [...testimonialsOpening, cath, katy, lynette, eithne];
+
+/**
+ * Course title plus its decorative rule (CLAUDE.md D18). The rule is an
+ * `::after` pseudo-element, so it stays out of the accessibility tree, and is
+ * drawn entirely from tokens: accent colour, `--size-rule` thickness, and a
+ * width and gap from the spacing scale.
+ */
+const courseTitle = [
+  'm-0 font-heading text-xl font-bold text-heading',
+  "after:mt-3 after:block after:w-14 after:rounded-pill after:bg-accent after:content-['']",
+  'after:h-[var(--size-rule)]',
+].join(' ');
 
 const bookFormats = [
   'Real-world case studies',
@@ -237,7 +258,7 @@ const bookFormats = [
     <div class="flex flex-col gap-[var(--space-row-y)]">
       <CourseCard>
         <Fragment slot="details">
-          <h3 class="m-0 font-heading text-xl font-bold text-heading">
+          <h3 class={courseTitle}>
             Two-day online foundations in <br />Solution Focused Practice
           </h3>
 
@@ -246,6 +267,12 @@ const bookFormats = [
           <p class="m-0 text-body text-fg">
             <strong>Prerequisite:</strong> <span>None</span>
           </p>
+
+          <ul class="m-0 list-none p-0 text-body">
+            <li>
+              <a href={TERMS_PDF} class="text-link underline underline-offset-2">{TERMS_LABEL}</a>
+            </li>
+          </ul>
 
           <h4 class="m-0 font-heading text-base-lg font-normal text-heading-alt">Dates Available</h4>
 
@@ -294,7 +321,7 @@ const bookFormats = [
 
       <CourseCard>
         <Fragment slot="details">
-          <h3 class="m-0 font-heading text-xl font-bold text-heading">
+          <h3 class={courseTitle}>
             Solution Focused Refresher Course
           </h3>
           <p class="m-0 text-body text-fg">
@@ -306,6 +333,12 @@ const bookFormats = [
           <p class="m-0 text-body text-fg">
             <strong>Prerequisite:</strong> <span>SFBT experience required</span>
           </p>
+
+          <ul class="m-0 list-none p-0 text-body">
+            <li>
+              <a href={TERMS_PDF} class="text-link underline underline-offset-2">{TERMS_LABEL}</a>
+            </li>
+          </ul>
 
           <h4 class="m-0 font-heading text-base-lg font-normal text-heading-alt">Dates Available</h4>
 
@@ -365,16 +398,7 @@ const bookFormats = [
       <p>Real feedback from Allied Health Professionals who have completed our training</p>
     </Prose>
 
-    <TestimonialGrid items={testimonialsRow1} columns={3} variant="panel" />
-
-    <Row cols={[1, 1, 1]} gap="module" class="mt-[var(--space-module)]">
-      <Col><TestimonialCard {...cath} variant="panel" /></Col>
-      <Col class="flex flex-col gap-[var(--space-module)]">
-        <TestimonialCard {...katy} variant="panel" />
-        <TestimonialCard {...lynette} variant="panel" />
-      </Col>
-      <Col><TestimonialCard {...eithne} variant="panel" /></Col>
-    </Row>
+    <TestimonialGrid items={testimonials} layout="masonry" variant="panel" />
   </Section>
 
   {/* 4 — Who we are */}
@@ -489,6 +513,7 @@ const bookFormats = [
       imageAlt={images.sfTherapyBook.alt}
       imageSide="left"
       imageBackground
+      imageShadow
       cols={[3, 2]}
     >
       <h2 class="m-0 font-heading text-lg font-normal text-heading-alt">

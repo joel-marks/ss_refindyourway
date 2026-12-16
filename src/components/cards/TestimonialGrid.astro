@@ -1,5 +1,14 @@
 ---
-/** A row of testimonial cards. Stacks to one column at ≤980px. */
+/**
+ * Testimonial cards in one of two layouts.
+ *
+ * `grid`    — a row of equal-height cards, stacking to one column at ≤980px.
+ *             Home's three.
+ * `masonry` — CSS multi-column with `break-inside: avoid`, so each card is
+ *             exactly as tall as its own text (CLAUDE.md D19). Columns fill
+ *             top-to-bottom then left-to-right, so visual order follows DOM
+ *             order. Training's seven.
+ */
 import TestimonialCard from './TestimonialCard.astro';
 
 export interface Testimonial {
@@ -12,22 +21,53 @@ interface Props {
   items: Testimonial[];
   columns?: number;
   variant?: 'plain' | 'panel';
+  layout?: 'grid' | 'masonry';
   class?: string;
 }
 
-const { items, columns = 3, variant = 'plain', class: className } = Astro.props;
+const {
+  items,
+  columns = 3,
+  variant = 'plain',
+  layout = 'grid',
+  class: className,
+} = Astro.props;
 ---
 
-<div
-  class:list={['grid grid-cols-1 gap-[var(--space-module)] lg:gap-[var(--space-col-x)]', className]}
-  style={`--grid-cols: repeat(${columns}, minmax(0, 1fr))`}
->
-  {items.map((item) => <TestimonialCard {...item} variant={variant} />)}
-</div>
+{
+  layout === 'masonry' ? (
+    <div
+      class:list={[
+        'columns-1 gap-[var(--space-module)] md:columns-2 lg:columns-3',
+        className,
+      ]}
+    >
+      {items.map((item) => (
+        <div class="mb-[var(--space-module)] break-inside-avoid">
+          {/* `fill` off: in a column box a stretched card would defeat the
+              whole point of the masonry. */}
+          <TestimonialCard {...item} variant={variant} fill={false} />
+        </div>
+      ))}
+    </div>
+  ) : (
+    <div
+      class:list={[
+        'testimonial-grid grid grid-cols-1 gap-[var(--space-module)] lg:gap-[var(--space-col-x)]',
+        className,
+      ]}
+      style={`--grid-cols: repeat(${columns}, minmax(0, 1fr))`}
+    >
+      {items.map((item) => (
+        <TestimonialCard {...item} variant={variant} />
+      ))}
+    </div>
+  )
+}
 
 <style>
   @media (min-width: 981px) {
-    div {
+    .testimonial-grid {
       grid-template-columns: var(--grid-cols);
     }
   }

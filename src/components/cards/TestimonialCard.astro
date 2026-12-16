@@ -15,21 +15,29 @@ interface Props {
   attribution?: string;
   role?: string;
   variant?: 'plain' | 'panel';
+  /** Stretch to the row's height. Off inside a masonry column (D19). */
+  fill?: boolean;
 }
 
-const { quote, attribution, role, variant = 'plain' } = Astro.props;
+const { quote, attribution, role, variant = 'plain', fill = true } = Astro.props;
 const isPanel = variant === 'panel';
 ---
 
 <figure
   class:list={[
-    'm-0 h-full',
+    'm-0',
+    fill && 'h-full',
     isPanel
       ? 'rounded-2xl bg-surface p-[var(--space-card-pad-sm)] shadow-soft'
       : 'rounded-xl p-[var(--space-card-pad-sm)]',
   ]}
 >
-  <div class:list={[isPanel && 'h-full rounded-xl bg-surface-translucent p-[var(--space-card-pad-sm)]']}>
+  <div
+    class:list={[
+      isPanel && 'rounded-xl bg-surface-translucent p-[var(--space-card-pad-sm)]',
+      isPanel && fill && 'h-full',
+    ]}
+  >
     <blockquote class="m-0">
       <p class:list={['m-0 text-body text-fg', !isPanel && 'font-bold']}>{quote}</p>
     </blockquote>
