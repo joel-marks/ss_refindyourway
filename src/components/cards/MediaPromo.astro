@@ -25,31 +25,52 @@ const {
   cols = [3, 2],
   imageWidth = 480,
 } = Astro.props;
-
-const media = (
-  <Col mobileOrder={2}>
-    <div
-      class:list={[
-        'flex justify-center rounded p-6',
-        imageBackground && 'bg-[image:var(--gradient-book)]',
-      ]}
-    >
-      <Image
-        src={image}
-        alt={imageAlt}
-        widths={[320, imageWidth]}
-        sizes={`(min-width: 981px) ${imageWidth}px, 80vw`}
-        class="h-auto w-full max-w-[360px] rounded"
-      />
-    </div>
-  </Col>
-);
 ---
 
 <Row cols={imageSide === 'left' ? [cols[1], cols[0]] : cols} align="center">
-  {imageSide === 'left' && media}
+  {
+    imageSide === 'left' && (
+      <Col mobileOrder={2}>
+        <div
+          class:list={[
+            'flex justify-center rounded p-6',
+            imageBackground && 'bg-[image:var(--gradient-book)]',
+          ]}
+        >
+          <Image
+            src={image}
+            alt={imageAlt}
+            widths={[320, imageWidth]}
+            sizes={`(min-width: 981px) ${imageWidth}px, 80vw`}
+            class="h-auto w-full max-w-[360px] rounded"
+          />
+        </div>
+      </Col>
+    )
+  }
+
   <Col mobileOrder={1} class="flex flex-col gap-4">
     <slot />
   </Col>
-  {imageSide === 'right' && media}
+
+  {
+    imageSide === 'right' && (
+      <Col mobileOrder={2}>
+        <div
+          class:list={[
+            'flex justify-center rounded p-6',
+            imageBackground && 'bg-[image:var(--gradient-book)]',
+          ]}
+        >
+          <Image
+            src={image}
+            alt={imageAlt}
+            widths={[320, imageWidth]}
+            sizes={`(min-width: 981px) ${imageWidth}px, 80vw`}
+            class="h-auto w-full max-w-[360px] rounded"
+          />
+        </div>
+      </Col>
+    )
+  }
 </Row>

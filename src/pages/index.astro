@@ -1,0 +1,324 @@
+---
+/**
+ * Homepage — nine sections, matching the live DOM at 1440px.
+ *
+ * All copy below is lifted from reference/text/home.txt, which
+ * scripts/extract-text.mjs generated from the captured HTML. Nothing is
+ * retyped (CLAUDE.md rule 1), including the five different spellings of the
+ * site name (ISSUES.md #8, D10).
+ *
+ * Anchors `#WhatIs`, `#About`, `#Testimonials` and `#Contact` are preserved
+ * exactly where the live site puts them — note `#Testimonials` sits on the
+ * row that *starts* with the Blog heading, which is how the live site behaves.
+ */
+import { getCollection } from 'astro:content';
+
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/layout/Section.astro';
+import Hero from '../components/content/Hero.astro';
+import TextImageSection from '../components/content/TextImageSection.astro';
+import SectionHeading from '../components/content/SectionHeading.astro';
+import Prose from '../components/content/Prose.astro';
+import Button from '../components/content/Button.astro';
+import IconBulletList from '../components/content/IconBulletList.astro';
+import IconFeatureRow from '../components/content/IconFeatureRow.astro';
+import TestimonialGrid from '../components/cards/TestimonialGrid.astro';
+import PostTeaserList from '../components/cards/PostTeaserList.astro';
+import ContactForm from '../components/form/ContactForm.astro';
+
+import { images } from '../data/images';
+import { READ_MORE } from '../data/site';
+
+const posts = (await getCollection('blog')).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+
+const teasers = posts.map((post) => ({
+  title: post.data.title,
+  href: `/${post.id}/`,
+  excerpt: post.data.excerptShort,
+}));
+
+const heroBullets = [
+  {
+    icon: images.leafUp.src,
+    iconAlt: images.leafUp.alt,
+    text: 'Helping people experiencing a divorce or relationship breakdown to shape a positive future',
+  },
+  {
+    icon: images.leafUp.src,
+    iconAlt: images.leafUp.alt,
+    text: 'Helping bereaved individuals rebuild their lives after loss',
+  },
+  {
+    icon: images.leafUp.src,
+    iconAlt: images.leafUp.alt,
+    text: 'Helping family solicitors provide their expertise to more clients',
+  },
+];
+
+const features = [
+  { icon: images.leafLeft.src, iconAlt: images.leafLeft.alt, label: 'Divorce' },
+  { icon: images.leafCentre.src, iconAlt: images.leafCentre.alt, label: 'Relationship Breakdown' },
+  { icon: images.leafRight.src, iconAlt: images.leafRight.alt, label: 'Bereavement' },
+];
+
+const testimonials = [
+  {
+    quote:
+      '"Susannah has helped me make drastic changes in my life – from achieving a better work-life balance to restructuring my entire day. I feel I can take better care of myself now."',
+    attribution: 'Anon.',
+  },
+  {
+    quote:
+      '"The extraordinary thing about Susannah’s approach is that it is expansive and deeply creative; you are the one writing the next chapter in your life. She has an ability to harness the power of your own words to help get you where you want to be. After a long time, I finally feel as though my life is my own again."',
+    attribution: 'Anon.',
+  },
+  {
+    quote:
+      '"The conversation was really helpful – it opened my eyes to how I want to be. I spoke a lot more than I thought I would. I surprised myself"',
+    attribution: 'Mr. D.',
+  },
+];
+
+const contactFields = [
+  {
+    type: 'text' as const,
+    name: 'name',
+    id: 'contact-name',
+    label: 'Name',
+    placeholder: 'Name',
+    required: true,
+    autocomplete: 'name',
+  },
+  {
+    type: 'email' as const,
+    name: 'email',
+    id: 'contact-email',
+    label: 'Email Address',
+    placeholder: 'Email Address',
+    required: true,
+    autocomplete: 'email',
+  },
+  {
+    type: 'textarea' as const,
+    name: 'message',
+    id: 'contact-message',
+    label: 'Message',
+    placeholder: 'Message',
+    required: true,
+    wide: true,
+  },
+];
+---
+
+<BaseLayout
+  title="Re-find Your Way | Solution Focused Therapeutic and Coaching Conversations"
+  path="/"
+>
+  {/* 0 — Hero */}
+  <Hero
+    eyebrow="Re-Find Your Way"
+    title="Solution Focused Therapeutic and Coaching Conversations"
+    titleLevel={1}
+    titleSize="3xl"
+    image={images.hands.src}
+    imageAlt={images.hands.alt}
+    background="warm"
+  >
+    <Fragment slot="bullets">
+      <IconBulletList items={heroBullets} />
+    </Fragment>
+    <Fragment slot="cta">
+      <Button href="#WhatIs" align="start">Find out more</Button>
+    </Fragment>
+  </Hero>
+
+  {/* 1 — Questions, three leaf features, closing line */}
+  <Section background="cool">
+    <IconFeatureRow items={features}>
+      <Prose slot="intro" align="center">
+        <p>Have you found yourself at an unexpected and unwelcome point in your life?</p>
+        <p>Has the life you had imagined and were living become unravelled?</p>
+        <p>Do you feel you need support to navigate your way through a difficult time?</p>
+        <p>Would you like to re-find yourself and re-find a way forward?</p>
+      </Prose>
+      <Prose slot="outro" align="center">
+        <p><strong>Solution focused conversations can help</strong></p>
+      </Prose>
+    </IconFeatureRow>
+  </Section>
+
+  {/* 2 — What is Solution Focused Practice */}
+  <TextImageSection
+    heading="What is Solution Focused Practice"
+    image={images.countryside.src}
+    imageAlt={images.countryside.alt}
+    imageSide="left"
+    background="sand"
+  >
+    <Prose>
+      <p>
+        Solution Focused Practice (SFP) or Solution Focused Brief Therapy (SFBT) is an evidence
+        based, hopeful and forward looking therapeutic and coaching approach. It is now adopted
+        widely within counselling, health, social work, education, sport, team development and
+        organisational change. Solution focused conversations help and support people to find ways
+        to cope, manage or overcome the challenges that they are facing, in ways that are right for
+        them. Research has shown the approach to be highly effective, with people on average
+        requiring four or five sessions, although some may need more.
+      </p>
+      <p>
+        “Brief” describes the brevity of the approach: it is as short-term as is required by the
+        client. It is non-prescriptive in that SF practitioners believe clients should decide for
+        themselves how many sessions they need, and how often they need them.
+      </p>
+    </Prose>
+  </TextImageSection>
+
+  {/* 3 — #WhatIs */}
+  <TextImageSection
+    id="WhatIs"
+    heading="What can you expect from a Solution Focused conversation?"
+    image={images.confidenceSelfworthHope.src}
+    imageAlt={images.confidenceSelfworthHope.alt}
+    imageSide="right"
+    background="grey"
+  >
+    <Prose>
+      <p>
+        Within the first session, you will be supported to explore and identify your hopes. The
+        approach is collaborative and will enable you to create a clear vision of how you want your
+        life to be, and how you would like things to be different. The conversations help you to
+        move forwards, rather than revisiting and spending time analysing the challenges of your
+        past. Each session will help you to remember, or to recognise, your skills and personal
+        qualities.
+      </p>
+      <p>
+        The Solution Focused approach respects and treats you as the expert in your own life and
+        does not attempt to label or diagnose. It is empowering and can generate positive feelings
+        of hope, self-worth and increased confidence. Many people notice and report significant
+        changes within their lives within short periods of time.
+      </p>
+    </Prose>
+  </TextImageSection>
+
+  {/* 4 — Benefits */}
+  <TextImageSection
+    heading="Benefits of Solution Focused Practice?"
+    image={images.leafCapital.src}
+    imageAlt={images.leafCapital.alt}
+    imageSide="left"
+    background="warm"
+  >
+    <Prose>
+      <p>
+        Solution focused conversations are refreshing, effective and affordable. They are future
+        focused and bring hope in any situation. Many therapeutic interventions are known for being
+        long-term commitments, placing demands on people’s time and financial resources. Solution
+        Focused Practice is meant to be short-term (brief) which means that the cost is lower and is
+        therefore more accessible and affordable.
+      </p>
+      <p>
+        For people experiencing separation and divorce, the space provided by Solution Focused
+        conversations can give you the support you need, while leaving mediators and solicitors to
+        progress the legal work.
+      </p>
+    </Prose>
+  </TextImageSection>
+
+  {/* 5 — Practicalities */}
+  <TextImageSection
+    heading="Re-find your Way – Practicalities and Details"
+    image={images.laptopCoffee.src}
+    imageAlt={images.laptopCoffee.alt}
+    imageSide="right"
+    background="grey"
+  >
+    <Prose>
+      <p>
+        Solution Focused coaching and therapy conversations can be held via video call or phone. You
+        choose the modality that you would prefer.
+      </p>
+      <p>Sessions are typically 45 minutes to an hour, confidential and cost £70.</p>
+      <p>
+        If you feel that you would benefit from a Solution Focused conversation, please feel free to
+        contact me, Susannah Stobart, for an initial 20 minute consultation, free of charge.
+      </p>
+      <p>
+        To arrange an appointment email via hello@refindyourway.co.uk or message on 07897 246800.
+      </p>
+    </Prose>
+  </TextImageSection>
+
+  {/* 6 — #About */}
+  <TextImageSection
+    id="About"
+    heading="About Susannah Stobart – Solution Focused Practitioner"
+    image={images.susannahPortraitHome.src}
+    imageAlt={images.susannahPortraitHome.alt}
+    imageSide="left"
+    background="sand"
+  >
+    <Prose>
+      <p>
+        I was introduced to Solution Focused Practice (SFP) in 2013. Since that time, it has changed
+        the course of my work and personal life. Through the many conversations I have had, I
+        believe passionately that SFP is an effective approach no matter how challenging a person’s
+        situation.
+      </p>
+      <p>
+        I am accredited by both the UK Association of Solution Focused Practitioners (UKASFP) and
+        the International Alliance of Solution Focused Teaching Institutes (IASTI) as a Solution
+        Focused Practitioner, based in Oxfordshire, speaking to clients by phone or video call.
+        Alongside my independent practice I work as an Associate with Green Tree Therapy and am part
+        of the coaching team for Compass Resolution who support separating and divorcing clients go
+        through mediation. As of October 2025 I will be embarking on a year's Diploma in Family Law
+        Supervision.
+      </p>
+      <p>
+        I undertake regular training and both 1:1 and group supervision. As an active member within
+        the UKASFP (UK Association of Solution Focused Practitioners) I chaired the committee
+        organising the 2023 Conference in Oxford, ‘From Dreaming Spires to Inspiring Dreams’ and am
+        one of the hosts for the conference in Bradford in 2025.
+      </p>
+      <p>
+        On a personal note, I am widowed, divorced and a single parent of two grown-up children. I
+        also work as a registered Speech and Language Therapist with adults who have acquired
+        communication difficulties.
+      </p>
+      <p>
+        I am truly passionate about my work and the changes the SF approach can bring for people and
+        their lives. If you would like to find out more, I’d be delighted to chat about SFP and how
+        it can help you.
+      </p>
+    </Prose>
+  </TextImageSection>
+
+  {/* 7 — Blog and Testimonials. #Testimonials sits on the Blog row, as live. */}
+  <Section background="cool" width="default" id="Testimonials">
+    <SectionHeading level={3} size="2xl" class="mb-[var(--space-row-y)]">Blog</SectionHeading>
+
+    <PostTeaserList posts={teasers} moreLabel={READ_MORE} variant="outline-soft" headingLevel={3} />
+
+    <SectionHeading level={3} size="2xl" class="mt-[var(--space-gutter)] mb-[var(--space-row-y)]">
+      Testimonials
+    </SectionHeading>
+
+    <TestimonialGrid items={testimonials} columns={3} variant="plain" />
+  </Section>
+
+  {/* 8 — #Contact */}
+  <Section id="Contact" background="contact" width="default">
+    <SectionHeading level={3} size="2xl" align="start" class="mb-[var(--space-row-y)]">
+      Get in touch
+    </SectionHeading>
+
+    <ContactForm
+      action="https://PLACEHOLDER.opensendform.invalid/refindyourway"
+      fields={contactFields}
+      submitLabel="Submit"
+      disabled
+      notice="Form not working"
+    />
+  </Section>
+</BaseLayout>

@@ -1,0 +1,95 @@
+---
+/**
+ * Supervision — two sections.
+ *
+ * Copy from reference/text/supervision.txt. The five-column row is the only
+ * one on the site; `Row` stacks it like every other at ≤980px.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/layout/Section.astro';
+import Hero from '../components/content/Hero.astro';
+import SectionHeading from '../components/content/SectionHeading.astro';
+import Prose from '../components/content/Prose.astro';
+import Button from '../components/content/Button.astro';
+import IconBulletList from '../components/content/IconBulletList.astro';
+
+import { images } from '../data/images';
+import { EMAIL } from '../data/site';
+
+const bullets = [
+  {
+    icon: images.leafUp.src,
+    iconAlt: images.leafUp.alt,
+    text: 'Are you looking to develop your SF skills further?',
+  },
+  {
+    icon: images.leafUp.src,
+    iconAlt: images.leafUp.alt,
+    text: 'Would you like help with clients that you might be finding difficult?',
+  },
+  {
+    icon: images.leafUp.src,
+    iconAlt: images.leafUp.alt,
+    text: 'Do you need a session to help reconnect with SF?',
+  },
+];
+
+const spaces = [
+  'Reflect on your developing Solution Focused practice',
+  'Build greater confidence in using the approach in your own context',
+  'Refine your use of Solution Focused language',
+  'Explore challenges and notice what’s already working',
+  'Stay connected to the Solution Focused assumptions and mindset',
+];
+---
+
+<BaseLayout title="Solution Focused Supervision | Re-find Your Way" path="/supervision/">
+  <Hero
+    title="Solution Focused Supervision"
+    titleLevel={2}
+    titleSize="4xl"
+    image={images.countryside.src}
+    imageAlt={images.countryside.alt}
+    cols={[3, 2]}
+    background="warm"
+  >
+    <Fragment slot="bullets">
+      <IconBulletList items={bullets} />
+    </Fragment>
+
+    <Prose>
+      <p>Supervision can be a valuable next step.</p>
+      <p>
+        Kidge Burns and Susannah Stobart are experienced trainers and practitioners of Solution
+        Focused Practice. We offer online supervision sessions for individuals or small groups who
+        are using the approach in a range of settings—including healthcare, social prescribing,
+        pastoral care, and counselling.
+      </p>
+      <p><strong>Cost: £60</strong></p>
+    </Prose>
+  </Hero>
+
+  <Section background="subtle">
+    <SectionHeading level={3} size="2xl">
+      Professional development opportunities in Solution Focused Brief Therapy
+    </SectionHeading>
+
+    <Prose align="center" class="mt-[var(--space-module)]">
+      <p>Our Sessions Provide a Supportive Space To</p>
+    </Prose>
+
+    <ul
+      class="mt-[var(--space-row-y)] grid list-none grid-cols-1 gap-[var(--space-module)] p-0 lg:grid-cols-5 lg:gap-[var(--space-col-x)]"
+    >
+      {
+        spaces.map((item) => (
+          <li>
+            <h4 class="m-0 font-heading text-base font-normal text-heading">{item}</h4>
+          </li>
+        ))
+      }
+    </ul>
+
+    <Button href={`mailto:${EMAIL}`} class="mt-[var(--space-row-y)]">Reserve your place</Button>
+  </Section>
+</BaseLayout>

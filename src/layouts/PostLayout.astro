@@ -1,0 +1,52 @@
+---
+/**
+ * Blog post: a sunken page ground, a white 1080px card with a centred title
+ * and the body at 16px/28px, then prev/next and "Related Posts".
+ */
+import BaseLayout from './BaseLayout.astro';
+import Section from '../components/layout/Section.astro';
+import SectionHeading from '../components/content/SectionHeading.astro';
+import Prose from '../components/content/Prose.astro';
+import PostNav from '../components/blog/PostNav.astro';
+import RelatedPosts from '../components/blog/RelatedPosts.astro';
+import type { TeaserPost } from '../components/cards/PostTeaserList.astro';
+import { READ_MORE } from '../data/site';
+
+interface Props {
+  title: string;
+  metaTitle: string;
+  description?: string;
+  path: string;
+  prev?: { title: string; href: string };
+  next?: { title: string; href: string };
+  related: TeaserPost[];
+}
+
+const { title, metaTitle, description, path, prev, next, related } = Astro.props;
+---
+
+<BaseLayout title={metaTitle} description={description} path={path}>
+  <Section background="sunken" width="default">
+    <article
+      class="rounded bg-surface px-[var(--space-card-pad-sm)] py-[var(--space-card-pad-sm)] shadow-card md:p-[var(--space-card-pad)]"
+    >
+      <SectionHeading level={1} size="display" align="center" class="mb-[var(--space-row-y)]">
+        {title}
+      </SectionHeading>
+
+      <Prose size="body">
+        <slot />
+      </Prose>
+
+      <PostNav prev={prev} next={next} label="Post navigation" />
+    </article>
+  </Section>
+
+  {
+    related.length > 0 && (
+      <Section background="sunken" width="default" paddingTop="none">
+        <RelatedPosts heading="Related Posts" posts={related} moreLabel={READ_MORE} />
+      </Section>
+    )
+  }
+</BaseLayout>

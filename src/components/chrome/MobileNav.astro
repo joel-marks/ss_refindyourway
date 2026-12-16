@@ -19,7 +19,7 @@ interface Props {
 const { items, currentPath, label } = Astro.props;
 ---
 
-<rfyw-nav class="lg:hidden">
+<rfyw-nav>
   <button
     type="button"
     class="nav-toggle"
@@ -38,6 +38,13 @@ const { items, currentPath, label } = Astro.props;
 <style>
   rfyw-nav {
     display: block;
+  }
+
+  /* The desktop nav takes over at the primary breakpoint. */
+  @media (min-width: 981px) {
+    rfyw-nav {
+      display: none;
+    }
   }
 
   .nav-toggle {

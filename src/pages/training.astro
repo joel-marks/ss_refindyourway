@@ -1,0 +1,517 @@
+---
+/**
+ * Training — seven sections, and the only page on the live site that was
+ * authored outside Divi (ISSUES.md #16). Its own palette, 6px buttons, 11px
+ * uppercase labels and `#0089f2` links are normalised to the site system
+ * under CLAUDE.md D5; its card and pill layouts are kept, since those carry
+ * real structure.
+ *
+ * Copy from reference/text/training.txt — including the typos and mismatched
+ * quote marks logged in ISSUES.md #12–#15, which are reproduced, not fixed.
+ */
+import { Image } from 'astro:assets';
+
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/layout/Section.astro';
+import Row from '../components/layout/Row.astro';
+import Col from '../components/layout/Col.astro';
+import Hero from '../components/content/Hero.astro';
+import SectionHeading from '../components/content/SectionHeading.astro';
+import Prose from '../components/content/Prose.astro';
+import Button from '../components/content/Button.astro';
+import TestimonialCard from '../components/cards/TestimonialCard.astro';
+import TestimonialGrid from '../components/cards/TestimonialGrid.astro';
+import CourseCard from '../components/cards/CourseCard.astro';
+import FeatureList from '../components/cards/FeatureList.astro';
+import Pill from '../components/cards/Pill.astro';
+import ProfileCard from '../components/cards/ProfileCard.astro';
+import MediaPromo from '../components/cards/MediaPromo.astro';
+
+import { images } from '../data/images';
+import { EMAIL } from '../data/site';
+
+const BOOK_TICKETS = 'https://buytickets.at/speechtherapysolutions/2440239';
+const ROUTLEDGE =
+  'https://www.routledge.com/Working-with-Solution-Focused-Brief-Therapy-in-Healthcare-Settings-A-Practical-Guide/Burns-Northcott/p/book/9780367435097?srsltid=AfmBOopywVXWx55Y2EFudo24tzWjs78rtOJaeN4rqAl4aDKeulmRyjw3';
+
+const foundationsCovered = [
+  {
+    title: 'Understanding the foundations',
+    description:
+      'Participants will gain an understanding of the key theoretical foundations of Solution Focused Practice, including its historical context and the underlying principles that guide the approach.',
+  },
+  {
+    title: 'Mastering Basic SFBT Tools',
+    description:
+      'Attendees will learn and practice fundamental Solution Focused questions, such as asking what clients want from therapy, asking for descriptions of these hoped-for outcomes and what has worked well in the past.',
+  },
+  {
+    title: 'Applying Solution Focused Skills To Case Examples',
+    description:
+      "Through discussion of case examples and role-playing exercises, participants will hone their skills in establishing rapport with clients, as well as identifying and amplifying clients' strengths and resources.",
+  },
+];
+
+const refresherCovered = [
+  {
+    title: 'Refreshing The Use Of SFP assumptions and questions',
+    description:
+      'Activities and short exercises throughout the day will remind the attendees of how key SF questions can generate hope and change when interacting with others.',
+  },
+  {
+    title: 'Developing Your Solution Focused Skills',
+    description:
+      "Attendees will gain further learning and practice within 1:1 and group formats. Kidge and Susannah will ensure that the pair work will rotate so that you get to 'meet' as many as the other participants as possible.",
+  },
+  {
+    title: 'Before The Day',
+    description:
+      'Upon registration, you will be invited to share your best hopes and details of any clients that you would like to discuss.',
+  },
+];
+
+const testimonialsRow1 = [
+  {
+    quote:
+      '"This refresher one day course in Solution Focused Therapy was an invaluable experience that deepened my understanding and significantly enhanced my practical skills for working with clients. The online format was highly interactive, offering ample opportunities to practice throughout the day, which helped me gain confidence and fluency in applying the Solution Focused approach in real-world settings. Kidge and Susannah were exceptionally knowledgeable and supportive."',
+    attribution: 'Maeve',
+    role: 'Speech and Language Therapist',
+  },
+  {
+    quote:
+      "\"I would definitely recommend both the initial SFBT course and the follow up day. I really enjoyed the well managed sessions with the emphasis on the practical application of skills, the chance to meet and practice with other AHPs online, and the generally warm and supportive atmosphere. I'm excited about implementing everything I've learnt and practised, and I know it will be useful with my varied caseloads for great training sessions!\"",
+    attribution: 'Diane',
+    role: 'Speech and Language Therapist',
+  },
+  {
+    quote:
+      '"While I had some previous knowledge of SFT I found the training extremely helpful. Since completing the training, I have become aware of the versatility of SFT and how it can be implemented in many therapeutic settings. I find myself regularly using a SFT framework whereas I would not have had the confidence to do this previously. SFT questions regarding a client’s best hopes, preferred future, and progress towards goals help me to structure therapy sessions in a collaborative and non-directive way. I have found that having a framework focused on generating solutions works particularly well in a system where the focus often remains on the problems that a person is presenting with. I would have no hesitation in recommending SFT training to a colleague and would in fact encourage them to complete the training given how useful I have found it."',
+    attribution: 'Seán',
+    role: 'Senior Clinical Psychologist',
+  },
+];
+
+// ISSUES.md #14: Cath's quote opens with a straight " and is never closed.
+const cath = {
+  quote:
+    '"I just wanted to drop you a line to highlight that this is one of the best and most applicable training opportunities I’ve had. Practising the methods as part of the training has given me the confidence to immediately try it out in the real world with patients! SF questioning has already helped me gather valuable information to relate therapy to patient’s real lives and I’ve seen some of their faces light up in conversation thanks to the positive focused structure. Looking forward to continuing to hone my skills over time!',
+  attribution: 'Cath',
+  role: 'Speech and Language Therapist',
+};
+
+const katy = {
+  quote:
+    '"Many thanks Susannah and Kidge to connect us all together. What a fantastic group to feel inspired to continue not only using SF in practice (or to start in my case) but to have a safe place to share with no fears. I truly enjoyed my day and felt quite emotional."',
+  attribution: 'Katy',
+  role: 'Specialist Paediatric OT',
+};
+
+// ISSUES.md #15: Lynette's quote uses curly single quotes, unlike the rest.
+const lynette = {
+  quote:
+    '‘I just wanted to thank you and Kidge again for delivering such an informative and engaging course. I thoroughly enjoyed it and am looking forward to implementing what I learnt ASAP!’',
+  attribution: 'Lynette',
+  role: 'Specialist Speech and Language Therapist',
+};
+
+const eithne = {
+  quote:
+    '“I found this course incredibly valuable, as the high level of interaction meant that those who were beginners and those who had studied SF previously, like me, all got to develop their skills. The small group size of this two-day course created a really supportive space to explore SF ideas in more depth and to build on what I already knew. It was a great opportunity to develop my practice and helped me grow in confidence. I would highly recommend, both for people who are starting off on their SF journey and people with previous experience.”',
+  attribution: 'Eithne',
+  role: 'Social Prescriber',
+};
+
+const bookFormats = [
+  'Real-world case studies',
+  'Evidence-based techniques',
+  'Practical implementation tools',
+  'Healthcare-specific guidance',
+];
+---
+
+<BaseLayout title="Training | Re-find Your Way" path="/training/">
+  {/* 0 — Hero */}
+  <Hero
+    title="Solution Focused Practice Training"
+    titleLevel={2}
+    titleSize="4xl"
+    subtitle="What is SFP?"
+    subtitleLevel={1}
+    subtitleSize="3xl"
+    image={images.laptopCoffee.src}
+    imageAlt={images.laptopCoffee.alt}
+    cols={[3, 2]}
+    background="warm"
+  >
+    <Prose>
+      <p>
+        Solution Focused Practice is an evidence-based approach that helps people to make changes in
+        their lives, in even the most challenging situations. Input may be brief but sufficient to
+        help people focus on what they want and enable them to see how their skills and resources
+        might be helping now (or have helped in the past) towards achieving signs of success.
+      </p>
+      <p>
+        It can be used with all ages, focusing on quality-of-life outcomes that can have a lasting
+        and powerful impact on a person’s life. We offer an introduction to the foundations and also
+        follow-up Solution Focused Practice Training.
+      </p>
+    </Prose>
+  </Hero>
+
+  {/* 1 — Where Solution Focused Practice Can Be Useful */}
+  <Section background="sage">
+    <SectionHeading level={3} size="2xl" class="mb-[var(--space-row-y)]">
+      Where Solution Focused Practice Can Be Useful
+    </SectionHeading>
+
+    <Row cols={[1, 1]}>
+      <Col>
+        <Prose>
+          <p>
+            Solution Focused Practice offers a flexible framework that can be applied across many
+            areas of professional work. The approach places an emphasis on collaboration, resources
+            and meaningful change which makes it relevant to a wide range of settings, including:
+          </p>
+          <h4>Clinical practice</h4>
+          <p>
+            Solution Focused conversation can support children and adults with conditions affecting
+            their physical and mental health, mobility, independence, confidence, communication or
+            swallowing. Each conversation begins by identifying an individual’s hoped for outcomes
+            and develops to highlight progress, build confidence and recognise when small signs
+            occur.
+          </p>
+          <h4>Supervision</h4>
+          <p>
+            Within all forms of supervision, Solution Focused Practice provides a structured,
+            empowering approach that helps supervisees reflect on their work, recognise what’s going
+            well and build on their existing skills.
+          </p>
+          <h4>Team development</h4>
+          <p>
+            Used within a group or team, it enhances communication, cooperation and morale by
+            focusing on shared successes and effective ways of working together.
+          </p>
+        </Prose>
+      </Col>
+
+      <Col>
+        <Prose>
+          <h4>Service delivery</h4>
+          <p>
+            Solution Focused Practice is an ethical, effective and efficient way of working. It has
+            been shown to achieve positive, lasting outcomes within a small number of sessions,
+            helping practitioners to manage busy caseloads often through fewer sessions and earlier
+            discharge.
+          </p>
+          <h4>Personal and professional growth</h4>
+          {/* "Training options" follows a <br> in the source, not a heading
+              (ISSUES.md #18). Reproduced as-is. */}
+          <p>
+            As a reflective practice it encourages increased self-awareness by drawing attention to
+            one’s own resources, what’s already working and the impact this has on one’s life.<br
+            />Training options
+          </p>
+          <p>
+            Currently both open-access and bespoke training courses are offered. The two-day
+            foundations course is suitable for those both new to the approach as well as those who
+            have some experience, who would like to develop and strengthen their existing knowledge.
+            Prices for group bookings are available.
+          </p>
+          <p>Bespoke courses can be tailored to a groups’ needs and delivered online or face to face.</p>
+          <p>
+            For enquiries or a conversation on your training hopes please contact: {EMAIL}
+          </p>
+        </Prose>
+      </Col>
+    </Row>
+  </Section>
+
+  {/* 2 — Upcoming Training Courses */}
+  <Section background="subtle">
+    <SectionHeading level={3} size="2xl">Upcoming Training Courses</SectionHeading>
+
+    <Prose align="center" class="mt-[var(--space-module)] mb-[var(--space-row-y)]">
+      <p>Professional development opportunities in Solution Focused Brief Therapy</p>
+    </Prose>
+
+    <div class="flex flex-col gap-[var(--space-row-y)]">
+      <CourseCard>
+        <Fragment slot="details">
+          <h3 class="m-0 font-heading text-xl font-bold text-heading">
+            Two-day online foundations in <br />Solution Focused Practice
+          </h3>
+
+          <p class="m-0"><Pill><strong>£225</strong></Pill></p>
+
+          <p class="m-0 text-body text-fg">
+            <strong>Prerequisite:</strong> <span>None</span>
+          </p>
+
+          <h4 class="m-0 font-heading text-base-lg font-normal text-heading-alt">Dates Available</h4>
+
+          <p class="m-0">
+            <Pill><strong>Date: 22nd and 23rd APR 2027 </strong>| 0900 - 1630</Pill>
+          </p>
+
+          <Button href={BOOK_TICKETS} align="start">Book Now</Button>
+
+          {/* "Register interest" is <strong> text on the live site, not a
+              link or a button (ISSUES.md #4). Reproduced as-is. */}
+          <p class="m-0 text-body text-fg"><strong>Register interest </strong>for future courses.</p>
+
+          <Button href={`mailto:${EMAIL}`} align="start">Get in touch</Button>
+        </Fragment>
+
+        <Fragment slot="covered">
+          <h4 class="mt-0 mb-4 font-heading text-base-lg font-normal text-heading-alt">
+            What will be covered?
+          </h4>
+          <FeatureList items={foundationsCovered} />
+        </Fragment>
+
+        <Fragment slot="included">
+          <h4 class="mt-0 mb-4 font-heading text-base-lg font-normal text-heading-alt">
+            What will be included in the course?
+          </h4>
+          <Prose size="body">
+            <p>
+              This two-day foundations introduces you to the practice and assumptions behind SFP and
+              will enable you to increase your skills in facilitating change and building on
+              clients' strengths. Live demonstrations will highlight the flow of each solution
+              focused interaction and time will be given for practical exercises. This will enable
+              you to both understand and experience the difference between problem solving and
+              solution building conversations, inspiring you to use and develop this creative
+              approach both with clients and in supervision within your workplace.
+            </p>
+            <p>
+              By the end of the two-day course, participants should feel equipped with the
+              foundational knowledge and practical skills necessary to begin using Solution-Focused
+              approaches in their therapeutic practice.
+            </p>
+          </Prose>
+        </Fragment>
+      </CourseCard>
+
+      <CourseCard>
+        <Fragment slot="details">
+          <h3 class="m-0 font-heading text-xl font-bold text-heading">
+            Solution Focused Refresher Course
+          </h3>
+          <p class="m-0 text-body text-fg">
+            One day online refresher and confidence building course
+          </p>
+
+          <p class="m-0"><Pill><strong>£90</strong></Pill></p>
+
+          <p class="m-0 text-body text-fg">
+            <strong>Prerequisite:</strong> <span>SFBT experience required</span>
+          </p>
+
+          <h4 class="m-0 font-heading text-base-lg font-normal text-heading-alt">Dates Available</h4>
+
+          <p class="m-0 text-body text-fg"><strong>Register interest </strong>for future courses.</p>
+
+          <Button href={`mailto:${EMAIL}`} align="start">Get in touch</Button>
+        </Fragment>
+
+        <Fragment slot="covered">
+          <h4 class="mt-0 mb-4 font-heading text-base-lg font-normal text-heading-alt">
+            What will be covered?
+          </h4>
+          <FeatureList items={refresherCovered} />
+        </Fragment>
+
+        <Fragment slot="included">
+          <h4 class="mt-0 mb-4 font-heading text-base-lg font-normal text-heading-alt">
+            What will be included in the course?
+          </h4>
+          <Prose size="body">
+            <p>
+              The course will be shaped around the unique needs of the group and will be tailored to
+              the areas of practice on which participants would like to focus.
+            </p>
+            <p>
+              You will have the opportunity to listen to other participants, share case examples,
+              further develop your skills and discuss current thinking in SFP, within a supportive
+              environment facilitated by Kidge Burns and Susannah Stobart. There will be space to
+              practice SF conversations both 1:1 and within a solution focused reflecting team.
+              Combined with some fun solution focused activities you will finish the day feeling
+              that your SF skills have been sharpened and refreshed.
+            </p>
+          </Prose>
+
+          <h4 class="mt-6 mb-4 font-heading text-base-lg font-normal text-heading-alt">
+            Who is this follow up day for?
+          </h4>
+          <Prose size="body">
+            <p>
+              Are you familiar with Solution Focused Practice and would like to develop your SF
+              skills further. Do you have some clients that you would like help with or questions on
+              SF practice that you would like to discuss? Would you enjoy spending a day with fellow
+              SF practitioners in a safe environment where support from others will give you
+              encouragement to expand your own practice and SF thinking?
+            </p>
+          </Prose>
+        </Fragment>
+      </CourseCard>
+    </div>
+  </Section>
+
+  {/* 3 — What Healthcare Professionals Say */}
+  <Section background="sage">
+    <SectionHeading level={3} size="2xl">What Healthcare Professionals Say</SectionHeading>
+
+    <Prose align="center" class="mt-[var(--space-module)] mb-[var(--space-row-y)]">
+      <p>Real feedback from Allied Health Professionals who have completed our training</p>
+    </Prose>
+
+    <TestimonialGrid items={testimonialsRow1} columns={3} variant="panel" />
+
+    <Row cols={[1, 1, 1]} gap="module" class="mt-[var(--space-module)]">
+      <Col><TestimonialCard {...cath} variant="panel" /></Col>
+      <Col class="flex flex-col gap-[var(--space-module)]">
+        <TestimonialCard {...katy} variant="panel" />
+        <TestimonialCard {...lynette} variant="panel" />
+      </Col>
+      <Col><TestimonialCard {...eithne} variant="panel" /></Col>
+    </Row>
+  </Section>
+
+  {/* 4 — Who we are */}
+  <Section background="grey">
+    <SectionHeading level={2} size="4xl">Who we are</SectionHeading>
+
+    <Prose align="center" class="mt-[var(--space-module)] mb-[var(--space-row-y)]">
+      <p>Experienced Solution Focused practitioners with specialist healthcare expertise</p>
+    </Prose>
+
+    <Row cols={[3, 2]} align="center">
+      <Col>
+        <Prose>
+          <p>
+            <strong>Kidge Burns</strong> and <strong>Susannah Stobart</strong> bring many years of
+            experience within the NHS, independent practice and volunteering, combining extensive
+            clinical knowledge with a practical understanding of how Solution Focused Practice works
+            in real settings.
+          </p>
+          <p>
+            As Allied Health Professionals, we understand the realities of limited time, assessment
+            demands and the need for purposeful, compassionate conversations. Our experience spans
+            acute and outpatient services, working with individuals and groups, including those with
+            reduced cognitive or communication skills.
+          </p>
+          <p>
+            We share evidence and real examples of how Solution Focused Practice can be integrated
+            into everyday work. Our training blends research evidence with lived experience,
+            offering participants clear, practical ways to apply the approach with confidence in
+            their own professional roles.
+          </p>
+        </Prose>
+      </Col>
+      <Col>
+        <Image
+          src={images.hands.src}
+          alt={images.hands.alt}
+          widths={[480, 768, 500]}
+          sizes="(min-width: 981px) 500px, 100vw"
+        />
+      </Col>
+    </Row>
+  </Section>
+
+  {/* 5 — Meet Your Facilitators */}
+  <Section background="grey">
+    <SectionHeading level={2} size="4xl">Meet Your Facilitators</SectionHeading>
+
+    <Prose align="center" class="mt-[var(--space-module)] mb-[var(--space-row-y)]">
+      <p>Experienced Solution Focused practitioners with specialist healthcare expertise</p>
+    </Prose>
+
+    <Row cols={[1, 1]} gap="module" align="stretch">
+      <Col>
+        <ProfileCard
+          name="Kidge Burns"
+          role="UKASFP Accredited Practitioner"
+          image={images.kidgePortrait.src}
+          imageAlt={images.kidgePortrait.alt}
+        >
+          <Prose size="body">
+            <p>
+              Kidge worked for over 23 years as a Speech and Language Therapist in a hospital
+              setting, working with clients who have acute or chronic health conditions. Since 2016
+              she has been working independently as a Solution Focused (SF) Practitioner.
+            </p>
+            <p>
+              Kidge began her training in SF practice in 1998 and has since published 'Focus on
+              Solutions' (2nd edition 2016) and 'Working with Solution Focused Brief Therapy in
+              Healthcare Settings' with Sarah Northcott (2023).
+            </p>
+            <p>
+              At both a national and international level she has given training in SFBT and SF
+              skills in supervision and team building within the workplace.
+            </p>
+          </Prose>
+        </ProfileCard>
+      </Col>
+
+      <Col>
+        <ProfileCard
+          name="Susannah Stobart"
+          role="UKASFP Accredited Practitioner"
+          image={images.susannahPortraitTraining.src}
+          imageAlt={images.susannahPortraitTraining.alt}
+        >
+          <Prose size="body">
+            <p>
+              Susannah worked for over 15 years as a Speech and Language Therapist in the NHS,
+              specialising in adult neurological conditions. She moved to independent practice in
+              2022.
+            </p>
+            <p>
+              She first encountered Solution Focused Practice in 2013 and has since developed her
+              practice both within Speech and Language Therapy, as a volunteer with Let's Keep
+              Talking and as an associate with Green Tree Therapy.
+            </p>
+            <p>
+              In 2023 she chaired the committee organising the UKASFP conference in Oxford,
+              demonstrating her commitment to advancing the field of Solution Focused Practice.
+            </p>
+          </Prose>
+        </ProfileCard>
+      </Col>
+    </Row>
+  </Section>
+
+  {/* 6 — Book promo */}
+  <Section background="grey" paddingTop="tight" paddingBottom="loose">
+    <MediaPromo
+      image={images.sfTherapyBook.src}
+      imageAlt={images.sfTherapyBook.alt}
+      imageSide="left"
+      imageBackground
+      cols={[3, 2]}
+    >
+      <h2 class="m-0 font-heading text-lg font-normal text-heading-alt">
+        Working with Solution Focused Brief Therapy in Healthcare Settings
+      </h2>
+
+      <Prose size="body">
+        <p>A Practical Guide</p>
+        <p><strong>By Kidge Burns and Sarah Northcott</strong></p>
+        <p>
+          This comprehensive guide provides healthcare professionals with practical tools and
+          evidence-based techniques for implementing solution-focused approaches in clinical
+          settings.
+        </p>
+      </Prose>
+
+      <ul class="m-0 flex list-disc flex-col gap-2 ps-5 text-body text-fg">
+        {bookFormats.map((item) => <li>{item}</li>)}
+      </ul>
+
+      <Button href={ROUTLEDGE} align="start">Purchase on Routledge</Button>
+
+      <p class="m-0 text-body text-fg">Available formats: Paperback &amp; Digital editions</p>
+    </MediaPromo>
+  </Section>
+</BaseLayout>

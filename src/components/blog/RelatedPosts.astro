@@ -16,11 +16,12 @@ const { heading, posts, moreLabel } = Astro.props;
   {heading}
 </SectionHeading>
 
+{/* Divi's related-posts grid is three columns wide whatever the post count. */}
 <PostTeaserList
   posts={posts}
   moreLabel={moreLabel}
   variant="card"
-  columns={posts.length}
+  columns={3}
   gap="module"
   headingLevel={3}
 />

@@ -1,0 +1,51 @@
+---
+/**
+ * Blog posts live at the site root, not under /blog/, so this is a root-level
+ * dynamic route. Astro resolves static routes first, so /training/ and /blog/
+ * are never captured by it.
+ *
+ * prev/next follow WordPress: previous is the older post, next the newer one.
+ */
+import type { GetStaticPaths } from 'astro';
+
+import PostLayout from '../layouts/PostLayout.astro';
+import { getPosts, postHref, toTeaser } from '../lib/posts';
+import { render } from 'astro:content';
+
+export const getStaticPaths = (async () => {
+  const posts = await getPosts();
+
+  // getPosts() is newest-first; index 0 is the newest.
+  return posts.map((post, index) => {
+    const newer = posts[index - 1];
+    const older = posts[index + 1];
+
+    return {
+      params: { post: post.id },
+      props: {
+        post,
+        prev: older ? { title: older.data.title, href: postHref(older) } : undefined,
+        next: newer ? { title: newer.data.title, href: postHref(newer) } : undefined,
+        related: posts
+          .filter((other) => other.id !== post.id)
+          .map((other) => toTeaser(other, { meta: true })),
+      },
+    };
+  });
+}) satisfies GetStaticPaths;
+
+const { post, prev, next, related } = Astro.props;
+const { Content } = await render(post);
+---
+
+<PostLayout
+  title={post.data.title}
+  metaTitle={`${post.data.title} | Re-find Your Way`}
+  description={post.data.description}
+  path={postHref(post)}
+  prev={prev}
+  next={next}
+  related={related}
+>
+  <Content />
+</PostLayout>

@@ -3,13 +3,13 @@
  * A list or grid of `PostTeaser`s. One column on the index and homepage,
  * a grid for related posts.
  */
-import PostTeaser from './PostTeaser.astro';
+import PostTeaser, { type TeaserMeta } from './PostTeaser.astro';
 
 export interface TeaserPost {
   title: string;
   href: string;
   excerpt: string;
-  meta?: string;
+  meta?: TeaserMeta;
 }
 
 interface Props {

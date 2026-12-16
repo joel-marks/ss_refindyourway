@@ -1,0 +1,71 @@
+---
+/**
+ * Category archive, rebuilt at its live URL and styled as the blog index
+ * (CLAUDE.md D2). Its own copy — the "Solution Focused" title and the
+ * "Join Our Community" block — is reproduced verbatim from
+ * reference/text/category-solution-focused.txt.
+ *
+ * The newsletter form is non-functional on the live site: no provider is
+ * configured and "Subscribe" is an `<a href="#">`, not a submit control. That
+ * is reproduced rather than fixed, and logged in ISSUES.md.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Section from '../../components/layout/Section.astro';
+import SectionHeading from '../../components/content/SectionHeading.astro';
+import Prose from '../../components/content/Prose.astro';
+import PostTeaserList from '../../components/cards/PostTeaserList.astro';
+
+import { getPosts, toTeaser, BLOG_CATEGORY } from '../../lib/posts';
+import { READ_MORE } from '../../data/site';
+
+const posts = await getPosts();
+const teasers = posts.map((post) => toTeaser(post, { meta: true }));
+---
+
+<BaseLayout
+  title="Solution Focused | Re-find Your Way"
+  description="Posts about Solution Focused written by admin"
+  path="/category/solution-focused/"
+>
+  <Section background="white" width="default">
+    <SectionHeading level={1} size="display" align="center" class="mb-[var(--space-row-y)]">
+      {BLOG_CATEGORY}
+    </SectionHeading>
+
+    <PostTeaserList posts={teasers} moreLabel={READ_MORE} variant="outline-muted" />
+  </Section>
+
+  <Section background="white" width="default">
+    <SectionHeading level={2} size="4xl" align="center" class="mb-[var(--space-row-y)]">
+      Join Our Community
+    </SectionHeading>
+
+    <Prose align="center">
+      <p>
+        Stay updated with the latest insights and tips on therapeutic and coaching practices. Sign
+        up for our newsletter and never miss a post from Refind Your Way.
+      </p>
+    </Prose>
+
+    <form
+      class="mx-auto mt-[var(--space-row-y)] flex max-w-[var(--width-prose)] flex-col items-center gap-4 sm:flex-row"
+      onsubmit="return false"
+    >
+      <label for="newsletter-email" class="sr-only">Email</label>
+      <input
+        type="email"
+        id="newsletter-email"
+        name="et_pb_signup_email"
+        placeholder="Email"
+        class="w-full rounded border-2 border-border bg-field px-4 py-[18px] font-body text-body text-fg placeholder:text-fg"
+      />
+      {/* An <a href="#"> on the live site, not a button. Reproduced as-is. */}
+      <a
+        href="#"
+        class="inline-block shrink-0 rounded-pill bg-accent px-6 py-3 font-body text-button font-bold text-on-accent no-underline hover:opacity-85"
+      >
+        Subscribe
+      </a>
+    </form>
+  </Section>
+</BaseLayout>

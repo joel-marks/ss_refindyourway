@@ -11,11 +11,18 @@
  * Titles use weight 700: the source asks for 600, which Alegreya Sans SC does
  * not have, so the live site shows browser-synthesised bold (CLAUDE.md D8).
  */
+export interface TeaserMeta {
+  date: string;
+  category: string;
+  categoryHref: string;
+}
+
 interface Props {
   title: string;
   href: string;
   excerpt: string;
-  meta?: string;
+  /** The "Jun 25, 2025 | Solution Focused" line; only the card variant has it. */
+  meta?: TeaserMeta;
   moreLabel: string;
   variant?: 'outline-soft' | 'outline-muted' | 'card';
   headingLevel?: 2 | 3;
@@ -33,6 +40,18 @@ const {
 
 const Heading = `h${headingLevel}` as 'h2';
 
+/*
+ * Title colour follows the source: dark heading on the homepage and related
+ * cards, the sage brand tone on the blog index and category archive — there
+ * taken from `--color-muted-text`, the AA-safe version of the same hue
+ * (CLAUDE.md D6).
+ */
+const titleColours = {
+  'outline-soft': 'text-heading',
+  'outline-muted': 'text-muted-text',
+  card: 'text-heading',
+};
+
 const shells = {
   'outline-soft': 'rounded border-2 border-border p-[var(--space-card-pad-sm)]',
   'outline-muted': 'rounded-3xl border border-border-muted p-[var(--space-card-pad-sm)]',
@@ -42,10 +61,22 @@ const shells = {
 
 <article class:list={['h-full', shells[variant]]}>
   <Heading class="m-0 font-heading text-xl font-bold">
-    <a href={href} class="text-heading no-underline hover:underline">{title}</a>
+    <a href={href} class:list={['no-underline hover:underline', titleColours[variant]]}>
+      {title}
+    </a>
   </Heading>
 
-  {meta && <p class="mt-1 mb-0 text-sm text-muted-text">{meta}</p>}
+  {
+    meta && (
+      <p class="mt-1 mb-0 text-sm text-muted-text">
+        <span>{meta.date}</span>
+        <span> | </span>
+        <a href={meta.categoryHref} class="text-muted-text no-underline hover:underline">
+          {meta.category}
+        </a>
+      </p>
+    )
+  }
 
   <p class="mt-3 mb-0 text-sm text-fg">{excerpt}</p>
 

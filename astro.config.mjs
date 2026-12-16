@@ -38,5 +38,14 @@ export default defineConfig({
     },
   ],
 
+  markdown: {
+    // GitHub-flavoured autolinking would turn the bare URL in
+    // "b-is-for-beginning-and-h-is-for-hope" into a link — and, because the
+    // source is missing a space after the full stop, a broken one. The live
+    // site renders it as plain text; CLAUDE.md rule 2 says reproduce, log,
+    // don't fix. Nothing in the posts needs the rest of GFM.
+    gfm: false,
+  },
+
   vite: { plugins: [tailwindcss()] },
 });

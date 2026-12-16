@@ -1,0 +1,22 @@
+---
+/**
+ * Blog index — one white column of outlined cards, no meta line and no
+ * pagination (the markup is present on the live site but empty: there are
+ * only three posts).
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Section from '../../components/layout/Section.astro';
+import PostTeaserList from '../../components/cards/PostTeaserList.astro';
+
+import { getPosts, toTeaser } from '../../lib/posts';
+import { READ_MORE } from '../../data/site';
+
+const posts = await getPosts();
+const teasers = posts.map((post) => toTeaser(post));
+---
+
+<BaseLayout title="Blog | Re-find Your Way" path="/blog/">
+  <Section background="white" width="default">
+    <PostTeaserList posts={teasers} moreLabel={READ_MORE} variant="outline-muted" />
+  </Section>
+</BaseLayout>

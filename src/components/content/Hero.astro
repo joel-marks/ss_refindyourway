@@ -64,8 +64,9 @@ const {
         )
       }
 
-      <slot />
+      {/* Source order on both pages that use bullets: heading, bullets, body. */}
       <slot name="bullets" />
+      <slot />
       <slot name="cta" />
     </Col>
 
