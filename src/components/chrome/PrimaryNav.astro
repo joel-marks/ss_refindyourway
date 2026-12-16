@@ -2,11 +2,12 @@
 /**
  * The nav list, shared by the desktop bar and the mobile panel.
  *
- * Active state is an exact path match and nothing else (CLAUDE.md D14). The
- * live site also highlights About and Testimonials on `/`, because both are
- * `/#anchor` links whose path matches the homepage; section anchors are not a
- * page, so they no longer count. The current item is underlined from tokens
- * and carries `aria-current="page"`.
+ * Active state is an exact path match and nothing else on every page except
+ * the homepage (CLAUDE.md D14). On `/`, NavScrollSpy.astro (D25) moves the
+ * active item between Home, About and Testimonials as the page scrolls, by
+ * setting `aria-current` at runtime — the same attribute rendered here for
+ * the initial, no-JS state. Styling is driven entirely by `[aria-current]`
+ * below, so the two stay in sync without any class juggling.
  */
 export interface NavItem {
   label: string;
@@ -29,17 +30,12 @@ function pathOf(href: string): string {
 }
 
 const isActive = (href: string) => !href.includes('#') && pathOf(href) === currentPath;
-
-/** D14's underline, drawn from tokens rather than a border. */
-const activeUnderline = [
-  'underline decoration-accent',
-  '[text-decoration-thickness:var(--size-nav-underline)]',
-  'underline-offset-[var(--space-nav-underline-offset)]',
-].join(' ');
 ---
 
 <ul
   class:list={[
+    'nav-list',
+    layout === 'bar' ? 'nav-list--bar' : 'nav-list--panel',
     'm-0 list-none p-0',
     layout === 'bar'
       ? 'flex items-center gap-x-[22px]'
@@ -53,13 +49,9 @@ const activeUnderline = [
           href={item.href}
           aria-current={isActive(item.href) ? 'page' : undefined}
           class:list={[
-            'block font-body text-nav font-medium uppercase no-underline',
+            'nav-link',
+            'block font-body text-nav font-medium uppercase',
             layout === 'bar' ? 'py-[31px]' : 'py-2',
-            isActive(item.href)
-              ? `text-accent ${activeUnderline}`
-              : layout === 'bar'
-                ? 'text-muted-text hover:text-accent'
-                : 'text-fg-mobile-nav hover:text-accent',
           ]}
         >
           {item.label}
@@ -68,3 +60,33 @@ const activeUnderline = [
     ))
   }
 </ul>
+
+<style>
+  /* Underline always present, token-thickness, transparent until active — so
+   * NavScrollSpy's aria-current changes cross-fade the colour in rather than
+   * popping the underline in and out (D24, D25). Both colour and underline
+   * share one transition, skipped under reduced motion via the token. */
+  .nav-link {
+    text-decoration-line: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: var(--size-nav-underline);
+    text-underline-offset: var(--space-nav-underline-offset);
+    color: var(--color-muted-text);
+    transition:
+      color var(--duration-chrome) var(--ease-chrome),
+      text-decoration-color var(--duration-chrome) var(--ease-chrome);
+  }
+
+  .nav-list--panel .nav-link {
+    color: var(--color-fg-mobile-nav);
+  }
+
+  .nav-link:hover {
+    color: var(--color-accent);
+  }
+
+  .nav-link[aria-current] {
+    color: var(--color-accent);
+    text-decoration-color: var(--color-accent);
+  }
+</style>

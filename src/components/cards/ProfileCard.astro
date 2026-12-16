@@ -1,5 +1,13 @@
 ---
-/** A facilitator: name, role, portrait, then a bio in the default slot. */
+/**
+ * A facilitator: name, role, portrait, then a bio in the default slot.
+ *
+ * Kidge's and Susannah's source photos are different shapes (CLAUDE.md D28).
+ * From 768px up, a shared `--size-profile-photo` width plus a 1:1
+ * `aspect-square` crop (object-fit: cover, cropped from the top so a face is
+ * never cut off) gives both portraits the same rendered height. Below 768px
+ * the photo is unconstrained, exactly as before D28.
+ */
 import { Image } from 'astro:assets';
 
 interface Props {
@@ -7,10 +15,9 @@ interface Props {
   role?: string;
   image: ImageMetadata;
   imageAlt: string;
-  imageWidth?: number;
 }
 
-const { name, role, image, imageAlt, imageWidth = 612 } = Astro.props;
+const { name, role, image, imageAlt } = Astro.props;
 ---
 
 <article class="h-full rounded-lg border border-border-card bg-surface px-6 py-[14px] shadow-sm">
@@ -20,9 +27,9 @@ const { name, role, image, imageAlt, imageWidth = 612 } = Astro.props;
   <Image
     src={image}
     alt={imageAlt}
-    widths={[480, imageWidth]}
-    sizes={`(min-width: 981px) ${imageWidth}px, 100vw`}
-    class="mb-4 w-full rounded"
+    widths={[280, 440, 768]}
+    sizes="(min-width: 1350px) 280px, (min-width: 768px) 440px, 100vw"
+    class="mb-4 w-full rounded md:mx-auto md:aspect-square md:w-[var(--size-profile-photo)] md:object-cover md:object-top"
   />
 
   <slot />

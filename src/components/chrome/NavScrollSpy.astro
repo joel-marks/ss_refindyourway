@@ -1,0 +1,97 @@
+---
+/**
+ * Homepage-only nav scroll-spy (CLAUDE.md D25). Moves the active nav state
+ * between Home, About and Testimonials as their sections cross the same line
+ * the sticky nav uses for anchor scrolling: `--nav-h` (read straight from the
+ * document, where `<rfyw-header>` keeps it current) plus 10% of the viewport
+ * height — exactly `--anchor-offset` from tokens.css. That is what makes
+ * clicking a nav link and scrolling there by hand land on the same item.
+ *
+ * Every on-page copy of a link (desktop bar + mobile panel) shares one href,
+ * so updating `aria-current` by href keeps both in sync with no extra
+ * bookkeeping. Home gets "page" (it is the page); About and Testimonials get
+ * "location" (a place within it) per CLAUDE.md D25. PrimaryNav's CSS reads
+ * `aria-current` alone, so the visual state follows automatically.
+ */
+---
+
+<rfyw-navspy></rfyw-navspy>
+
+<script>
+  class RfywNavSpy extends HTMLElement {
+    connectedCallback() {
+      const aboutEl = document.getElementById('About');
+      const testimonialsEl = document.getElementById('Testimonials');
+      if (!aboutEl || !testimonialsEl) return;
+
+      const linksFor = (href: string) =>
+        Array.from(document.querySelectorAll<HTMLAnchorElement>(`a[href="${href}"]`));
+
+      const homeLinks = linksFor('/');
+      const aboutLinks = linksFor('/#About');
+      const testimonialsLinks = linksFor('/#Testimonials');
+      const allLinks = [...homeLinks, ...aboutLinks, ...testimonialsLinks];
+
+      /** Document order: later sections override earlier ones once passed. */
+      const sections: [HTMLElement, HTMLAnchorElement[]][] = [
+        [aboutEl, aboutLinks],
+        [testimonialsEl, testimonialsLinks],
+      ];
+
+      const navOffset = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) || 0;
+      /** Same formula as `--anchor-offset` in tokens.css: nav height + 10dvh. */
+      const line = () => navOffset() + window.innerHeight * 0.1;
+
+      const setActive = (activeLinks: HTMLAnchorElement[], value: 'page' | 'location') => {
+        for (const a of allLinks) {
+          if (activeLinks.includes(a)) a.setAttribute('aria-current', value);
+          else a.removeAttribute('aria-current');
+        }
+      };
+
+      /** Absorbs sub-pixel rounding: a section scrolled to via anchor link
+       *  (`scroll-margin-top: var(--anchor-offset)`) can land a fraction of a
+       *  pixel past the line, which must still count as "reached". */
+      const EPSILON = 2;
+
+      const update = () => {
+        const current = line();
+        let active: [HTMLAnchorElement[], 'page' | 'location'] = [homeLinks, 'page'];
+        for (const [el, els] of sections) {
+          if (el.getBoundingClientRect().top <= current + EPSILON) active = [els, 'location'];
+        }
+        setActive(active[0], active[1]);
+      };
+
+      let observer: IntersectionObserver | undefined;
+
+      const connect = () => {
+        observer?.disconnect();
+        const current = line();
+        const bottomMargin = Math.max(window.innerHeight - current - 1, 0);
+        observer = new IntersectionObserver(update, {
+          rootMargin: `${-Math.round(current)}px 0px ${-Math.round(bottomMargin)}px 0px`,
+        });
+        observer.observe(aboutEl);
+        observer.observe(testimonialsEl);
+        update();
+      };
+
+      connect();
+
+      let resizeTimer: ReturnType<typeof setTimeout> | undefined;
+      window.addEventListener(
+        'resize',
+        () => {
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(connect, 150);
+        },
+        { passive: true },
+      );
+    }
+  }
+
+  if (!customElements.get('rfyw-navspy')) {
+    customElements.define('rfyw-navspy', RfywNavSpy);
+  }
+</script>

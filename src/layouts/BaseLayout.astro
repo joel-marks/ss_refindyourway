@@ -17,6 +17,7 @@ import StickyHeader from '../components/chrome/StickyHeader.astro';
 import SiteHeader from '../components/chrome/SiteHeader.astro';
 import SiteFooter from '../components/chrome/SiteFooter.astro';
 import BackToTop from '../components/chrome/BackToTop.astro';
+import NavScrollSpy from '../components/chrome/NavScrollSpy.astro';
 
 import {
   SITE_NAME,
@@ -63,6 +64,9 @@ const canonical = new URL(path, Astro.site).href;
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
+    {/* A literal HTML attribute, read by the OS/browser chrome outside any
+        stylesheet — it cannot reference a CSS custom property. Matches
+        --color-accent in tokens.css; keep the two in sync by hand. */}
     <meta name="theme-color" content="#546767" />
 
     <Font cssVariable="--font-heading-face" preload />
@@ -103,6 +107,7 @@ const canonical = new URL(path, Astro.site).href;
     />
 
     <BackToTop label={TOP_LABEL} />
+    {path === '/' && <NavScrollSpy />}
   </body>
 </html>
 

@@ -138,10 +138,7 @@
   --space-card-pad-sm: 20px;
   --space-page-x: 22px;
 
-  /* One hero bottom padding for every page and every width (D17). Replaces
-   * the shared `tight` ramp, which was 15px below 768px and 18px above. */
-  --space-hero-bottom: 18px;
-  /* Gap between an active nav link's text and its underline (D14). */
+  /* Gap between an active nav link's text and its underline (D14, D24). */
   --space-nav-underline-offset: 8px;
   /* Inset of the floating back-to-top button from the viewport edge (D22). */
   --space-float: 20px;
@@ -154,10 +151,17 @@
   --width-prose: 960px;
   --size-logo-w: 204px;
   --size-logo-h: 94px;
-  /* Thickness of the active nav underline (D14) and of the decorative rule
-   * under each Training course title (D18). */
-  --size-nav-underline: 3px;
-  --size-rule: 3px;
+  /* Training facilitator photos (D28): a shared width so Kidge's and
+   * Susannah's portraits render at the same height despite different source
+   * aspect ratios. Unconstrained below 768px (D28 keeps mobile as it was);
+   * fluid from ~full width at 768px to about half a 611px desktop column by
+   * 1350px. */
+  --size-profile-photo: clamp(280px, 40.7rem - 27.5vw, 440px);
+  /* Thickness of the active nav underline (D14; thinned to 2px at most by
+   * D24) and of the decorative rule under each Training course title (D18;
+   * thinned to a hairline and widened to the column by D27). */
+  --size-nav-underline: 2px;
+  --size-rule: 1px;
   /* The floating back-to-top button (D22). The footer reads this to keep its
    * copyright line out from under it on narrow screens. */
   --size-float: 48px;

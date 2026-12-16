@@ -28,7 +28,7 @@ interface Props {
   width?: 'wide' | 'default' | 'prose' | 'full';
   /** Token-free escape hatch for the source's asymmetric sections. */
   paddingTop?: 'section' | 'tight' | 'none';
-  paddingBottom?: 'section' | 'tight' | 'none' | 'loose' | 'hero';
+  paddingBottom?: 'section' | 'tight' | 'none' | 'loose';
   as?: 'section' | 'div';
   class?: string;
 }
@@ -66,8 +66,6 @@ const padB = {
   tight: 'pb-[calc(var(--space-section-sm)/2)] md:pb-[calc(var(--space-section)/3)]',
   none: 'pb-0',
   loose: 'pb-[var(--space-gutter)] md:pb-[calc(var(--space-gutter)*1.6)]',
-  /* One value at every width, shared by every hero (CLAUDE.md D17). */
-  hero: 'pb-[var(--space-hero-bottom)]',
 };
 ---
 

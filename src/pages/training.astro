@@ -131,14 +131,14 @@ const eithne = {
 const testimonials = [...testimonialsOpening, cath, katy, lynette, eithne];
 
 /**
- * Course title plus its decorative rule (CLAUDE.md D18). The rule is an
- * `::after` pseudo-element, so it stays out of the accessibility tree, and is
- * drawn entirely from tokens: accent colour, `--size-rule` thickness, and a
- * width and gap from the spacing scale.
+ * Course title plus its decorative rule (CLAUDE.md D18, thinned to a hairline
+ * and widened to the full column by D27). The rule is an `::after`
+ * pseudo-element, so it stays out of the accessibility tree, and is drawn
+ * entirely from tokens: accent colour, `--size-rule` thickness, full width.
  */
 const courseTitle = [
   'm-0 font-heading text-xl font-bold text-heading',
-  "after:mt-3 after:block after:w-14 after:rounded-pill after:bg-accent after:content-['']",
+  "after:mt-3 after:block after:w-full after:rounded-pill after:bg-accent after:content-['']",
   'after:h-[var(--size-rule)]',
 ].join(' ');
 

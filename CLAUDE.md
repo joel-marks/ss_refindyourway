@@ -95,7 +95,9 @@ regression. None of them changes visible text except D21 and D23, which say so.
   `aria-current="page"`. This narrows the live behaviour: the live site also highlights About and
   Testimonials on `/`, because both are `/#anchor` links whose path matches. Section anchors no
   longer get the active state, so `/` highlights Home alone. Blog posts and the category archive
-  are not nav destinations and highlight nothing.
+  are not nav destinations and highlight nothing. *Superseded on `/` by D25*, which gives the
+  homepage back a moving active state, driven by scroll position rather than path; the underline's
+  own thickness is thinned by D24. Every other page keeps D14 exactly as written here.
 - **D15 — Anchor offsets.** Every in-page anchor target (`#WhatIs`, `#About`, `#Testimonials`,
   `#Contact`, `#main`) gets `scroll-margin-top: var(--anchor-offset)`, which is
   `calc(var(--nav-h) + 10vh)` — the sticky nav's height plus a tenth of the viewport, so the
@@ -108,11 +110,14 @@ regression. None of them changes visible text except D21 and D23, which say so.
 - **D16 — Homepage leaf row.** "Solution focused conversations can help" moves from below the
   Divorce / Relationship Breakdown / Bereavement row to above it, so it introduces the three
   columns instead of trailing them. The text is unchanged.
-- **D17 — Hero bottom padding.** One value, `--space-hero-bottom`, at every width and on every
-  page, replacing the responsive ramp the heroes shared with ordinary tight sections.
+- **D17 — Hero bottom padding.** ~~One value, `--space-hero-bottom`, at every width and on every
+  page, replacing the responsive ramp the heroes shared with ordinary tight sections.~~ *Superseded
+  by D26*: the heroes now take the standard section bottom padding instead of a hero-only value,
+  and `--space-hero-bottom` is gone.
 - **D18 — Training course titles.** A short decorative rule under each course title, drawn with
   Tailwind's `after:` utilities from `--color-accent` and `--size-rule`. Decorative only, so it is
-  a pseudo-element and contributes nothing to the accessibility tree.
+  a pseudo-element and contributes nothing to the accessibility tree. *Amended by D27*: the rule is
+  now full column width and a 1px hairline, rather than a fixed 56px at 3px.
 - **D19 — Training "What Healthcare Professionals Say".** The three-across grid plus the
   hand-balanced second row become one CSS multi-column masonry — `break-inside: avoid`, 1 / 2 / 3
   columns at the site's own breakpoints — so each card is exactly as tall as its text. DOM order is
@@ -138,6 +143,48 @@ regression. None of them changes visible text except D21 and D23, which say so.
   directly below the prerequisites line, a single-item list reads "Terms and Conditions (PDF)" and
   links to it. This is the only string on the site that is neither the client's existing copy nor a
   pure accessibility affordance.
+
+### Joel's design feedback, round 2, 2026-12-16
+
+Recorded after the second build review. As with round one, every item is a deliberate, approved
+departure from the live site; later visual verification should treat it as intentional. None
+changes visible text. Items that amend an earlier decision say so there too.
+
+- **D24 — Nav underline thickness.** `--size-nav-underline` drops from 3px to 2px (D14's cap of
+  "2px at most"). `--space-nav-underline-offset` (8px) is unchanged — already a small gap, not
+  touching the text.
+- **D25 — Nav underline follows scroll position on the homepage.** Supersedes D14's "section
+  anchors get no active state" for `/` only; every other page keeps D14 as written. `<rfyw-navspy>`
+  (`src/components/chrome/NavScrollSpy.astro`, mounted once by `BaseLayout` only when
+  `path === '/'`) runs an `IntersectionObserver` scroll-spy over `#About` and `#Testimonials`. The
+  trigger line is `--nav-h` (read live off the document, same source `<rfyw-header>` keeps current)
+  plus 10% of the viewport height — exactly D15's `--anchor-offset` formula — so clicking a nav
+  link and scrolling there by hand land on the same active item. Home is active at the top of the
+  page and carries `aria-current="page"`; About and Testimonials carry `aria-current="location"`
+  instead, since they are a place within the page rather than the page itself. The script updates
+  every copy of a link in the document (desktop bar and mobile panel both), so the two stay in
+  sync. PrimaryNav's active/inactive styling now reads `aria-current` alone — the underline is
+  always present at `text-decoration-line: underline`, transparent until `aria-current` is set —
+  so the colour (and so the underline) cross-fades between items rather than popping, using the
+  existing `--duration-chrome` / `--ease-chrome` chrome-transition tokens, which already collapse
+  to instant under `prefers-reduced-motion: reduce`. *Interpretation call*: "the underline moves" is
+  built as a colour cross-fade in place, not a bar sliding between differently-positioned words —
+  simpler, and the existing per-link underline mechanism already shared by every other page's active
+  state, rather than a second, bespoke indicator element only for the homepage.
+- **D26 — Hero bottom padding.** Supersedes D17. The hero's bottom padding is now the same
+  `section` token every ordinary section uses (`--space-section-sm` / `--space-section`), so the
+  space below a hero matches the rhythm between any two sections instead of its own fixed value.
+  `--space-hero-bottom` and `Section`'s `hero` padding variant are removed as dead tokens.
+- **D27 — Training course title rule.** Amends D18. The rule is full width of its column
+  (`after:w-full`, was a fixed 56px) and a 1px hairline (`--size-rule` is now 1px, was 3px).
+- **D28 — Training Kidge and Susannah photos.** `ProfileCard` gives both portraits the same
+  rendered height from 768px up: a shared fluid width token, `--size-profile-photo`
+  (`clamp(280px, 40.7rem - 27.5vw, 440px)`, interpolating 768px → 1350px, floored at roughly half a
+  611px desktop column and capped at roughly the photo's old unconstrained tablet width), a 1:1
+  `aspect-square` crop and `object-fit: cover` cropped from the top (`object-top`) so a crop can
+  only ever remove shoulders/clothing, never a face, regardless of the two source photos' different
+  native aspect ratios (1:1 and roughly 1.07:1). Below 768px each photo is exactly as it was before
+  D28: unconstrained, full width, native aspect ratio.
 
 ## Key files
 - docs/inventory.md: every page URL and how it was found

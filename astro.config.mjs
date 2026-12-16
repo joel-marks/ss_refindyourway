@@ -2,6 +2,7 @@
 import { defineConfig, fontProviders } from 'astro/config';
 import { satteri } from '@astrojs/markdown-satteri';
 import tailwindcss from '@tailwindcss/vite';
+import { unwrapKnownBadAutolink } from './src/lib/markdown-fixes.mjs';
 
 // Static site on GitHub Pages at the apex domain — no `base`.
 // `trailingSlash: 'always'` + `build.format: 'directory'` reproduce the live
@@ -40,15 +41,16 @@ export default defineConfig({
   ],
 
   markdown: {
-    // GitHub-flavoured autolinking would turn the bare URL in
-    // "b-is-for-beginning-and-h-is-for-hope" into a link — and, because the
-    // source is missing a space after the full stop, a broken one. The live
-    // site renders it as plain text; CLAUDE.md rule 2 says reproduce, log,
-    // don't fix. Nothing in the posts needs the rest of GFM.
-    //
-    // Smart punctuation stays off (the default): the posts already carry the
-    // source's own curly quotes and dashes, and nothing should rewrite them.
-    processor: satteri({ features: { gfm: false } }),
+    // GFM (tables, footnotes, task lists) stays on — the default, and needed
+    // by the client's second site and the shared template. The one casualty
+    // is GitHub-flavoured autolinking, which turns the bare URL in
+    // "b-is-for-beginning-and-h-is-for-hope" into a link and, because the
+    // source is missing a space after the full stop, a broken one (swallows
+    // ").The" into the href). The live site renders all of it as plain text;
+    // CLAUDE.md rule 2 says reproduce, log, don't fix. `unwrapKnownBadAutolink`
+    // (src/lib/markdown-fixes.mjs) undoes just that one link after parsing,
+    // rather than disabling autolinking — or GFM — site-wide.
+    processor: satteri({ hastPlugins: [unwrapKnownBadAutolink()] }),
   },
 
   vite: { plugins: [tailwindcss()] },

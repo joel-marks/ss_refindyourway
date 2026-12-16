@@ -6,8 +6,9 @@
  * Supervision lead with an h2 and put the h1 (Training) or nothing
  * (Supervision) after it.
  *
- * The bottom padding is `hero`, the one value every page's hero shares
- * (CLAUDE.md D17).
+ * The bottom padding is the standard section rhythm (CLAUDE.md D26), so the
+ * space below a hero reads the same as the space between any two ordinary
+ * sections. D17's original single hero-only value is gone.
  */
 import { Image } from 'astro:assets';
 import Section from '../layout/Section.astro';
@@ -46,7 +47,7 @@ const {
 } = Astro.props;
 ---
 
-<Section background={background} paddingBottom="hero">
+<Section background={background}>
   <Row cols={cols} align="center">
     <Col mobileOrder={1} class="flex flex-col gap-[var(--space-module)]">
       {
