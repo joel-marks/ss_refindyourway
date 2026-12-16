@@ -5,6 +5,9 @@
  * `titleLevel` exists because Home leads with an h1 while Training and
  * Supervision lead with an h2 and put the h1 (Training) or nothing
  * (Supervision) after it.
+ *
+ * The bottom padding is `hero`, the one value every page's hero shares
+ * (CLAUDE.md D17).
  */
 import { Image } from 'astro:assets';
 import Section from '../layout/Section.astro';
@@ -43,7 +46,7 @@ const {
 } = Astro.props;
 ---
 
-<Section background={background} paddingBottom="tight">
+<Section background={background} paddingBottom="hero">
   <Row cols={cols} align="center">
     <Col mobileOrder={1} class="flex flex-col gap-[var(--space-module)]">
       {

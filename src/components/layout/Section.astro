@@ -5,6 +5,9 @@
  *
  * `paddingTop` / `paddingBottom` exist because several sections in the source
  * use asymmetric padding on purpose (docs/design-tokens.md §3).
+ *
+ * Any section given an `id` is an in-page anchor target, so it also gets the
+ * standard offset that keeps it clear of the sticky nav (CLAUDE.md D15).
  */
 import Container from './Container.astro';
 
@@ -25,7 +28,7 @@ interface Props {
   width?: 'wide' | 'default' | 'prose' | 'full';
   /** Token-free escape hatch for the source's asymmetric sections. */
   paddingTop?: 'section' | 'tight' | 'none';
-  paddingBottom?: 'section' | 'tight' | 'none' | 'loose';
+  paddingBottom?: 'section' | 'tight' | 'none' | 'loose' | 'hero';
   as?: 'section' | 'div';
   class?: string;
 }
@@ -63,6 +66,8 @@ const padB = {
   tight: 'pb-[calc(var(--space-section-sm)/2)] md:pb-[calc(var(--space-section)/3)]',
   none: 'pb-0',
   loose: 'pb-[var(--space-gutter)] md:pb-[calc(var(--space-gutter)*1.6)]',
+  /* One value at every width, shared by every hero (CLAUDE.md D17). */
+  hero: 'pb-[var(--space-hero-bottom)]',
 };
 ---
 
@@ -70,6 +75,7 @@ const padB = {
   id={id}
   class:list={[
     'w-full bg-no-repeat',
+    id && 'scroll-mt-[var(--anchor-offset)]',
     backgrounds[background],
     padY[paddingTop],
     padB[paddingBottom],
