@@ -40,7 +40,7 @@ Divi defaults present in the CSS but **never rendered** on this site — do not 
 | `rgba(0,0,0,0.08)` | `--color-border` | Card and form-field borders | `--gcid-828accbb-…`; blog cards, inputs |
 | `#98aba3` | `--color-border-muted` | Blog-index card outline (1px) | Computed on `/blog/` articles |
 
-Contrast note: `--color-muted` `#98aba3` on white is **2.42:1** — below WCAG AA for the 14–15px text it is used at (nav, "read more", footer fine print). Reproducing the live site means reproducing this. Flagged as a decision in `plan.md` (D6); not logged in ISSUES.md because it is a design choice rather than a defect.
+Contrast note: `--color-muted` `#98aba3` on white is **2.42:1** — below WCAG AA for the 14–15px text it is used at (nav, "read more", footer fine print). Reproducing the live site means reproducing this. **D6 resolved:** `--color-muted` keeps `#98aba3` for surfaces; a new `--color-muted-text` `#677a70` (4.57:1) is used for the small text that sits on white. Logged in ISSUES.md for client review.
 
 ### 1.3 Surface tokens
 
@@ -52,7 +52,7 @@ Contrast note: `--color-muted` `#98aba3` on white is **2.42:1** — below WCAG A
 | `rgba(0,0,0,0.05)` | `--color-surface-sunken` | Blog-post page background (≈ `#f2f2f2` over white) |
 | `rgba(152,171,163,0.59)` | `--color-surface-contact` | Homepage `#Contact` section tint (`--color-muted` at 59%) |
 | `rgba(255,255,255,0.5)` | `--color-field` | Contact form text inputs |
-| `rgba(255,255,255,0.54)` | `--color-field-alt` | Contact form textarea — 0.54 vs 0.50, almost certainly unintentional; reproduce or normalise (decision D7) |
+| `rgba(255,255,255,0.54)` | — | Contact form textarea — 0.54 vs 0.50. **D7 resolved:** normalised to `--color-field` (0.5); no separate token. |
 | `rgba(255,255,255,0.76)` | `--color-surface-translucent` | Training testimonial inner panel |
 | `#efefef` | `--color-header-mobile` | Mobile header / open mobile menu background (≤980px) |
 
@@ -82,7 +82,7 @@ The Training page was authored outside Divi (see ISSUES.md #16 — it carries Re
 | `#bcbcb8` | `--color-border-card` | Facilitator card border |
 | `linear-gradient(149deg,rgba(43,135,218,0.46) 0%,rgba(41,196,169,0.61) 100%)` | `--gradient-book` | Column behind the book cover |
 
-These are a second, unrelated palette. Decision D5 in `plan.md` asks whether to reproduce them or fold the Training page into the site palette.
+These are a second, unrelated palette. **D5 resolved:** buttons and links on Training are normalised to the site system (pill shape, `--color-accent`, `--color-link`), so `--color-accent-alt` and `--color-link-alt` are **not** created. The card and pill layouts are kept, so `--color-pill-bg` / `--color-pill-border`, `--color-heading-alt`, `--color-border-card` and `--gradient-book` are kept. No existing token matches the pale blue, so `--color-pill-bg` / `--color-pill-border` are the one added pair (noted per D5).
 
 ### 1.6 Other measured values
 
@@ -117,7 +117,7 @@ The live site requests far more than it uses. Requested vs. actually rendered:
 | Alegreya Sans SC | 100, 300, 400, 500, 700, 800, 900 + all italics, 7 subsets | **400** everywhere; **700** on two Training h3; **600** on blog-index card title links | 400, 700 |
 | Mulish | variable `200..1000`, upright + italic, 7 subsets | **400** body, **500** nav, **700** buttons / "read more" | 400, 500, 700 |
 
-Alegreya Sans SC has **no 600 weight** — the browser synthesises it on the blog-index card titles. Reproducing it needs either synthetic bolding or a substitution to 700. Decision D8.
+Alegreya Sans SC has **no 600 weight** — the browser synthesises it on the blog-index card titles. Reproducing it needs either synthetic bolding or a substitution to 700. **D8 resolved:** use 700.
 
 Subset to `latin` + `latin-ext` only (the live site fetches cyrillic, cyrillic-ext, greek, greek-ext, vietnamese; no page uses them). Serve locally per CLAUDE.md — no runtime call to Google.
 
@@ -163,7 +163,7 @@ Divi applies its own mobile overrides. The result is **inconsistent in the sourc
 | Footer h5 | 19px | 19px | does not scale |
 | Body base | 14px | 16px | scales **up** (`@media (max-width:767px){body{font-size:16px}}`) |
 
-The 45px-stays-45px case and the 14.5px card title are the two that look wrong on a phone. Decision D1 covers whether to reproduce this exactly or apply a consistent `clamp()` scale.
+The 45px-stays-45px case and the 14.5px card title are the two that look wrong on a phone. **D1 resolved: this table is not reproduced.** One consistent `clamp()` scale derived from the desktop sizes is used instead (see CLAUDE.md -> Decisions); the table stands as a record of the source.
 
 ---
 
@@ -306,7 +306,7 @@ Chrome: `logo.png` 700×322 (rendered 204×94), `logos-group.png` 500×150 (rend
 - **Top contact bar**: full-bleed `#98aba3` strip, 40px tall, white 14px text, right-aligned, three items. Hidden below 981px.
 - **Header**: white, 94px tall, logo left / nav right. Idle nav links `#98aba3`, current page `#546767`, 15px / 500 / uppercase.
 - **Footer**: two stacked bands — `#546767` with four columns (54px top / 7px bottom padding), then `#3b4949` with a single centred copyright line. All footer text white except the copyright, which is `#98aba3` at 14px.
-- **No favicon exists** on the live site (ISSUES.md #7).
+- **No favicon exists** on the live site (ISSUES.md #7). **D11 resolved:** one is derived from the logo's leaf mark, with apple-touch-icon and manifest sizes.
 - **No hover or focus styling** was found on any button or card beyond Divi's defaults.
 
 ---

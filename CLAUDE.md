@@ -23,6 +23,56 @@
 4. Match the look and feel as closely as possible with Tailwind. Mobile first and fully responsive.
 5. Images use the original full-size files from wp-content/uploads, stored in src/assets/images/ with their original filenames.
 
+## Decisions
+
+Recorded 2026-12-16, at the start of the build phase. These resolve the open questions in
+docs/plan.md §4. Where a decision is a scoped exception to a rule above, it says so explicitly;
+everything not carved out here still follows the Rules section.
+
+### Decided by Joel
+
+- **D1 — Type scale.** One consistent fluid type scale using `clamp()`, derived from the desktop
+  sizes. Nothing overflows at 390px. No heading is smaller than body text. This deliberately
+  replaces Divi's inconsistent mobile overrides.
+- **D2 — Category archive.** Reproduce the category archive at its existing URL
+  (`/category/solution-focused/`), styled as the blog index.
+- **D3 — Markdown cleanliness** *(scoped exception to rule 1)*. Content is clean Markdown, not raw
+  HTML. Every word, punctuation mark and quote stays identical. Blank paragraphs and other
+  Gutenberg/Divi migration debris are dropped.
+- **D4 — Alt text** *(scoped exception to rule 1)*. Write alt text for every meaningful image.
+  Decorative images (leaves, flourishes) get empty alt. All alt text goes in
+  `docs/alt-text-review.md` (file, page, proposed alt) for client sign-off. Visible text rules are
+  unchanged.
+- **D5 — Training page.** Normalise the Training page's buttons and links to the main site system
+  (pill buttons, main link colour). Keep its card and pill layouts. Map its pale-blue pill colour to
+  an existing token if one fits; otherwise add one token and note it.
+- **D10 — Site name.** Visible text stays verbatim everywhere, including inconsistent spellings of
+  the site name. Metadata (title suffix, `og:site_name`, schema) uses "Re-find Your Way". The
+  inconsistency is logged in ISSUES.md for the client.
+- **D11 — Favicon.** If the live site has a favicon (check `reference/html` and the site root), use
+  it. Otherwise derive one from the logo's leaf mark, add apple-touch-icon and manifest sizes, and
+  log it in ISSUES.md for client review.
+
+### Decided by Claude under Joel's standing instruction
+
+Joel's instruction: "Remaining decisions in docs/plan.md: apply your own recommendations, unless one
+changes visible text or a URL slug." None of the four below changes visible text or a URL slug.
+
+- **D6 — `#98aba3` on white (2.42:1).** Keep `--color-muted` at `#98aba3` for *surfaces* (top bar,
+  blog-card outline), where contrast is not a text concern. For the small text that currently uses
+  it on white — idle nav links, "read more", footer fine print at 14–15px — use a new
+  `--color-muted-text` of `#677a70`: same hue family, 4.57:1, passes AA. This is a small visible
+  change on a brand colour, so it is the one item here that Susannah may want reverted; it is called
+  out in the build report and in ISSUES.md. Reverting is a one-line token change.
+- **D7 — Form field tints.** Normalise to `rgba(255,255,255,0.5)`. The 0.54 textarea value is a
+  one-off and not perceptible; `--color-field-alt` is not created.
+- **D8 — Blog-index card title weight.** Use **700**, the nearest real weight in Alegreya Sans SC
+  (which has no 600) and one already being fetched. This preserves the intended emphasis without
+  relying on browser-synthesised bolding.
+- **D9 — reCAPTCHA.** Omitted. The form does not submit yet, reCAPTCHA is a third-party runtime
+  dependency (against the locked stack's "no runtime calls out"), and it is not content. Revisit
+  when the OpenSendForm endpoint arrives.
+
 ## Key files
 - docs/inventory.md: every page URL and how it was found
 - docs/media-manifest.md: every image and where it is used

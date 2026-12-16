@@ -38,9 +38,11 @@ Hero (`--gradient-warm`, 749/476, h2 + 3 leaf bullets + paragraph + `countryside
 
 The 5-col row is the only 5-column layout on the site. At 981px each column is 168px wide; below 981px all five stack.
 
-### Blog index (`/blog/`) — 1 section
+### Blog index (`/blog/`) and category archive (`/category/solution-focused/`) — 1 section
 
 White, one 1080px column, 3 posts as outlined cards (1px `--color-border-muted`, `--radius-3xl`, 60px apart). No meta line, no pagination (markup present but empty — only 3 posts exist).
+
+Per **D2** the category archive is rebuilt at its existing URL using this same template, with the archive page's own heading and intro copy taken verbatim from `reference/html/category-solution-focused.html`.
 
 ### Blog post (`/<slug>/`) — 3 sections
 
@@ -223,6 +225,7 @@ src/
     training.astro
     supervision.astro
     blog/index.astro
+    category/solution-focused.astro
     [post].astro
   styles/
     tokens.css              # @theme — the only file with literal colour values
@@ -242,7 +245,7 @@ Every live slug is preserved exactly. Astro config: `output: 'static'`, `site: '
 | `/n-is-for-noticing/` | `src/pages/[post].astro` | `n-is-for-noticing/index.html` |
 | `/i-is-for-instead/` | `src/pages/[post].astro` | `i-is-for-instead/index.html` |
 | `/b-is-for-beginning-and-h-is-for-hope/` | `src/pages/[post].astro` | `b-is-for-beginning-and-h-is-for-hope/index.html` |
-| `/category/solution-focused/` | — | **not planned** — see D2 |
+| `/category/solution-focused/` | `src/pages/category/solution-focused.astro` | `category/solution-focused/index.html` — see D2 |
 
 Posts sit at the root, so `[post].astro` is a root-level dynamic route whose `getStaticPaths` returns exactly the three collection slugs. Astro resolves static routes before dynamic ones, so `/training/` and `/blog/` are never captured by it. The three in-page anchors (`#About`, `#Testimonials`, `#WhatIs`) are `id` props on the relevant `Section`s in `index.astro`.
 
@@ -289,7 +292,7 @@ CLAUDE.md rule 1 is the hardest constraint here, and eyeballing it will not hold
 
 Two things the verifier must be told to expect, so they do not read as failures:
 - the footer copyright year (the one permitted change), and
-- whatever D3 decides about the empty paragraphs described next.
+- the dropped whitespace-only nodes that D3 sanctions (see the empty paragraphs described next).
 
 **A problem found while planning.** `b-is-for-beginning-and-h-is-for-hope` contains leftover Gutenberg artefacts that Divi renders:
 - ~10 `<p>` elements whose only content is an HTML comment (`<p><!-- /wp:paragraph --></p>`), each taking up a line of vertical space on the live page;
@@ -301,7 +304,7 @@ Plain Markdown will not round-trip the empty paragraphs or the nbsp indentation.
 
 ### 3.5 Images
 
-Per CLAUDE.md rule 5, originals from `src/assets/images/` with original filenames, through Astro's `<Image>` for responsive `srcset` and modern formats. Intrinsic sizes and display sizes are in `docs/design-tokens.md` §8. Every live `<img>` has empty or missing `alt` (ISSUES.md #6) — decision **D4** covers what to write instead, since leaving them all empty would carry a real accessibility defect into a brand-new site.
+Per CLAUDE.md rule 5, originals from `src/assets/images/` with original filenames, through Astro's `<Image>` for responsive `srcset` and modern formats. Intrinsic sizes and display sizes are in `docs/design-tokens.md` §8. Every live `<img>` has empty or missing `alt` (ISSUES.md #6) — decision **D4** (resolved) covers what to write instead; proposed alt text is collected in `docs/alt-text-review.md` for client sign-off.
 
 ### 3.6 Fonts
 
@@ -323,28 +326,36 @@ Astro's built-in `experimental.fonts` is still experimental as of the current st
 
 ---
 
-## 4. Decisions I need from you
+## 4. Decisions (resolved)
 
-Ordered by how much they change the work.
+All eleven open questions were settled on 2026-12-16 and are recorded in **CLAUDE.md → Decisions**,
+which is authoritative. Summary of the outcomes and what each one changes in this plan:
 
-**D1 — Mobile type scale.** Divi's mobile overrides are inconsistent in the source: one homepage h2 scales 43→20px while another stays at **45px on a 390px screen** (it overflows), and blog card titles shrink to **14.5px**, smaller than body text. Reproduce the source exactly, or apply one consistent `clamp()` scale so the phone layout holds together? *My recommendation: consistent scale, with the exceptions logged in ISSUES.md.* This is a look-and-feel change, so it is yours to make, not mine.
+| # | Outcome | Effect on this plan |
+|---|---|---|
+| D1 | One consistent fluid `clamp()` scale from the desktop sizes; nothing overflows at 390px; no heading smaller than body text | Replaces §2.4 entirely. The mobile override table is now a record of the source, not a build target. Source inconsistencies logged in ISSUES.md |
+| D2 | Rebuild `/category/solution-focused/` at its existing URL, styled as the blog index | §3.2 gains a route; the blog-index template is shared |
+| D3 | Clean Markdown; every word/mark/quote identical; migration debris dropped | §3.4's open problem is closed — see the build note below |
+| D4 | Claude writes alt text, client signs off via `docs/alt-text-review.md`; decorative leaves stay `alt=""` | §3.5 resolved |
+| D5 | Normalise Training buttons and links to the site system; keep its card and pill layouts | §1 Training, §2.3 `Button`, §2.4 `Pill`, and design-tokens §1.5 |
+| D6 | `--color-muted` stays `#98aba3` for surfaces; new `--color-muted-text` `#677a70` for small text on white | design-tokens §1.2 |
+| D7 | Normalise form field tints to `0.5`; no `--color-field-alt` | design-tokens §1.3 |
+| D8 | Blog-index card titles at **700** (nearest real weight; the face has no 600) | design-tokens §2.2/§2.3 |
+| D9 | reCAPTCHA omitted | §2.6 confirmed |
+| D10 | Visible text verbatim including every spelling; metadata uses "Re-find Your Way" | §3.2 `<head>` data |
+| D11 | No favicon exists on the live site, so derive one from the logo's leaf mark + apple-touch-icon + manifest | New build step, logged in ISSUES.md |
 
-**D2 — `/category/solution-focused/`.** A live, reachable URL (every post links to it) but auto-generated by WordPress and absent from the sitemap. Rebuild it as a static archive, drop it (the links then 404), or keep the links and redirect the URL to `/blog/`?
+### What D3 means concretely
 
-**D3 — The Gutenberg artefacts in `b-is-for-beginning-and-h-is-for-hope`.** Empty comment-only paragraphs, 9-nbsp indentation, and a bold-underlined phrase (§3.4). Reproduce the rendered result exactly — which means raw HTML in the Markdown and keeping blank paragraphs that exist only because of a migration artefact — or render the post as clean Markdown, keeping every word identical but losing the stray vertical gaps? *My recommendation: clean Markdown, preserving the underline and the indentation, dropping the empty paragraphs, logged in ISSUES.md.* Rule 1 is about text, and no text changes either way — but it is close enough to the line that I want your call.
+The `b-is-for-beginning-and-h-is-for-hope` artefacts from §3.4 are handled as follows:
 
-**D4 — Alt text.** Every image on the live site has empty or missing `alt`. Options: (a) carry the defect over; (b) I write descriptive alt text and you review it; (c) Susannah writes it. Decorative leaves should stay `alt=""` under any option. *My recommendation: (b).*
+- comment-only `<p>` elements — **dropped** (they carry no text);
+- runs of `&nbsp;` used as indentation — **dropped as layout debris**; the words and punctuation of
+  each quoted line are unchanged;
+- `<strong><span style="text-decoration: underline;">do not</span></strong>` — **kept** as bold +
+  underline, via inline HTML in the Markdown, since it is visible emphasis rather than debris;
+- the missing space in `(https://ukasfp.site-ym.com/page/reviewhmoon).The book is…` — **kept
+  verbatim** (rule 2: logged, not fixed).
 
-**D5 — The Training page's second design system.** It was built outside Divi and brings its own palette (pale-blue pills `#d6f0ff`/`#6fb9f2`, a `#70a2b2` button, `#0089f2` links), its own button shape (6px, 11px uppercase text — against 100px pills with 14px text everywhere else), and its own card treatments. Reproduce it faithfully, or normalise it to the site palette and button style? Normalising is a visible change to that page, but it is the single biggest thing stopping the site from looking like one site. *My recommendation: normalise buttons and links to the site tokens; keep the card and pill layouts, since those carry real structure.*
-
-**D6 — `#98aba3` on white.** 2.42:1 contrast, used for nav links, "read more" and footer fine print at 14–15px — well below WCAG AA. Reproduce, or darken within the same hue? (`#677a70` reaches 4.57:1; the existing `--color-accent` `#546767` is 5.98:1 and is already used for the current nav item.) This is a brand-colour change, so it is Susannah's call as much as yours.
-
-**D7 — Two near-identical form field tints.** Inputs use `rgba(255,255,255,0.5)`, the textarea `rgba(255,255,255,0.54)`. Almost certainly an accident. Normalise to 0.5, or keep both?
-
-**D8 — Blog-index card titles at weight 600.** Alegreya Sans SC has no 600 weight, so the live site is showing browser-synthesised bold. Round to 400 (matching every other heading), round to 700, or reproduce the synthesis?
-
-**D9 — reCAPTCHA.** The live contact form carries a reCAPTCHA widget. I am planning to omit it: the form does not submit yet, it is a third-party runtime dependency, and it is not content. Confirm — and when the OpenSendForm endpoint arrives, say whether spam protection should come back and in what form.
-
-**D10 — Site name.** ISSUES.md #8 records five spellings across the live site ("Re-find Your Way", "ReFind Your Way", "Re-Find Your Way", "Re-find your Way", "Refind Your Way"). Rule 1 says reproduce each occurrence as-is, which I will do in body copy. But `<title>`, Open Graph and any JSON-LD need **one** canonical form. Confirm "Re-find Your Way" (the current WordPress site title), or give me the preferred spelling.
-
-**D11 — Favicon.** None exists on the live site. Supply one, or ship without?
+The text verifier (§3.4 step 3) is therefore told to expect two classes of difference: the footer
+copyright year, and dropped whitespace-only nodes.
