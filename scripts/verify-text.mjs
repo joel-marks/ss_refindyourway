@@ -16,9 +16,16 @@
  *
  * Entities, quote style, dashes and ellipses are compared exactly.
  *
- * Two kinds of difference are expected and declared below: the footer
- * copyright year (rule 1's one permitted change) and a small set of strings
- * that exist on only one side for a stated reason.
+ * Differences are expected only where a decision put them there. As of Joel's
+ * design review (CLAUDE.md D12-D23) that is exactly three things:
+ *
+ *   1. the footer copyright year (rule 1's one permitted content change);
+ *   2. the footer's dropped "| carbon neutral hosting" segment (D21);
+ *   3. the two "Terms and Conditions (PDF)" links on Training (D23).
+ *
+ * Plus the pre-existing one-sided strings declared in EXPECTED below, each of
+ * which is an accessibility affordance or a markup artefact rather than copy.
+ * Anything else is a failure.
  */
 import { readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
@@ -57,6 +64,8 @@ const EXPECTED = {
     // One text node here, two in the source: Divi's Replit-authored markup
     // splits it mid-word across two spans (ISSUES.md #16). Same rendered text.
     'Available formats: Paperback & Digital editions',
+    // Approved new copy: once under each of the two Training courses (D23).
+    'Terms and Conditions (PDF)',
   ],
   /** On the live site, not in the build. */
   removed: [
@@ -79,8 +88,14 @@ const EXPECTED = {
   ],
 };
 
-/** The copyright line differs only in its year (CLAUDE.md rule 1). */
-const COPYRIGHT = /^© \d{4} S\. Stobart \| web services Joel Marks \| carbon neutral hosting$/;
+/**
+ * The copyright line, each side. They differ in two sanctioned ways: the year
+ * (rule 1) and the dropped "carbon neutral hosting" segment (D21). Matching
+ * each side against its own shape, rather than allowing the line wholesale,
+ * keeps the rest of it pinned character for character.
+ */
+const COPYRIGHT_LIVE = /^© \d{4} S\. Stobart \| web services Joel Marks \| carbon neutral hosting$/;
+const COPYRIGHT_BUILT = /^© \d{4} S\. Stobart \| web services Joel Marks$/;
 
 function normalise(text) {
   return text.replace(/\u00a0/g, ' ').replace(/[ \t\r\n\f]+/g, ' ').trim();
@@ -125,11 +140,11 @@ for (const { slug, dist } of PAGES) {
   const onlyLive = missing(expected, actual).filter(
     (t) =>
       !EXPECTED.removed.includes(t) &&
-      !COPYRIGHT.test(t) &&
+      !COPYRIGHT_LIVE.test(t) &&
       !(EXPECTED.fewer.includes(t) && actual.includes(t)),
   );
   const onlyBuilt = missing(actual, expected).filter(
-    (t) => !EXPECTED.added.includes(t) && !COPYRIGHT.test(t),
+    (t) => !EXPECTED.added.includes(t) && !COPYRIGHT_BUILT.test(t),
   );
 
   if (onlyLive.length === 0 && onlyBuilt.length === 0) {
