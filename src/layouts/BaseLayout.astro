@@ -13,8 +13,10 @@ import logo from '../assets/images/logo.png';
 import logosGroup from '../assets/images/logos-group.png';
 
 import TopContactBar from '../components/chrome/TopContactBar.astro';
+import StickyHeader from '../components/chrome/StickyHeader.astro';
 import SiteHeader from '../components/chrome/SiteHeader.astro';
 import SiteFooter from '../components/chrome/SiteFooter.astro';
+import BackToTop from '../components/chrome/BackToTop.astro';
 
 import {
   SITE_NAME,
@@ -24,6 +26,7 @@ import {
   footerColumns,
   copyright,
   MENU_LABEL,
+  TOP_LABEL,
 } from '../data/site';
 
 interface Props {
@@ -69,20 +72,23 @@ const canonical = new URL(path, Astro.site).href;
   <body class={bodyClass}>
     <a href="#main" class="skip-link">Skip to content</a>
 
-    <TopContactBar items={topBarItems} align="end" />
+    {/* Contact bar and nav share one sticky shell (D12). */}
+    <StickyHeader>
+      <TopContactBar slot="bar" items={topBarItems} align="end" />
 
-    <SiteHeader
-      logo={logo}
-      logoAlt={SITE_NAME}
-      logoHref="/"
-      logoWidth={204}
-      logoHeight={94}
-      nav={navItems}
-      currentPath={path}
-      menuLabel={MENU_LABEL}
-    />
+      <SiteHeader
+        logo={logo}
+        logoAlt={SITE_NAME}
+        logoHref="/"
+        logoWidth={204}
+        logoHeight={94}
+        nav={navItems}
+        currentPath={path}
+        menuLabel={MENU_LABEL}
+      />
+    </StickyHeader>
 
-    <main id="main">
+    <main id="main" class="scroll-mt-[var(--anchor-offset)]">
       <slot />
     </main>
 
@@ -95,6 +101,8 @@ const canonical = new URL(path, Astro.site).href;
       }}
       copyright={copyright}
     />
+
+    <BackToTop label={TOP_LABEL} />
   </body>
 </html>
 

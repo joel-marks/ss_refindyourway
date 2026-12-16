@@ -1,0 +1,111 @@
+---
+/**
+ * Floating back-to-top button (CLAUDE.md D22).
+ *
+ * Appears after roughly one viewport of scroll, bottom-right, styled as the
+ * site's pill button. The arrow is the text glyph `↑` in an `aria-hidden`
+ * span, with the accessible name on the button — no icon library and no drawn
+ * SVG, per the locked stack.
+ *
+ * While away it is `visibility: hidden`, so it leaves the tab order rather
+ * than lurking in it off-screen. Scrolling is smooth normally and instant
+ * under `prefers-reduced-motion: reduce`.
+ */
+interface Props {
+  label: string;
+}
+
+const { label } = Astro.props;
+---
+
+<rfyw-to-top>
+  <button type="button" class="to-top is-away" aria-label={label}>
+    <span aria-hidden="true">&#8593;</span>
+  </button>
+</rfyw-to-top>
+
+<style>
+  rfyw-to-top {
+    display: contents;
+  }
+
+  .to-top {
+    position: fixed;
+    right: var(--space-float);
+    bottom: calc(var(--space-float) + env(safe-area-inset-bottom, 0px));
+    z-index: 40;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--size-float);
+    height: var(--size-float);
+    padding: 0;
+
+    background-color: var(--color-accent);
+    border: 0;
+    border-radius: var(--radius-pill);
+    box-shadow: var(--shadow-float);
+    color: var(--color-on-accent);
+    font-family: var(--font-body);
+    font-size: var(--text-lg);
+    line-height: 1;
+    cursor: pointer;
+
+    transition:
+      opacity var(--duration-chrome) var(--ease-chrome),
+      transform var(--duration-chrome) var(--ease-chrome),
+      visibility var(--duration-chrome) var(--ease-chrome);
+  }
+
+  .to-top:hover {
+    background-color: var(--color-accent-strong);
+  }
+
+  .to-top.is-away {
+    opacity: 0;
+    transform: translateY(var(--space-module));
+    visibility: hidden;
+  }
+</style>
+
+<script>
+  class RfywToTop extends HTMLElement {
+    connectedCallback() {
+      const button = this.querySelector('button');
+      if (!button) return;
+
+      let queued = false;
+
+      const update = () => {
+        queued = false;
+        button.classList.toggle('is-away', window.scrollY < window.innerHeight);
+      };
+
+      const onScroll = () => {
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(update);
+      };
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll, { passive: true });
+
+      button.addEventListener('click', () => {
+        const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' });
+
+        // The button is about to disappear, so hand focus to the top of the
+        // page rather than letting it fall back to the body.
+        const logo = document.querySelector<HTMLElement>('header a');
+        logo?.focus({ preventScroll: true });
+      });
+
+      update();
+    }
+  }
+
+  if (!customElements.get('rfyw-to-top')) {
+    customElements.define('rfyw-to-top', RfywToTop);
+  }
+</script>

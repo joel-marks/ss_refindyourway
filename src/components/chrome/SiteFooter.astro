@@ -1,7 +1,9 @@
 ---
 /**
  * Two bands: four columns on `--color-accent`, then a centred copyright line
- * on `--color-accent-strong`.
+ * on `--color-accent-strong`. The copyright line is the one piece of content
+ * the floating back-to-top button can reach, so below 981px the bottom band
+ * reserves the button's height (CLAUDE.md D22).
  *
  * A footer item is `{ text }` or `{ text, href }`. The union matters: the live
  * "Quick Links" column is five plain paragraphs with no links (ISSUES.md #3)
@@ -68,7 +70,9 @@ const { columns, badges, copyright } = Astro.props;
     </Container>
   </div>
 
-  <div class="bg-accent-strong py-4">
+  {/* Below 981px the centred copyright line would otherwise run under the
+      floating back-to-top button, so the band reserves its height (D22). */}
+  <div class="bg-accent-strong pt-4 pb-[calc(var(--space-float)*2+var(--size-float))] lg:pb-4">
     <Container width="default">
       <p class="m-0 text-center text-sm text-muted">{copyright}</p>
     </Container>

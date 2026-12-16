@@ -1,0 +1,127 @@
+---
+/**
+ * The sticky chrome shell (CLAUDE.md D12, D13, D15).
+ *
+ * Holds the top contact bar and the primary nav in one sticky block. The bar
+ * is hidden by translating the whole shell up by the bar's own height, which
+ * leaves the nav at the top of the viewport. Because the shell stays in flow
+ * and only ever transforms, hiding and revealing the bar costs no reflow and
+ * shifts no layout.
+ *
+ * The bar is never removed from the accessibility tree or the tab order while
+ * it is away — a `focusin` inside it brings it straight back — so it stays
+ * fully reachable by keyboard and screen reader.
+ *
+ * Also the one place the real nav height is known, so it publishes `--nav-h`
+ * to the document for every anchor's `scroll-margin-top` (D15).
+ */
+---
+
+<rfyw-header>
+  <div data-topbar>
+    <slot name="bar" />
+  </div>
+
+  <div data-nav>
+    <slot />
+  </div>
+</rfyw-header>
+
+<style>
+  rfyw-header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    display: block;
+    width: 100%;
+    transition: transform var(--duration-chrome) var(--ease-chrome);
+  }
+
+  rfyw-header.is-bar-hidden {
+    transform: translateY(calc(-1 * var(--topbar-h)));
+  }
+
+  [data-nav] {
+    box-shadow: var(--shadow-nav);
+    transition: box-shadow var(--duration-chrome) var(--ease-chrome);
+  }
+
+  rfyw-header.is-scrolled [data-nav] {
+    box-shadow: var(--shadow-nav-scrolled);
+  }
+</style>
+
+<script>
+  /** Scroll distance ignored before the bar hides or reveals, in CSS pixels. */
+  const DEAD_BAND = 4;
+
+  class RfywHeader extends HTMLElement {
+    connectedCallback() {
+      const bar = this.querySelector<HTMLElement>('[data-topbar]');
+      const nav = this.querySelector<HTMLElement>('[data-nav]');
+      if (!bar || !nav) return;
+
+      // Publish the measured heights: the bar's so the transform matches it
+      // exactly, the nav's so every anchor's scroll-margin-top is right at
+      // whatever width the browser happens to be. Both collapse to 0 when the
+      // element is not rendered, which is what the mobile bar does.
+      const measure = () => {
+        this.style.setProperty('--topbar-h', `${bar.offsetHeight}px`);
+        document.documentElement.style.setProperty('--nav-h', `${nav.offsetHeight}px`);
+      };
+
+      measure();
+      if ('ResizeObserver' in window) {
+        const observer = new ResizeObserver(measure);
+        observer.observe(bar);
+        observer.observe(nav);
+      }
+
+      let last = window.scrollY;
+      let queued = false;
+
+      const update = () => {
+        queued = false;
+
+        const y = window.scrollY;
+        const barHeight = bar.offsetHeight;
+        const moved = y - last;
+
+        if (barHeight === 0 || y <= barHeight) {
+          // Nothing to hide, or close enough to the top that the bar belongs
+          // on screen whichever way the last scroll went.
+          this.classList.remove('is-bar-hidden');
+        } else if (Math.abs(moved) > DEAD_BAND) {
+          this.classList.toggle('is-bar-hidden', moved > 0);
+        }
+
+        // `last` only advances once the dead band is cleared, so a slow drift
+        // still eventually adds up to a decision.
+        if (Math.abs(moved) > DEAD_BAND) last = y;
+
+        this.classList.toggle('is-scrolled', y > 0);
+      };
+
+      const onScroll = () => {
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(update);
+      };
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+
+      // A keyboard user tabbing into the bar must never focus something that
+      // is sitting above the top of the viewport.
+      bar.addEventListener('focusin', () => {
+        this.classList.remove('is-bar-hidden');
+        last = window.scrollY;
+      });
+
+      update();
+    }
+  }
+
+  if (!customElements.get('rfyw-header')) {
+    customElements.define('rfyw-header', RfywHeader);
+  }
+</script>
