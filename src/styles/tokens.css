@@ -138,6 +138,14 @@
   --space-card-pad-sm: 20px;
   --space-page-x: 22px;
 
+  /* One hero bottom padding for every page and every width (D17). Replaces
+   * the shared `tight` ramp, which was 15px below 768px and 18px above. */
+  --space-hero-bottom: 18px;
+  /* Gap between an active nav link's text and its underline (D14). */
+  --space-nav-underline-offset: 8px;
+  /* Inset of the floating back-to-top button from the viewport edge (D22). */
+  --space-float: 20px;
+
   /* ------------------------------------------------------------------ *
    * Widths                                                              *
    * ------------------------------------------------------------------ */
@@ -146,6 +154,13 @@
   --width-prose: 960px;
   --size-logo-w: 204px;
   --size-logo-h: 94px;
+  /* Thickness of the active nav underline (D14) and of the decorative rule
+   * under each Training course title (D18). */
+  --size-nav-underline: 3px;
+  --size-rule: 3px;
+  /* The floating back-to-top button (D22). The footer reads this to keep its
+   * copyright line out from under it on narrow screens. */
+  --size-float: 48px;
 
   /* ------------------------------------------------------------------ *
    * Radii                                                               *
@@ -164,4 +179,47 @@
   --shadow-card: 0 24px 72px -12px rgb(0 0 0 / 0.12);
   --shadow-soft: 0 12px 18px -6px rgb(0 0 0 / 0.09);
   --shadow-sm: 0 6px 18px -6px rgb(0 0 0 / 0.11);
+
+  /* The sticky nav, at rest and once the page has scrolled (D13). */
+  --shadow-nav: 0 1px 2px rgb(0 0 0 / 0.04), 0 4px 12px -8px rgb(0 0 0 / 0.10);
+  --shadow-nav-scrolled: 0 1px 2px rgb(0 0 0 / 0.06), 0 12px 28px -12px rgb(0 0 0 / 0.20);
+
+  /* Lifts the book cover off the gradient panel behind it (D20). Two layers:
+   * a tight contact shadow and a wide soft one. */
+  --shadow-book: 0 2px 6px rgb(0 0 0 / 0.12), 0 22px 44px -16px rgb(0 0 0 / 0.40);
+
+  /* The floating back-to-top button (D22). */
+  --shadow-float: 0 4px 10px -2px rgb(0 0 0 / 0.14), 0 14px 30px -12px rgb(0 0 0 / 0.28);
+}
+
+/* ------------------------------------------------------------------ *
+ * Chrome metrics. These cannot live in `@theme` because they change at
+ * a breakpoint, and `--nav-h` is additionally re-measured at runtime by
+ * <rfyw-header> so the anchor offset is correct at any width (D15).
+ * The values below are the no-JS fallback.
+ * ------------------------------------------------------------------ */
+:root {
+  /* Below 981px the logo gains 8px of padding top and bottom. */
+  --nav-h: calc(var(--size-logo-h) + 16px);
+  /* Height of the top contact bar, which is not rendered below 981px.
+   * <rfyw-header> sets the real value on itself; 0 means nothing to hide. */
+  --topbar-h: 0px;
+  /* Where an anchored section lands: clear of the sticky nav, plus a tenth
+   * of the viewport (D15). */
+  --anchor-offset: calc(var(--nav-h) + 10vh);
+  /* Chrome transitions: the contact-bar reveal and the back-to-top fade. */
+  --duration-chrome: 250ms;
+  --ease-chrome: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (min-width: 981px) {
+  :root {
+    --nav-h: var(--size-logo-h);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-chrome: 0ms;
+  }
 }
