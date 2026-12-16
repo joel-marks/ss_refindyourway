@@ -7,9 +7,10 @@
  * retyped (CLAUDE.md rule 1), including the five different spellings of the
  * site name (ISSUES.md #8, D10).
  *
- * Anchors `#WhatIs`, `#About`, `#Testimonials` and `#Contact` are preserved
- * exactly where the live site puts them — note `#Testimonials` sits on the
- * row that *starts* with the Blog heading, which is how the live site behaves.
+ * Anchors `#WhatIs`, `#About` and `#Contact` sit where the live site puts
+ * them. `#Testimonials` does not: the live site hangs it off the row that
+ * *starts* with the Blog heading, so the link lands on the blog. CLAUDE.md
+ * D15 moves it onto the Testimonials heading.
  */
 import { getCollection } from 'astro:content';
 
@@ -137,15 +138,19 @@ const contactFields = [
   {/* 1 — Questions, three leaf features, closing line */}
   <Section background="cool">
     <IconFeatureRow items={features}>
-      <Prose slot="intro" align="center">
-        <p>Have you found yourself at an unexpected and unwelcome point in your life?</p>
-        <p>Has the life you had imagined and were living become unravelled?</p>
-        <p>Do you feel you need support to navigate your way through a difficult time?</p>
-        <p>Would you like to re-find yourself and re-find a way forward?</p>
-      </Prose>
-      <Prose slot="outro" align="center">
-        <p><strong>Solution focused conversations can help</strong></p>
-      </Prose>
+      {/* D16: the closing line now introduces the three columns, not trails
+          them. Same text, moved above the row. */}
+      <Fragment slot="intro">
+        <Prose align="center">
+          <p>Have you found yourself at an unexpected and unwelcome point in your life?</p>
+          <p>Has the life you had imagined and were living become unravelled?</p>
+          <p>Do you feel you need support to navigate your way through a difficult time?</p>
+          <p>Would you like to re-find yourself and re-find a way forward?</p>
+        </Prose>
+        <Prose align="center">
+          <p><strong>Solution focused conversations can help</strong></p>
+        </Prose>
+      </Fragment>
     </IconFeatureRow>
   </Section>
 
@@ -294,17 +299,22 @@ const contactFields = [
     </Prose>
   </TextImageSection>
 
-  {/* 7 — Blog and Testimonials. #Testimonials sits on the Blog row, as live. */}
-  <Section background="cool" width="default" id="Testimonials">
+  {/* 7 — Blog and Testimonials. */}
+  <Section background="cool" width="default">
     <SectionHeading level={3} size="2xl" class="mb-[var(--space-row-y)]">Blog</SectionHeading>
 
     <PostTeaserList posts={teasers} moreLabel={READ_MORE} variant="outline-soft" headingLevel={3} />
 
-    <SectionHeading level={3} size="2xl" class="mt-[var(--space-gutter)] mb-[var(--space-row-y)]">
-      Testimonials
-    </SectionHeading>
+    {/* D15: the live site hangs #Testimonials off the row that *starts* with
+        the Blog heading, so the link lands on the blog. It now targets the
+        Testimonials heading. */}
+    <div id="Testimonials" class="mt-[var(--space-gutter)] scroll-mt-[var(--anchor-offset)]">
+      <SectionHeading level={3} size="2xl" class="mb-[var(--space-row-y)]">
+        Testimonials
+      </SectionHeading>
 
-    <TestimonialGrid items={testimonials} columns={3} variant="plain" />
+      <TestimonialGrid items={testimonials} columns={3} variant="plain" />
+    </div>
   </Section>
 
   {/* 8 — #Contact */}

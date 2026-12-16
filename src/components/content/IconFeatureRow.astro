@@ -3,6 +3,11 @@
  * Icon-above-centred-label items (Divi's `blurb_position_top`), with optional
  * intro and outro copy either side. Home's Divorce / Relationship Breakdown /
  * Bereavement row.
+ *
+ * The intro stacks its children with the module gap, because Home now passes
+ * two blocks there — the questions and the line that used to trail the row
+ * (CLAUDE.md D16). Each wrapper is rendered only when its slot is filled, so
+ * an unused slot leaves no empty box for the column gap to act on.
  */
 import { Image } from 'astro:assets';
 
@@ -22,9 +27,13 @@ const { items, iconSize = 50, class: className } = Astro.props;
 ---
 
 <div class:list={['flex flex-col gap-[var(--space-row-y)]', className]}>
-  <div class="text-center">
-    <slot name="intro" />
-  </div>
+  {
+    Astro.slots.has('intro') && (
+      <div class="flex flex-col gap-[var(--space-module)] text-center">
+        <slot name="intro" />
+      </div>
+    )
+  }
 
   <ul
     class="m-0 grid list-none grid-cols-1 gap-[var(--space-module)] p-0 lg:gap-[var(--space-col-x)]"
@@ -46,9 +55,13 @@ const { items, iconSize = 50, class: className } = Astro.props;
     }
   </ul>
 
-  <div class="text-center">
-    <slot name="outro" />
-  </div>
+  {
+    Astro.slots.has('outro') && (
+      <div class="text-center">
+        <slot name="outro" />
+      </div>
+    )
+  }
 </div>
 
 <style>
