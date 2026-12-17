@@ -17,11 +17,12 @@
  * Entities, quote style, dashes and ellipses are compared exactly.
  *
  * Differences are expected only where a decision put them there. As of Joel's
- * design review (CLAUDE.md D12-D23) that is exactly three things:
+ * design review (CLAUDE.md D12-D23) and D30, that is exactly four things:
  *
  *   1. the footer copyright year (rule 1's one permitted content change);
  *   2. the footer's dropped "| carbon neutral hosting" segment (D21);
- *   3. the two "Terms and Conditions (PDF)" links on Training (D23).
+ *   3. the two "Terms and Conditions (PDF)" links on Training (D23);
+ *   4. the "Contact" item in the main nav (D30).
  *
  * Plus the pre-existing one-sided strings declared in EXPECTED below, each of
  * which is an accessibility affordance or a markup artefact rather than copy.
@@ -64,6 +65,8 @@ const EXPECTED = {
     'Available formats: Paperback & Digital editions',
     // Approved new copy: once under each of the two Training courses (D23).
     'Terms and Conditions (PDF)',
+    // The main nav's Contact item, in the desktop bar and mobile panel (D30).
+    'Contact',
   ],
   /** On the live site, not in the build. */
   removed: [

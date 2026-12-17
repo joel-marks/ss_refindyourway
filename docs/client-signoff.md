@@ -263,5 +263,16 @@ check. If you have, or plan to add, a privacy notice, it should mention both.
 
 ---
 
-*Prepared 2026-12-16, item 21 added 2026-12-17. For the written descriptions referenced in #2, see `docs/alt-text-review.md`.
+## 22. "Contact" added to the menu
+
+**What changed:** The main menu now ends with "Contact", which takes you to the "Get in touch" form
+on the home page. It is underlined while you are at that part of the page.
+
+**Why:** So the form can be reached from any page in one click.
+
+**Approved / Revert:** ______________________
+
+---
+
+*Prepared 2026-12-16, items 21 and 22 added 2026-12-17. For the written descriptions referenced in #2, see `docs/alt-text-review.md`.
 For anything you'd like changed, the simplest route is to tell Joel which numbered item it is.*

@@ -37,6 +37,7 @@ export const navItems: NavItem[] = [
   { label: 'Training', href: '/training/' },
   { label: 'Supervision', href: '/supervision/' },
   { label: 'Blog', href: '/blog/' },
+  { label: 'Contact', href: '/#Contact' },
 ];
 
 export const MENU_LABEL = 'Menu';

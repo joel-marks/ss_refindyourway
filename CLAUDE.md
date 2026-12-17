@@ -206,6 +206,12 @@ changes visible text. Items that amend an earlier decision say so there too.
     Turnstile widget appears and real submissions fail. That is expected.
   - The category page's newsletter signup is not part of this and is unchanged.
 
+- **D30 — "Contact" in the main nav** *(new visible text, approved by Joel)*. After "Blog", linking
+  to `/#Contact`, the existing contact-form section. On `/` it joins D25's moving underline, and
+  the end of the page counts as Contact so tall screens can reach it. The scroll-spy now uses a
+  passive scroll listener coalesced into `requestAnimationFrame` instead of D25's
+  `IntersectionObserver`, which missed anchor jumps that skip past a section.
+
 ## Key files
 - docs/inventory.md: every page URL and how it was found
 - docs/media-manifest.md: every image and where it is used
