@@ -1,0 +1,80 @@
+/*
+ * Token styling for what OpenSendForm's osf.js renders (CLAUDE.md D29).
+ *
+ * osf.js injects its own unlayered <style> at runtime, after this file. These
+ * rules therefore stay out of any @layer and are scoped under `.osf-root` so
+ * they win on specificity. The Turnstile widget's insides are a cross-origin
+ * iframe and cannot be styled; only its box is placed here.
+ */
+
+.osf-root {
+  --osf-error: var(--color-error);
+  --osf-radius: var(--radius);
+  --osf-accent: var(--color-accent);
+  --osf-on-accent: var(--color-on-accent);
+  --osf-surface: var(--color-surface);
+  --osf-border: var(--color-border-card);
+  --osf-overlay-bg: var(--color-surface-translucent);
+}
+
+/* Its own line above the submit button, aligned with it. */
+.osf-root .osf-cf {
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+  margin: 0;
+}
+
+/* The widget is a fixed 300px, wider than the form below about 344px. Centred,
+ * it spills evenly into the page padding instead of off one edge. */
+@media (max-width: 359px) {
+  .osf-root .osf-cf {
+    justify-content: center;
+  }
+}
+
+.osf-root .osf-form-error,
+.osf-root .osf-field-error {
+  font-weight: 700;
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+}
+
+.osf-root .osf-form-error {
+  margin: 0;
+  padding: calc(var(--spacing) * 3) calc(var(--spacing) * 4);
+  background: var(--color-surface);
+}
+
+.osf-root .osf-field-error {
+  margin: calc(var(--spacing) * 2) 0 0;
+}
+
+.osf-root .osf-dialog {
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.osf-root .osf-submitted {
+  background: var(--color-surface);
+}
+
+.osf-root .osf-dialog h2,
+.osf-root .osf-submitted h2 {
+  font-size: var(--text-2xl);
+  line-height: var(--text-2xl--line-height);
+}
+
+/* The same pill as components/content/Button.astro. */
+.osf-root .osf-btn {
+  border-radius: var(--radius-pill);
+  padding: calc(var(--spacing) * 3) calc(var(--spacing) * 6);
+  font-family: var(--font-body);
+  font-size: var(--text-button);
+  line-height: var(--text-button--line-height);
+  font-weight: 700;
+}
+
+.osf-root .osf-btn:hover {
+  opacity: 0.85;
+}

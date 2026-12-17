@@ -1,11 +1,14 @@
 ---
 /**
- * The contact form, built in full but not yet wired up.
+ * The contact form, submitted through OpenSendForm (CLAUDE.md D29).
  *
- * Per CLAUDE.md: the OpenSendForm endpoint is not available yet, so `action`
- * points at a clearly marked placeholder, the submit button is disabled, and
- * a visible notice sits beside it. The live site's reCAPTCHA widget is not
- * ported (CLAUDE.md D9).
+ * osf.js upgrades the form in place: it submits with fetch, loads and renders
+ * Cloudflare Turnstile, shows success and error states, and blocks a double
+ * submit. Without it the form still POSTs natively to `action`. Its output is
+ * styled in src/styles/osf.css. The script tag lives here, so only pages that
+ * render this component load it.
+ *
+ * The key is a public form identifier, not a secret.
  */
 import FormField from './FormField.astro';
 import Button from '../content/Button.astro';
@@ -23,44 +26,41 @@ export interface Field {
 }
 
 interface Props {
-  action: string;
-  method?: string;
+  /** OpenSendForm public form key. */
+  formKey: string;
+  /** OpenSendForm origin. */
+  serviceUrl: string;
   fields: Field[];
   submitLabel: string;
-  disabled?: boolean;
-  notice?: string;
 }
 
-const {
-  action,
-  method = 'post',
-  fields,
-  submitLabel,
-  disabled = false,
-  notice,
-} = Astro.props;
+const { formKey, serviceUrl, fields, submitLabel } = Astro.props;
 
 const inline = fields.filter((f) => !f.wide);
 const wide = fields.filter((f) => f.wide);
 ---
 
-<form action={action} method={method} class="flex flex-col gap-[var(--space-module)]">
+<form
+  action={`${serviceUrl}/v1/form/${formKey}/submit`}
+  method="post"
+  data-osf-key={formKey}
+  data-osf-url={serviceUrl}
+  class="flex flex-col gap-[var(--space-module)]"
+>
   <div class="grid grid-cols-1 gap-[var(--space-module)] lg:grid-cols-2">
     {inline.map((field) => <FormField {...field} />)}
   </div>
 
   {wide.map((field) => <FormField {...field} />)}
 
+  {/* Honeypot, exactly as OpenSendForm specifies it. */}
+  <input type="text" name="_osf_hp" style="display:none" aria-hidden="true" tabindex="-1" autocomplete="off">
+
   <div class="flex flex-wrap items-center justify-end gap-4">
-    {
-      notice && (
-        <p class="m-0 text-body font-bold text-fg" role="status">
-          {notice}
-        </p>
-      )
-    }
-    <Button type="submit" disabled={disabled}>
+    <Button type="submit">
       {submitLabel}
     </Button>
   </div>
 </form>
+
+<script is:inline src={`${serviceUrl}/embed/osf.js?v=0.2.1`} defer></script>

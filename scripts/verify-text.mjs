@@ -59,8 +59,6 @@ const EXPECTED = {
     'Skip to content',
     // The hamburger's accessible name; the live site's button has none.
     'Menu',
-    // Required by CLAUDE.md until the OpenSendForm endpoint arrives.
-    'Form not working',
     // One text node here, two in the source: Divi's Replit-authored markup
     // splits it mid-word across two spans (ISSUES.md #16). Same rendered text.
     'Available formats: Paperback & Digital editions',

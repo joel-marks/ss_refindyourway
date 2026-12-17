@@ -14,7 +14,7 @@
 - No JS framework. Any interactivity is a small vanilla custom element.
 - npm. No new runtime dependencies without asking. Dev-only tooling for capture and verification (e.g. Playwright, an HTML parser) is allowed.
 - Hosting: GitHub Pages via GitHub Actions, custom domain refindyourway.co.uk, no base path. Do not change repo Pages settings or DNS; Joel does that.
-- Forms: OpenSendForm (endpoint added later). For now the form is fully built but its submit button is disabled, with a visible notice beside it: "Form not working".
+- Forms: OpenSendForm (endpoint added later). For now the form is fully built but its submit button is disabled, with a visible notice beside it: "Form not working". *Superseded by D29.*
 
 ## Rules
 1. Text must be identical to the live site: wording, punctuation, capitalisation, curly quotes, dashes, line breaks. Extract it verbatim from the rendered HTML. Never correct or paraphrase. The only permitted change is updating the footer copyright year to the current year.
@@ -71,7 +71,7 @@ changes visible text or a URL slug." None of the four below changes visible text
   relying on browser-synthesised bolding.
 - **D9 — reCAPTCHA.** Omitted. The form does not submit yet, reCAPTCHA is a third-party runtime
   dependency (against the locked stack's "no runtime calls out"), and it is not content. Revisit
-  when the OpenSendForm endpoint arrives.
+  when the OpenSendForm endpoint arrives. *Revisited in D29*: reCAPTCHA stays omitted.
 
 ### Joel's design feedback, 2026-12-16
 
@@ -185,6 +185,26 @@ changes visible text. Items that amend an earlier decision say so there too.
   only ever remove shoulders/clothing, never a face, regardless of the two source photos' different
   native aspect ratios (1:1 and roughly 1.07:1). Below 768px each photo is exactly as it was before
   D28: unconstrained, full width, native aspect ratio.
+
+### Contact form, 2026-12-17
+
+- **D29 — Homepage contact form goes through OpenSendForm** *(approved by Joel)*. Supersedes the
+  "Forms" line of the locked stack. `ContactForm.astro` posts to Joel's OpenSendForm service
+  (public form key, passed from `index.astro`; no secret belongs in this repo), with the fields
+  `name`, `email`, `message` and the `_osf_hp` honeypot. The submit button is enabled and the
+  "Form not working" notice is gone. `osf.js` v0.2.1 is loaded with `defer` from
+  `app.opensendform.com`, only on pages that render the form. It submits with `fetch` (native POST
+  if the script is absent), loads Cloudflare Turnstile itself when the service returns a site key,
+  announces results to screen readers and blocks double submission, so the site adds no Turnstile
+  script, widget or key of its own. These two third-party scripts are a scoped exception to the
+  locked stack's "no runtime calls" and "no new runtime dependencies".
+  - Its status, success and error messages are new visible text, supplied by `osf.js` or the
+    service and accepted as they come. Change their wording in OpenSendForm, not here.
+  - Its output is styled from tokens in `src/styles/osf.css`; one token added,
+    `--color-error`. The Turnstile widget's insides are a cross-origin frame and cannot be styled.
+  - The service only answers allowed origins, so on localhost the token request is refused, no
+    Turnstile widget appears and real submissions fail. That is expected.
+  - The category page's newsletter signup is not part of this and is unchanged.
 
 ## Key files
 - docs/inventory.md: every page URL and how it was found

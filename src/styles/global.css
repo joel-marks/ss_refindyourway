@@ -4,6 +4,7 @@
  */
 
 @import './tokens.css';
+@import './osf.css';
 
 @layer base {
   html {

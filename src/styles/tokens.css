@@ -108,6 +108,10 @@
   --color-header-mobile: #efefef;
   --color-fg-mobile-nav: rgb(76 102 91 / 0.77);
 
+  /* Contact form errors (D29). Dark enough for small text on the contact
+   * section's sage surface. */
+  --color-error: #8c001a;
+
   /* Training price/date pills. No existing token matches the pale blue, so
    * this is the one pair added for that page (CLAUDE.md D5). */
   --color-pill-bg: #d6f0ff;

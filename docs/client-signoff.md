@@ -245,5 +245,23 @@ clothing, never a face.
 
 ---
 
-*Prepared 2026-12-16. For the written descriptions referenced in #2, see `docs/alt-text-review.md`.
+## 21. The contact form sends messages again
+
+**What changed:** The "Get in touch" form on the home page now sends through OpenSendForm, Joel's
+own form service, and the temporary "Form not working" notice has gone. The fields and the
+"Submit" button read as before. A small Cloudflare "are you human?" box appears above the button
+to keep out spam, in place of the old site's Google reCAPTCHA. After sending, visitors see a short
+"Message sent" confirmation, and if something goes wrong they see an error message. These
+messages are new wording that comes with the form service.
+
+**Why:** So enquiries reach you, without filling your inbox with spam.
+
+**Worth knowing:** what visitors type is handled by OpenSendForm, and Cloudflare runs the spam
+check. If you have, or plan to add, a privacy notice, it should mention both.
+
+**Approved / Revert:** ______________________
+
+---
+
+*Prepared 2026-12-16, item 21 added 2026-12-17. For the written descriptions referenced in #2, see `docs/alt-text-review.md`.
 For anything you'd like changed, the simplest route is to tell Joel which numbered item it is.*
