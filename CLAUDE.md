@@ -212,6 +212,20 @@ changes visible text. Items that amend an earlier decision say so there too.
   passive scroll listener coalesced into `requestAnimationFrame` instead of D25's
   `IntersectionObserver`, which missed anchor jumps that skip past a section.
 
+### Blog reading measure, 2026-12-18
+
+- **D31 — Reading measure for blog posts** *(approved by Joel, branch `reading-measure`)*. Joel
+  judged post text too wide on desktop: at 1440px the column was 916px, about 95ch. New token
+  `--measure-reading: 65ch` (the low end of the 65–75ch range: Mulish's `ch` is wider than its
+  average letter, so 65ch is still about 75–80 real characters a line). `PostLayout` caps the
+  post card at that measure plus its own padding and centres it (`mx-auto`) in the page; there is
+  no sidebar, so centring is right. Title, body, headings, lists, quotes, images and prev/next all
+  sit inside the card, so they share one column. The article is set at body size (`text-body`) so
+  `ch` resolves against the body font rather than the larger root size. Images keep the global
+  `max-width: 100%; height: auto`, so they never exceed the column or lose their ratio. Below the
+  measure (390px and 768px) nothing changes: same side padding, same widths. Blog index cards,
+  teaser lists, Related Posts and other pages are untouched. No visible text changes.
+
 ## Key files
 - docs/inventory.md: every page URL and how it was found
 - docs/media-manifest.md: every image and where it is used

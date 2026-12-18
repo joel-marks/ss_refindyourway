@@ -1,7 +1,7 @@
 ---
 /**
- * Blog post: a sunken page ground, a white 1080px card with a centred title
- * and the body at 16px/28px, then prev/next and "Related Posts".
+ * Blog post: a sunken page ground, a white card centred in the page and capped
+ * to the reading measure (D31) with a centred title and the body at 16px/28px, then prev/next and "Related Posts".
  */
 import BaseLayout from './BaseLayout.astro';
 import Section from '../components/layout/Section.astro';
@@ -28,7 +28,7 @@ const { title, metaTitle, description, path, prev, next, related } = Astro.props
 <BaseLayout title={metaTitle} description={description} path={path}>
   <Section background="sunken" width="default">
     <article
-      class="rounded bg-surface px-[var(--space-card-pad-sm)] py-[var(--space-card-pad-sm)] shadow-card md:p-[var(--space-card-pad)]"
+      class="mx-auto text-body max-w-[calc(var(--measure-reading)+2*var(--space-card-pad-sm))] rounded bg-surface px-[var(--space-card-pad-sm)] py-[var(--space-card-pad-sm)] shadow-card md:max-w-[calc(var(--measure-reading)+2*var(--space-card-pad))] md:p-[var(--space-card-pad)]"
     >
       <SectionHeading level={1} size="display" align="center" class="mb-[var(--space-row-y)]">
         {title}
