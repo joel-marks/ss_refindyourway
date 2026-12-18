@@ -3,9 +3,8 @@
  * Floating back-to-top button (CLAUDE.md D22).
  *
  * Appears after roughly one viewport of scroll, bottom-right, styled as the
- * site's pill button. The arrow is the text glyph `↑` in an `aria-hidden`
- * span, with the accessible name on the button — no icon library and no drawn
- * SVG, per the locked stack.
+ * site's pill button. The arrow is the shared CSS-drawn ArrowCircle (D32), so
+ * it centres exactly; the accessible name is on the button.
  *
  * While away it is `visibility: hidden`, so it leaves the tab order rather
  * than lurking in it off-screen. Scrolling is smooth normally and instant
@@ -16,11 +15,12 @@ interface Props {
 }
 
 const { label } = Astro.props;
+import ArrowCircle from './ArrowCircle.astro';
 ---
 
 <rfyw-to-top>
   <button type="button" class="to-top is-away" aria-label={label}>
-    <span aria-hidden="true">&#8593;</span>
+    <ArrowCircle direction="up" />
   </button>
 </rfyw-to-top>
 
@@ -35,31 +35,22 @@ const { label } = Astro.props;
     bottom: calc(var(--space-float) + env(safe-area-inset-bottom, 0px));
     z-index: 40;
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    display: grid;
+    place-items: center;
     width: var(--size-float);
     height: var(--size-float);
     padding: 0;
 
-    background-color: var(--color-accent);
+    background: none;
     border: 0;
     border-radius: var(--radius-pill);
     box-shadow: var(--shadow-float);
-    color: var(--color-on-accent);
-    font-family: var(--font-body);
-    font-size: var(--text-lg);
-    line-height: 1;
     cursor: pointer;
 
     transition:
       opacity var(--duration-chrome) var(--ease-chrome),
       transform var(--duration-chrome) var(--ease-chrome),
       visibility var(--duration-chrome) var(--ease-chrome);
-  }
-
-  .to-top:hover {
-    background-color: var(--color-accent-strong);
   }
 
   .to-top.is-away {
