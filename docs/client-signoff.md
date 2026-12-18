@@ -276,10 +276,11 @@ on the home page. It is underlined while you are at that part of the page.
 
 ## 23. Blog posts have a narrower, easier-to-read column
 
-**What changed:** On wide screens, a blog post's text now sits in a narrower column in the middle
-of the page, instead of stretching almost the full width of the white card. The title, text,
-headings and "previous / next" links all line up in that one column. Nothing changes on phones and
-tablets, where the text was already narrow. No wording is changed.
+**What changed:** On wide screens, the text of a blog post (paragraphs, lists, quotes, pictures and
+the headings within the text) now sits in a narrower column in the middle of the white card,
+instead of stretching almost its full width. The post title and the "previous / next" links are
+unchanged and keep the full width. Nothing changes on phones and tablets, where the text was
+already narrow. No wording is changed.
 
 **Why:** Very long lines are tiring to read. Around 70 to 80 characters a line is the comfortable
 range.
