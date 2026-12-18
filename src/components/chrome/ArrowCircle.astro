@@ -1,0 +1,94 @@
+---
+/**
+ * A circle with a CSS-drawn arrow in it (CLAUDE.md D32).
+ *
+ * The arrow is a stem plus a rotated border chevron, drawn with pseudo-
+ * elements, so it has no font metrics to throw it off centre. No icon
+ * library, no SVG, no icon font. It is decorative (`aria-hidden`): the
+ * interactive parent (a button or link) carries the accessible name.
+ *
+ * Centred with grid + place-items. The arrow's box is symmetric about its
+ * own centre, then nudged along its axis by `--arrow-optical-shift` because
+ * the chevron makes the tip end visually heavier than the tail.
+ *
+ * Hover: the circle darkens when it, or an `a`/`button` parent, is hovered.
+ * Colours, sizes and stroke all come from tokens in src/styles/tokens.css.
+ */
+interface Props {
+  direction?: 'up' | 'right' | 'down' | 'left';
+}
+
+const { direction = 'up' } = Astro.props;
+---
+
+<span class="arrow-circle" data-direction={direction} aria-hidden="true"><span class="arrow"></span></span>
+
+<style>
+  .arrow-circle {
+    --arrow-h: var(--size-arrow);
+    --arrow-stroke: var(--size-arrow-stroke);
+    /* Chevron side: its rotated diagonal gives the arrow's width. */
+    --arrow-c: calc(var(--arrow-h) * 0.6);
+
+    display: grid;
+    place-items: center;
+    width: var(--size-arrow-circle);
+    height: var(--size-arrow-circle);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+    transition: background-color var(--duration-chrome) var(--ease-chrome);
+  }
+
+  .arrow-circle:hover,
+  :global(:is(a, button):hover) > .arrow-circle {
+    background-color: var(--color-accent-strong);
+  }
+
+  .arrow {
+    position: relative;
+    width: calc(var(--arrow-c) * 1.4142);
+    height: var(--arrow-h);
+    /* Shift is applied in the arrow's own (up-pointing) axes, then rotated. */
+    transform: rotate(var(--arrow-rotate, 0deg)) translateY(var(--arrow-optical-shift));
+  }
+
+  .arrow::before,
+  .arrow::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+  }
+
+  /* Chevron: a square with two borders, turned 45deg about its centre, so its
+   * outer vertex sits exactly on the top edge of the arrow box. */
+  .arrow::before {
+    top: calc(var(--arrow-c) * 0.2071);
+    width: var(--arrow-c);
+    height: var(--arrow-c);
+    border-top: var(--arrow-stroke) solid currentColor;
+    border-left: var(--arrow-stroke) solid currentColor;
+    box-sizing: border-box;
+    transform: translateX(-50%) rotate(45deg);
+    transform-origin: 50% 50%;
+  }
+
+  /* Stem: starts just inside the chevron tip so it does not poke past it. */
+  .arrow::after {
+    top: calc(var(--arrow-stroke) * 0.75);
+    bottom: 0;
+    width: var(--arrow-stroke);
+    background-color: currentColor;
+    transform: translateX(-50%);
+  }
+
+  .arrow-circle[data-direction='right'] {
+    --arrow-rotate: 90deg;
+  }
+  .arrow-circle[data-direction='down'] {
+    --arrow-rotate: 180deg;
+  }
+  .arrow-circle[data-direction='left'] {
+    --arrow-rotate: 270deg;
+  }
+</style>

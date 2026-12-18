@@ -172,7 +172,13 @@
   --size-rule: 1px;
   /* The floating back-to-top button (D22). The footer reads this to keep its
    * copyright line out from under it on narrow screens. */
-  --size-float: 48px;
+  --size-float: var(--size-arrow-circle);
+  /* ArrowCircle (D32): the circle, the arrow's length along its axis, the
+   * stroke of stem and chevron, and an optical nudge toward the tail. */
+  --size-arrow-circle: 48px;
+  --size-arrow: 16px;
+  --size-arrow-stroke: 2px;
+  --arrow-optical-shift: 0.5px;
 
   /* ------------------------------------------------------------------ *
    * Radii                                                               *

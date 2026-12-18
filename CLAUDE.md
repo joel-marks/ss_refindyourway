@@ -212,6 +212,21 @@ changes visible text. Items that amend an earlier decision say so there too.
   passive scroll listener coalesced into `requestAnimationFrame` instead of D25's
   `IntersectionObserver`, which missed anchor jumps that skip past a section.
 
+- **D32 — ArrowCircle** *(approved by Joel, branch `ui-tidy`)*. The text-glyph arrow in the
+  back-to-top button sat off-centre because glyphs carry font metrics. New shared
+  `src/components/chrome/ArrowCircle.astro` (`direction`: up / right / down / left) draws the arrow
+  in CSS: a stem plus a 45°-rotated two-border chevron, built from pseudo-elements, centred with
+  `display: grid; place-items: center`. No icon library, SVG or icon font. The chevron makes the tip
+  end look heavier, so the arrow is nudged `--arrow-optical-shift` (0.5px) toward its tail along its
+  own axis. Tokens: `--size-arrow-circle` (48px, `--size-float` now aliases it), `--size-arrow`,
+  `--size-arrow-stroke`, `--arrow-optical-shift`. Only one arrow-in-circle existed on the site, the
+  back-to-top button (D22), and it now uses ArrowCircle. The inline `←` / `→` in the post
+  prev/next links are verbatim text in the source, not circles, and are unchanged. The component is
+  `aria-hidden`; the button keeps its `aria-label`, hover (circle darkens to `--color-accent-strong`,
+  also when an `a`/`button` parent is hovered) and the global `:focus-visible` ring. Verified by
+  `scripts/verify-arrow-circle.mjs`: ink centre within 1px of the circle centre in all four
+  directions at 390px and 1440px; zoom screenshots in `docs/arrow-circle/`. No visible text changes.
+
 ### Blog reading measure, 2026-12-18
 
 - **D31 — Reading measure for blog posts** *(approved by Joel, branch `reading-measure`)*. Joel
