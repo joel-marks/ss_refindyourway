@@ -153,6 +153,10 @@
   --width-wide: 1296px;
   --width-default: 1080px;
   --width-prose: 960px;
+  /* Reading measure for long-form post text (D31): the text column of a blog
+   * post body only (paragraphs, lists, quotes, images and in-content headings).
+   * The title and prev/next keep the full card width. */
+  --measure-reading: 65ch;
   --size-logo-w: 204px;
   --size-logo-h: 94px;
   /* Training facilitator photos (D28): a shared width so Kidge's and
