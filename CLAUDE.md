@@ -227,6 +227,23 @@ changes visible text. Items that amend an earlier decision say so there too.
   `scripts/verify-arrow-circle.mjs`: ink centre within 1px of the circle centre in all four
   directions at 390px and 1440px; zoom screenshots in `docs/arrow-circle/`. No visible text changes.
 
+### Blog reading measure, 2026-12-18
+
+- **D31 — Reading measure for blog posts** *(approved by Joel, branch `reading-measure`)*. Joel
+  judged post text too wide on desktop: at 1440px the column was 916px, about 95ch. Narrowing
+  the whole card was rejected in review: the measure applies to body text only. New token
+  `--measure-reading: 65ch` (the low end of the 65–75ch range: Mulish's `ch` is wider than its
+  average letter, so 65ch is still about 75–80 real characters a line). `PostLayout` leaves the
+  header (title) and the prev/next links at the full card width, exactly as before D31, and caps
+  only the post body (`Prose`) at that measure: paragraphs, lists, quotes, images and the headings
+  inside the content, so those headings stay within the column, aligned with the text they
+  introduce. The body column is centred (`mx-auto`) under the centred title: a left-aligned
+  column under a centred heading leaves its left edge matching nothing. The measure is set on
+  the body-size `Prose` element itself, so `ch` resolves against the body font. Images keep the
+  global `max-width: 100%; height: auto`, so they never exceed the column or lose their ratio.
+  Below the measure (390px and 768px) nothing changes: same widths. Blog index cards,
+  teaser lists, Related Posts and other pages are untouched. No visible text changes.
+
 ## Key files
 - docs/inventory.md: every page URL and how it was found
 - docs/media-manifest.md: every image and where it is used
@@ -234,3 +251,9 @@ changes visible text. Items that amend an earlier decision say so there too.
 - docs/design-tokens.md and docs/plan.md: written in the planning phase
 - reference/: captured HTML and screenshots of the live site
 - ISSUES.md: problems found in the source content
+
+## Git workflow
+- All changes are made on a descriptively named branch, never directly on main.
+- When the work is done: push the branch, open a pull request with `gh` (a clear title, and a body summarising the changes and how to check them on local), and give Joel the PR link.
+- Never merge without Joel's explicit approval in chat ("merge" or similar). Once approved: run `gh pr merge` with `--squash` and `--delete-branch`, check out main, pull, and confirm the deploy workflow run starts (`gh run list`), then report its result.
+- If a merge conflicts, stop and report; never force-push main.

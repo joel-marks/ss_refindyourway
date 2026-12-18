@@ -1,7 +1,8 @@
 ---
 /**
  * Blog post: a sunken page ground, a white 1080px card with a centred title
- * and the body at 16px/28px, then prev/next and "Related Posts".
+ * and the body at 16px/28px, then prev/next and "Related Posts". Only the body
+ * is held to the reading measure (D31); the header and prev/next keep the full card.
  */
 import BaseLayout from './BaseLayout.astro';
 import Section from '../components/layout/Section.astro';
@@ -34,7 +35,7 @@ const { title, metaTitle, description, path, prev, next, related } = Astro.props
         {title}
       </SectionHeading>
 
-      <Prose size="body">
+      <Prose size="body" class="mx-auto max-w-[var(--measure-reading)]">
         <slot />
       </Prose>
 

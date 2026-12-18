@@ -274,5 +274,20 @@ on the home page. It is underlined while you are at that part of the page.
 
 ---
 
-*Prepared 2026-12-16, items 21 and 22 added 2026-12-17. For the written descriptions referenced in #2, see `docs/alt-text-review.md`.
+## 23. Blog posts have a narrower, easier-to-read column
+
+**What changed:** On wide screens, the text of a blog post (paragraphs, lists, quotes, pictures and
+the headings within the text) now sits in a narrower column in the middle of the white card,
+instead of stretching almost its full width. The post title and the "previous / next" links are
+unchanged and keep the full width. Nothing changes on phones and tablets, where the text was
+already narrow. No wording is changed.
+
+**Why:** Very long lines are tiring to read. Around 70 to 80 characters a line is the comfortable
+range.
+
+**Approved / Revert:** ______________________
+
+---
+
+*Prepared 2026-12-16, items 21 and 22 added 2026-12-17, item 23 added 2026-12-18. For the written descriptions referenced in #2, see `docs/alt-text-review.md`.
 For anything you'd like changed, the simplest route is to tell Joel which numbered item it is.*
