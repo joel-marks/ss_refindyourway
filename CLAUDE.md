@@ -219,3 +219,9 @@ changes visible text. Items that amend an earlier decision say so there too.
 - docs/design-tokens.md and docs/plan.md: written in the planning phase
 - reference/: captured HTML and screenshots of the live site
 - ISSUES.md: problems found in the source content
+
+## Git workflow
+- All changes are made on a descriptively named branch, never directly on main.
+- When the work is done: push the branch, open a pull request with `gh` (a clear title, and a body summarising the changes and how to check them on local), and give Joel the PR link.
+- Never merge without Joel's explicit approval in chat ("merge" or similar). Once approved: run `gh pr merge` with `--squash` and `--delete-branch`, check out main, pull, and confirm the deploy workflow run starts (`gh run list`), then report its result.
+- If a merge conflicts, stop and report; never force-push main.
