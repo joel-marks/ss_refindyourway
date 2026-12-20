@@ -78,3 +78,7 @@ keeps its gaps so existing `ISSUES.md #n` references elsewhere in the project st
     titles — all well below the 4.5:1 (or 3:1 for large text) floor. This is a defect in the source;
     how the rebuild addresses it is CLAUDE.md D6, and Susannah's sign-off on that change is in
     docs/client-signoff.md.
+
+## Deployment
+
+23. Custom domain refindyourway.co.uk is not verified for joel-marks on GitHub Pages (state: null; TXT: missing). Risk: domain takeover while DNS points at GitHub. MUST be resolved: add TXT _github-pages-challenge-joel-marks.refindyourway.co.uk in cPanel, then Verify under Profile Settings → Pages. Logged 2026-12-20.
