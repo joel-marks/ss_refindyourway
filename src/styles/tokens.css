@@ -179,6 +179,10 @@
   --size-arrow: 16px;
   --size-arrow-stroke: 2px;
   --arrow-optical-shift: 0.5px;
+  /* Mobile menu toggle: bar length, thickness and the space between bars. */
+  --size-menu-bar-w: 24px;
+  --size-menu-bar: 2px;
+  --space-menu-bar-gap: 5px;
 
   /* ------------------------------------------------------------------ *
    * Radii                                                               *
