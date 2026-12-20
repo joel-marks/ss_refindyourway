@@ -60,28 +60,35 @@ const { items, currentPath, label } = Astro.props;
     color: var(--color-fg-mobile-nav);
   }
 
-  .bars,
-  .bars::before,
-  .bars::after {
+  /* All three bars share one box. The middle bar is that box; the outer two
+   * are laid exactly over it and offset by one computed pitch, so removing the
+   * offset makes them cross at its centre. */
+  .bars {
+    --bar-pitch: calc(var(--size-menu-bar) + var(--space-menu-bar-gap));
+
     display: block;
-    width: 24px;
-    height: 2px;
+    position: relative;
+    width: var(--size-menu-bar-w);
+    height: var(--size-menu-bar);
     background-color: currentColor;
-    transition: transform 150ms ease;
   }
 
   .bars::before,
   .bars::after {
     content: '';
-    position: relative;
+    position: absolute;
+    inset: 0;
+    background-color: currentColor;
+    transform-origin: center;
+    transition: transform 150ms ease;
   }
 
   .bars::before {
-    top: -7px;
+    transform: translateY(calc(-1 * var(--bar-pitch)));
   }
 
   .bars::after {
-    top: 5px;
+    transform: translateY(var(--bar-pitch));
   }
 
   [aria-expanded='true'] .bars {
@@ -89,11 +96,18 @@ const { items, currentPath, label } = Astro.props;
   }
 
   [aria-expanded='true'] .bars::before {
-    transform: translateY(7px) rotate(45deg);
+    transform: translateY(0) rotate(45deg);
   }
 
   [aria-expanded='true'] .bars::after {
-    transform: translateY(-5px) rotate(-45deg);
+    transform: translateY(0) rotate(-45deg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bars::before,
+    .bars::after {
+      transition: none;
+    }
   }
 
   .nav-panel {
