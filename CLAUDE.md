@@ -244,6 +244,15 @@ changes visible text. Items that amend an earlier decision say so there too.
   Below the measure (390px and 768px) nothing changes: same widths. Blog index cards,
   teaser lists, Related Posts and other pages are untouched. No visible text changes.
 
+### Footer credit, 2026-12-20
+
+- **D33 — Footer credit link** *(Joel, 2026-12-20: footer credit, linked to Joel's LinkedIn)*.
+  "Joel Marks" in the copyright line links to `https://www.linkedin.com/in/joelbmarks/`, in a new
+  tab (`rel="noopener noreferrer"`). The wording is unchanged and the year is still derived at build
+  time. The link uses the footer's existing link style (`--color-on-accent`, always underlined),
+  9.40:1 on `--color-accent-strong`; D6's darker `--color-muted-text` would only lower contrast on a
+  dark band. Its focus ring is also `--color-on-accent`, as the global accent ring barely shows there.
+
 ## Key files
 - docs/inventory.md: every page URL and how it was found
 - docs/media-manifest.md: every image and where it is used

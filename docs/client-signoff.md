@@ -289,5 +289,17 @@ range.
 
 ---
 
-*Prepared 2026-12-16, items 21 and 22 added 2026-12-17, item 23 added 2026-12-18. For the written descriptions referenced in #2, see `docs/alt-text-review.md`.
+## 24. The footer credit is now a link
+
+**What changed:** In the line at the very bottom of every page, "Joel Marks" now links to Joel's
+LinkedIn profile, opening in a new tab. It is white and underlined so it reads as a link. The
+wording is unchanged.
+
+**Why:** Joel's choice, as the site's web services credit.
+
+**Approved / Revert:** ______________________
+
+---
+
+*Prepared 2026-12-16, items 21 and 22 added 2026-12-17, item 23 added 2026-12-18, item 24 added 2026-12-20. For the written descriptions referenced in #2, see `docs/alt-text-review.md`.
 For anything you'd like changed, the simplest route is to tell Joel which numbered item it is.*

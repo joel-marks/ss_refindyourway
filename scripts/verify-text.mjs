@@ -17,12 +17,13 @@
  * Entities, quote style, dashes and ellipses are compared exactly.
  *
  * Differences are expected only where a decision put them there. As of Joel's
- * design review (CLAUDE.md D12-D23) and D30, that is exactly four things:
+ * design review (CLAUDE.md D12-D23), D30 and D33, that is exactly five things:
  *
  *   1. the footer copyright year (rule 1's one permitted content change);
  *   2. the footer's dropped "| carbon neutral hosting" segment (D21);
  *   3. the two "Terms and Conditions (PDF)" links on Training (D23);
- *   4. the "Contact" item in the main nav (D30).
+ *   4. the "Contact" item in the main nav (D30);
+ *   5. the footer credit's "Joel Marks" link, its own text node (D33).
  *
  * Plus the pre-existing one-sided strings declared in EXPECTED below, each of
  * which is an accessibility affordance or a markup artefact rather than copy.
@@ -67,6 +68,9 @@ const EXPECTED = {
     'Terms and Conditions (PDF)',
     // The main nav's Contact item, in the desktop bar and mobile panel (D30).
     'Contact',
+    // The footer credit's link splits the copyright line in two (D33). The
+    // whole line is still pinned by COPYRIGHT_LINE below.
+    'Joel Marks',
   ],
   /** On the live site, not in the build. */
   removed: [
@@ -96,7 +100,9 @@ const EXPECTED = {
  * keeps the rest of it pinned character for character.
  */
 const COPYRIGHT_LIVE = /^© \d{4} S\. Stobart \| web services Joel Marks \| carbon neutral hosting$/;
-const COPYRIGHT_BUILT = /^© \d{4} S\. Stobart \| web services Joel Marks$/;
+const COPYRIGHT_BUILT = /^© \d{4} S\. Stobart \| web services$/;
+/** The built line reassembled across the link (D33). */
+const COPYRIGHT_LINE = /© \d{4} S\. Stobart \| web services Joel Marks$/;
 
 function normalise(text) {
   return text.replace(/\u00a0/g, ' ').replace(/[ \t\r\n\f]+/g, ' ').trim();
@@ -147,6 +153,8 @@ for (const { slug, dist } of PAGES) {
   const onlyBuilt = missing(actual, expected).filter(
     (t) => !EXPECTED.added.includes(t) && !COPYRIGHT_BUILT.test(t),
   );
+
+  if (!COPYRIGHT_LINE.test(actual.join(' '))) onlyBuilt.push('(footer copyright line is wrong)');
 
   if (onlyLive.length === 0 && onlyBuilt.length === 0) {
     console.log(`✓ ${slug.padEnd(40)} ${String(actual.length).padStart(4)} text nodes`);
