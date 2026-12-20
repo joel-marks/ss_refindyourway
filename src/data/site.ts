@@ -78,9 +78,12 @@ export const footerColumns: FooterColumn[] = [
  * neutral hosting". Two changes, both sanctioned: the year is derived at build
  * time so it does not go stale (rule 1's one permitted content change), and
  * the trailing "carbon neutral hosting" segment and its separator are dropped
- * (CLAUDE.md D21). The rest is verbatim.
+ * (CLAUDE.md D21). The rest is verbatim; "Joel Marks" is a link (D33).
  */
-export const copyright = `© ${new Date().getFullYear()} S. Stobart | web services Joel Marks`;
+export const copyright = {
+  lead: `© ${new Date().getFullYear()} S. Stobart | web services `,
+  link: { text: 'Joel Marks', href: 'https://www.linkedin.com/in/joelbmarks/' },
+};
 
 export const READ_MORE = 'read more';
 export const BLOG_CATEGORY = 'Solution Focused';

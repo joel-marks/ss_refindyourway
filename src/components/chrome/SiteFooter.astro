@@ -19,7 +19,7 @@ export type FooterColumn = { heading?: string; items: FooterItem[] };
 interface Props {
   columns: FooterColumn[];
   badges?: { src: ImageMetadata; alt: string; width: number };
-  copyright: string;
+  copyright: { lead: string; link: Required<FooterItem> };
 }
 
 const { columns, badges, copyright } = Astro.props;
@@ -74,7 +74,17 @@ const { columns, badges, copyright } = Astro.props;
       floating back-to-top button, so the band reserves its height (D22). */}
   <div class="bg-accent-strong pt-4 pb-[calc(var(--space-float)*2+var(--size-float))] lg:pb-4">
     <Container width="default">
-      <p class="m-0 text-center text-sm text-muted">{copyright}</p>
+      {/* White, not the band's muted text: it has to pass contrast, and so does
+          the focus ring, which the global accent colour would not (D33). */}
+      <p class="m-0 text-center text-sm text-muted">
+        {copyright.lead}<a
+          href={copyright.link.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="whitespace-nowrap text-on-accent underline underline-offset-2 focus-visible:outline-on-accent"
+          >{copyright.link.text}</a
+        >
+      </p>
     </Container>
   </div>
 </footer>
