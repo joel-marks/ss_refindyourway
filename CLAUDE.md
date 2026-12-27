@@ -22,6 +22,7 @@
 3. Keep every existing URL slug and in-page anchor (#About, #Testimonials, #WhatIs).
 4. Match the look and feel as closely as possible with Tailwind. Mobile first and fully responsive.
 5. Images use the original full-size files from wp-content/uploads, stored in src/assets/images/ with their original filenames.
+6. read https://opensendform.com/osf-integration.md before touching the form
 
 ## Decisions
 
@@ -205,6 +206,8 @@ changes visible text. Items that amend an earlier decision say so there too.
   - The service only answers allowed origins, so on localhost the token request is refused, no
     Turnstile widget appears and real submissions fail. That is expected.
   - The category page's newsletter signup is not part of this and is unchanged.
+  - *Amended by D34*: the loader, the `action` and the native-POST fallback are replaced by OSF's
+    current embed code.
 
 - **D30 — "Contact" in the main nav** *(new visible text, approved by Joel)*. After "Blog", linking
   to `/#Contact`, the existing contact-form section. On `/` it joins D25's moving underline, and
@@ -252,6 +255,22 @@ changes visible text. Items that amend an earlier decision say so there too.
   time. The link uses the footer's existing link style (`--color-on-accent`, always underlined),
   9.40:1 on `--color-accent-strong`; D6's darker `--color-muted-text` would only lower contrast on a
   dark band. Its focus ring is also `--color-on-accent`, as the global accent ring barely shows there.
+
+### Contact form embed code, 2026-12-27
+
+- **D34 — openSendForm's inline-starter embed code** *(Joel, 2026-12-27)*. Amends D29. The
+  `<script src>` for `osf.js`, the form's `action` and `method`, and the `formKey` / `serviceUrl`
+  props are gone. `ContactForm.astro` now holds the embed code from the OSF admin panel: the form
+  attributes, the `_osf_hp` field, the `data-osf-note` line, a `disabled` submit button and the
+  inline starter script, byte for byte, with only `is:inline` added. Never edit or reformat it; to
+  change it, copy new embed code from the admin panel. The form key, fields, labels and "Submit" are
+  unchanged.
+  - The starter fetches `osf.js` only when the form is within about a screen of view or is used, and
+    sending needs JavaScript. There is no privacy page, so `data-osf-load="focus"` is not used.
+  - "This form needs JavaScript." is new visible text, seen only without JavaScript, and is listed
+    in `scripts/verify-text.mjs`. Connection-problem messages come from the starter as they are.
+  - Turnstile now shares a row with the submit button, which wraps below it in a narrow form. The
+    messages, panel and row are styled in `src/styles/osf.css`.
 
 ## Key files
 - docs/inventory.md: every page URL and how it was found
