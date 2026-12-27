@@ -17,13 +17,14 @@
  * Entities, quote style, dashes and ellipses are compared exactly.
  *
  * Differences are expected only where a decision put them there. As of Joel's
- * design review (CLAUDE.md D12-D23), D30 and D33, that is exactly five things:
+ * design review (CLAUDE.md D12-D23), D30, D33 and D34, that is exactly six things:
  *
  *   1. the footer copyright year (rule 1's one permitted content change);
  *   2. the footer's dropped "| carbon neutral hosting" segment (D21);
  *   3. the two "Terms and Conditions (PDF)" links on Training (D23);
  *   4. the "Contact" item in the main nav (D30);
- *   5. the footer credit's "Joel Marks" link, its own text node (D33).
+ *   5. the footer credit's "Joel Marks" link, its own text node (D33);
+ *   6. the contact form's "This form needs JavaScript." line (D34).
  *
  * Plus the pre-existing one-sided strings declared in EXPECTED below, each of
  * which is an accessibility affordance or a markup artefact rather than copy.
@@ -71,6 +72,8 @@ const EXPECTED = {
     // The footer credit's link splits the copyright line in two (D33). The
     // whole line is still pinned by COPYRIGHT_LINE below.
     'Joel Marks',
+    // Part of the openSendForm embed code; its script removes the line (D34).
+    'This form needs JavaScript.',
   ],
   /** On the live site, not in the build. */
   removed: [

@@ -249,8 +249,8 @@ clothing, never a face.
 
 **What changed:** The "Get in touch" form on the home page now sends through OpenSendForm, Joel's
 own form service, and the temporary "Form not working" notice has gone. The fields and the
-"Submit" button read as before. A small Cloudflare "are you human?" box appears above the button
-to keep out spam, in place of the old site's Google reCAPTCHA. After sending, visitors see a short
+"Submit" button read as before. A small Cloudflare "are you human?" box appears beside the button
+(above it on a phone) to keep out spam, in place of the old site's Google reCAPTCHA. After sending, visitors see a short
 "Message sent" confirmation, and if something goes wrong they see an error message. These
 messages are new wording that comes with the form service.
 
