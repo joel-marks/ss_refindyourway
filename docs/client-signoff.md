@@ -301,5 +301,32 @@ wording is unchanged.
 
 ---
 
-*Prepared 2026-12-16, items 21 and 22 added 2026-12-17, item 23 added 2026-12-18, item 24 added 2026-12-20. For the written descriptions referenced in #2, see `docs/alt-text-review.md`.
+## 25. Text about personal details under the form
+
+**New wording:** "We will use your details to respond to your message. Our form system normally deletes its copy once the message has been delivered."
+
+**What changed:** This text now stands under the message box. The human check has its own box under it,
+always in light colours, and starts only when someone uses the form.
+
+**Why:** It comes with the newest version of the form service, and tells visitors what happens to their
+details.
+
+**Approved / Revert:** ______________________
+
+---
+
+## 26. Names above the boxes, and a hint in the message box
+
+**What changed:** "Name", "Email Address" and "Message" now stand above the boxes of the form, not
+inside them. The empty message box shows a hint in grey: "Please use this form to request contact, don’t disclose personal details."
+It goes away when someone clicks in the box. What visitors type is a little darker than before.
+
+**Why:** The names stay visible while someone types, and the hint asks visitors not to send private
+details.
+
+**Approved / Revert:** ______________________
+
+---
+
+*Prepared 2026-12-16, items 21 and 22 added 2026-12-17, item 23 added 2026-12-18, item 24 added 2026-12-20, items 25 and 26 added 2026-12-29. For the written descriptions referenced in #2, see `docs/alt-text-review.md`.
 For anything you'd like changed, the simplest route is to tell Joel which numbered item it is.*

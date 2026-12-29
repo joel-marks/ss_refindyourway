@@ -105,6 +105,8 @@
   --color-surface-contact: rgb(152 171 163 / 0.59);
   --color-surface-translucent: rgb(255 255 255 / 0.76);
   --color-field: rgb(255 255 255 / 0.5);
+  /* The placeholder (D36). Only just 4.5:1 on the field: do not lighten. */
+  --color-placeholder: #5e6663;
   --color-header-mobile: #efefef;
   --color-fg-mobile-nav: rgb(76 102 91 / 0.77);
 

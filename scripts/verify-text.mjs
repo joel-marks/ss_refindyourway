@@ -72,6 +72,8 @@ const EXPECTED = {
     // The footer credit's link splits the copyright line in two (D33). The
     // whole line is still pinned by COPYRIGHT_LINE below.
     'Joel Marks',
+    // The openSendForm embed code's notice about personal details (D35).
+    'We will use your details to respond to your message. Our form system normally deletes its copy once the message has been delivered.',
     // Part of the openSendForm embed code; its script removes the line (D34).
     'This form needs JavaScript.',
   ],

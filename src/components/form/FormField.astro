@@ -1,15 +1,15 @@
 ---
 /**
- * One labelled field. The live site renders placeholder-only inputs with the
- * label visually hidden; this keeps the hidden label (so the field has an
- * accessible name) and adds the validation attributes the source lacks.
+ * One field with its label above it, and the validation attributes the source
+ * lacks. A placeholder is only a hint: it goes away on focus and comes back if
+ * the field is left empty (CLAUDE.md D36).
  */
 interface Props {
   type: 'text' | 'email' | 'textarea';
   name: string;
   id: string;
   label: string;
-  placeholder: string;
+  placeholder?: string;
   required?: boolean;
   rows?: number;
   autocomplete?: string;
@@ -30,12 +30,13 @@ const {
 
 const field = [
   'w-full rounded border-2 border-border bg-field px-4 py-[18px]',
-  'font-body text-body text-fg placeholder:text-fg',
+  'font-body text-body text-heading-alt',
+  'placeholder:text-placeholder placeholder:opacity-100 focus:placeholder:text-transparent',
 ];
 ---
 
 <div class:list={[className]}>
-  <label for={id} class="sr-only">{label}</label>
+  <label for={id} class="mb-1.5 block font-bold text-heading-alt">{label}</label>
 
   {
     type === 'textarea' ? (
