@@ -266,11 +266,29 @@ changes visible text. Items that amend an earlier decision say so there too.
   change it, copy new embed code from the admin panel. The form key, fields, labels and "Submit" are
   unchanged.
   - The starter fetches `osf.js` only when the form is within about a screen of view or is used, and
-    sending needs JavaScript. There is no privacy page, so `data-osf-load="focus"` is not used.
+    sending needs JavaScript. *Changed by D35: only when it is used.*
   - "This form needs JavaScript." is new visible text, seen only without JavaScript, and is listed
     in `scripts/verify-text.mjs`. Connection-problem messages come from the starter as they are.
   - Turnstile now shares a row with the submit button, which wraps below it in a narrow form. The
     messages, panel and row are styled in `src/styles/osf.css`.
+
+### Contact form, 2026-12-29
+
+- **D35 — Embed code, format 3** *(new visible text, approved; Joel, 2026-12-29)*. Changes D34. The
+  form uses openSendForm's embed code, format 3 (`data-osf-embed="3"`, `data-osf-turnstile`).
+  - `data-osf-load="focus"`: nothing is requested from OSF or Cloudflare until someone uses the form.
+    This no longer waits for a privacy page.
+  - `data-osf-theme="light"` is fixed, because the site has no dark mode. The form lies on
+    `--color-surface-contact`.
+  - The code's notice about personal details stands under the fields, without a privacy link.
+  - OSF places the Turnstile box and, at the right edge, the button.
+  - Text on the band is `--color-heading-alt`: `--color-fg` is under 4.5:1 there.
+- **D36 — Visible labels and one placeholder** *(new visible text, approved; Joel, 2026-12-29)*. The
+  labels "Name", "Email Address" and "Message" show above the fields, and their placeholders are
+  gone. Only the message field has a placeholder:
+  "Please use this form to request contact, don’t disclose personal details."
+  It goes away on focus and comes back if the field is left empty, with CSS only. It is
+  `--color-placeholder`; typed text is `--color-heading-alt`, darker than before so that the two differ.
 
 ## Key files
 - docs/inventory.md: every page URL and how it was found
