@@ -17,14 +17,15 @@
  * Entities, quote style, dashes and ellipses are compared exactly.
  *
  * Differences are expected only where a decision put them there. As of Joel's
- * design review (CLAUDE.md D12-D23), D30, D33 and D34, that is exactly six things:
+ * design review (CLAUDE.md D12-D23), D30, D33, D34 and D37, that is exactly seven things:
  *
  *   1. the footer copyright year (rule 1's one permitted content change);
  *   2. the footer's dropped "| carbon neutral hosting" segment (D21);
  *   3. the two "Terms and Conditions (PDF)" links on Training (D23);
  *   4. the "Contact" item in the main nav (D30);
  *   5. the footer credit's "Joel Marks" link, its own text node (D33);
- *   6. the contact form's "This form needs JavaScript." line (D34).
+ *   6. the contact form's "This form needs JavaScript." line (D34);
+ *   7. the footer's "| Privacy" link (D37).
  *
  * Plus the pre-existing one-sided strings declared in EXPECTED below, each of
  * which is an accessibility affordance or a markup artefact rather than copy.
@@ -72,6 +73,9 @@ const EXPECTED = {
     // The footer credit's link splits the copyright line in two (D33). The
     // whole line is still pinned by COPYRIGHT_LINE below.
     'Joel Marks',
+    // The footer's link to the privacy page, and the separator before it (D37).
+    '|',
+    'Privacy',
     // The openSendForm embed code's notice about personal details (D35).
     'We will use your details to respond to your message. Our form system normally deletes its copy once the message has been delivered.',
     // Part of the openSendForm embed code; its script removes the line (D34).
@@ -106,8 +110,8 @@ const EXPECTED = {
  */
 const COPYRIGHT_LIVE = /^© \d{4} S\. Stobart \| web services Joel Marks \| carbon neutral hosting$/;
 const COPYRIGHT_BUILT = /^© \d{4} S\. Stobart \| web services$/;
-/** The built line reassembled across the link (D33). */
-const COPYRIGHT_LINE = /© \d{4} S\. Stobart \| web services Joel Marks$/;
+/** The built line reassembled across the links (D33, D37). */
+const COPYRIGHT_LINE = /© \d{4} S\. Stobart \| web services Joel Marks \| Privacy$/;
 
 function normalise(text) {
   return text.replace(/\u00a0/g, ' ').replace(/[ \t\r\n\f]+/g, ' ').trim();

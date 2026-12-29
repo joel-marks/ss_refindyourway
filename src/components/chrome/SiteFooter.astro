@@ -19,7 +19,7 @@ export type FooterColumn = { heading?: string; items: FooterItem[] };
 interface Props {
   columns: FooterColumn[];
   badges?: { src: ImageMetadata; alt: string; width: number };
-  copyright: { lead: string; link: Required<FooterItem> };
+  copyright: { lead: string; link: Required<FooterItem>; privacy: Required<FooterItem> };
 }
 
 const { columns, badges, copyright } = Astro.props;
@@ -83,6 +83,10 @@ const { columns, badges, copyright } = Astro.props;
           rel="noopener noreferrer"
           class="whitespace-nowrap text-on-accent underline underline-offset-2 focus-visible:outline-on-accent"
           >{copyright.link.text}</a
+        > | <a
+          href={copyright.privacy.href}
+          class="whitespace-nowrap text-on-accent underline underline-offset-2 focus-visible:outline-on-accent"
+          >{copyright.privacy.text}</a
         >
       </p>
     </Container>
