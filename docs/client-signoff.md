@@ -257,7 +257,7 @@ messages are new wording that comes with the form service.
 **Why:** So enquiries reach you, without filling your inbox with spam.
 
 **Worth knowing:** what visitors type is handled by OpenSendForm, and Cloudflare runs the spam
-check. If you have, or plan to add, a privacy notice, it should mention both.
+check. The new privacy page mentions both: see item 27.
 
 **Approved / Revert:** ______________________
 
@@ -328,5 +328,19 @@ details.
 
 ---
 
-*Prepared 2026-12-16, items 21 and 22 added 2026-12-17, item 23 added 2026-12-18, item 24 added 2026-12-20, items 25 and 26 added 2026-12-29. For the written descriptions referenced in #2, see `docs/alt-text-review.md`.
+## 27. Privacy page (new wording)
+
+**What changed:** The site has a short privacy page at /privacy/. The line at the bottom of every page now ends "| Privacy", which links to it. The page is not in the menu.
+
+**What it says:** Who owns the site and is responsible for personal details, that the site sets no cookies and does not track visitors, what happens to a message sent with the contact form, and how to ask about personal details or complain.
+
+**Why:** The contact form collects personal details, so visitors should be able to read what happens to them.
+
+**Please check:** The policy is in your name, and you are responsible for it. Please read the whole page.
+
+**Approved / Revert:** ______________________
+
+---
+
+*Prepared 2026-12-16, items 21 and 22 added 2026-12-17, item 23 added 2026-12-18, item 24 added 2026-12-20, items 25 to 27 added 2026-12-29. For the written descriptions referenced in #2, see `docs/alt-text-review.md`.
 For anything you'd like changed, the simplest route is to tell Joel which numbered item it is.*

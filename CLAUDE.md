@@ -289,6 +289,11 @@ changes visible text. Items that amend an earlier decision say so there too.
   "Please use this form to request contact, don’t disclose personal details."
   It goes away on focus and comes back if the field is left empty, with CSS only. It is
   `--color-placeholder`; typed text is `--color-heading-alt`, darker than before so that the two differ.
+- **D37 — Privacy page** *(new visible text, approved; scoped exception to rule 1; Joel, 2026-12-29;
+  changes D21 and D33)*. `/privacy/` (`src/pages/privacy.astro`) is a short policy in Susannah's name;
+  Susannah is responsible for it, not Joel. The footer's copyright line ends " | Privacy", in the
+  credit's style. It is never in the menu. Update the policy whenever the site gains an embed,
+  analytics or browser storage, or the form asks for sensitive details or uses details for something else.
 
 ## Key files
 - docs/inventory.md: every page URL and how it was found

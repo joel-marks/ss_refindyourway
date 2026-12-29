@@ -30,6 +30,9 @@ export const topBarItems = [
   { label: 'South Oxfordshire, OX11 9AX, UK', href: MAPS_URL },
 ];
 
+/** Linked only in the footer (CLAUDE.md D37). */
+export const PRIVACY_PATH = '/privacy/';
+
 export const navItems: NavItem[] = [
   { label: 'Home', href: '/' },
   { label: 'About', href: '/#About' },
@@ -78,11 +81,13 @@ export const footerColumns: FooterColumn[] = [
  * neutral hosting". Two changes, both sanctioned: the year is derived at build
  * time so it does not go stale (rule 1's one permitted content change), and
  * the trailing "carbon neutral hosting" segment and its separator are dropped
- * (CLAUDE.md D21). The rest is verbatim; "Joel Marks" is a link (D33).
+ * (CLAUDE.md D21). The rest is verbatim; "Joel Marks" is a link (D33). The line
+ * ends with a link to the privacy page, which is new (D37).
  */
 export const copyright = {
   lead: `© ${new Date().getFullYear()} S. Stobart | web services `,
   link: { text: 'Joel Marks', href: 'https://www.linkedin.com/in/joelbmarks/' },
+  privacy: { text: 'Privacy', href: PRIVACY_PATH },
 };
 
 export const READ_MORE = 'read more';

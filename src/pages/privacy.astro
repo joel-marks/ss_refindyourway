@@ -1,0 +1,27 @@
+---
+/** Privacy policy, linked only in the footer. New text, approved by Joel (CLAUDE.md D37). */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/layout/Section.astro';
+import Prose from '../components/content/Prose.astro';
+import SectionHeading from '../components/content/SectionHeading.astro';
+import { PRIVACY_PATH } from '../data/site';
+---
+
+<BaseLayout
+  title="Privacy | Re-find Your Way"
+  description="Details entered in the form, such as contact details and a message, are used only to respond to the enquiry."
+  path={PRIVACY_PATH}
+>
+  <Section width="prose">
+    <SectionHeading level={1} align="start" class="mb-6">Privacy</SectionHeading>
+    <Prose size="body">
+      <p>This site is owned by Susannah Stobart, who is responsible for personal details submitted through it.</p>
+      <p>The site uses no analytics, sets no cookies and does not track visitors. It is hosted by GitHub, which logs IP addresses for security.</p>
+      <h2 class="font-heading text-2xl text-heading">Contact form</h2>
+      <p>Details entered in the form, such as contact details and a message, are used only to respond to the enquiry. The legal basis is legitimate interest: responding to enquiries. Health details and other sensitive information should not be included.</p>
+      <p>The form is delivered by openSendForm, run by the site’s web services provider. Messages are normally deleted from openSendForm once sent on, and within five days if they cannot be delivered. When the form is used, openSendForm and Cloudflare receive technical details, such as the IP address, to prevent spam. Cloudflare may process these outside the UK: see its <a href="https://www.cloudflare.com/turnstile-privacy-policy/">privacy notice</a>.</p>
+      <p>Access to personal details, their correction or deletion, or an objection to their use can be requested through the contact form.</p>
+      <p>Complaints can be made to the Information Commissioner’s Office: ico.org.uk/make-a-complaint</p>
+    </Prose>
+  </Section>
+</BaseLayout>
